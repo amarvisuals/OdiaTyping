@@ -6,6 +6,16 @@
 <title>ଓଡ଼ିଆ ଟାଇପିଂ ଅଭ୍ୟାସ | Free Odia Typing Tutor | Akruti Keyboard 36 Lessons</title>
 <meta name="description" content="Practice Odia typing free online with 36 lessons, realistic Akruti keyboard, transparent hand guide. Track WPM and accuracy. No software needed."/>
 <link rel="canonical" href="https://odiatyping.in/learn"/>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="manifest" href="manifest.json"/>
+<meta property="og:title" content="ଓଡ଼ିଆ ଟାଇପିଂ ଅଭ୍ୟାସ | Free Odia Typing Tutor — 36 Lessons"/>
+<meta property="og:description" content="Practice Odia typing free online with 36 lessons, Akruti keyboard, live WPM &amp; accuracy tracking, and hand guide."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://odiatyping.in/learn"/>
+<meta name="twitter:card" content="summary"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;800&display=swap"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -27,7 +37,8 @@ nav{height:46px;flex-shrink:0;background:#16191f;border-bottom:1px solid rgba(25
 
 /* LESSON STRIP */
 .lbar{background:#16191f;border-bottom:1px solid rgba(255,255,255,.06);padding:5px 10px;display:flex;align-items:center;gap:8px;flex-shrink:0;}
-.lbar-lbl{font-size:8px;font-weight:700;color:#363d52;text-transform:uppercase;letter-spacing:1.2px;white-space:nowrap;}
+.lbar-lbl{font-size:9px;font-weight:700;color:#8b95b0;text-transform:uppercase;letter-spacing:1.2px;white-space:nowrap;}
+.rank-pill{font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;background:rgba(240,165,0,.12);color:#fbbf24;border:1px solid rgba(240,165,0,.25);white-space:nowrap;}
 .lstrip{display:flex;gap:3px;overflow-x:auto;flex:1;}
 .lstrip::-webkit-scrollbar{height:2px;}
 .lstrip::-webkit-scrollbar-thumb{background:rgba(255,255,255,.06);}
@@ -49,14 +60,14 @@ nav{height:46px;flex-shrink:0;background:#16191f;border-bottom:1px solid rgba(25
 /* PRACTICE TEXT */
 .pzone{background:#16191f;border-bottom:1px solid rgba(255,255,255,.06);padding:8px 14px;flex-shrink:0;}
 .pzone-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
-.pzone-lbl{font-size:8px;font-weight:700;color:#363d52;text-transform:uppercase;letter-spacing:1px;}
+.pzone-lbl{font-size:9px;font-weight:700;color:#8b95b0;text-transform:uppercase;letter-spacing:1px;}
 .lbadge{font-size:9px;font-weight:600;color:#f0a500;background:rgba(240,165,0,.1);padding:2px 7px;border-radius:3px;}
 #target{font-size:20px;font-family:'Noto Sans Oriya',serif;line-height:1.8;word-break:break-all;min-height:24px;}
-.ch{color:#363d52;}.ch.ok{color:#22c55e;}.ch.bad{color:#ef4444;background:rgba(239,68,68,.09);border-radius:2px;}.ch.cur{color:#fff;border-bottom:2px solid #f0a500;}
+.ch{color:#64748b;}.ch.ok{color:#22c55e;}.ch.bad{color:#ef4444;background:rgba(239,68,68,.09);border-radius:2px;}.ch.cur{color:#fff;border-bottom:2px solid #f0a500;}
 
 /* INPUT ZONE */
-.izone{background:#16191f;border-bottom:1px solid rgba(255,255,255,.06);padding:5px 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex-shrink:0;}
-#hi{position:fixed;opacity:0;width:1px;height:1px;top:-999px;left:-999px;}
+.izone{background:#16191f;border-bottom:1px solid rgba(255,255,255,.06);padding:5px 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex-shrink:0;position:relative;}
+#hi{position:absolute;opacity:0;width:1px;height:1px;top:8px;left:12px;pointer-events:none;}
 .tbox{flex:1;min-width:180px;background:#1c2028;border:1.5px solid rgba(255,255,255,.06);border-radius:7px;padding:4px 10px;font-size:18px;font-family:'Noto Sans Oriya',serif;color:#c8d0e0;min-height:32px;cursor:text;word-break:break-all;line-height:1.6;transition:border-color .18s;}
 .tbox.on{border-color:rgba(240,165,0,.35);}.tbox.hl{border-color:rgba(239,68,68,.45);}
 .bcur{display:none;width:2px;height:.82em;background:#f0a500;vertical-align:middle;animation:bl 1s infinite;margin-left:1px;}
@@ -88,8 +99,13 @@ nav{height:46px;flex-shrink:0;background:#16191f;border-bottom:1px solid rgba(25
 .kb-header{padding:4px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:6px;}
 .kb-hint-bar{font-size:11px;color:#f0a500;font-weight:600;min-height:14px;display:flex;align-items:center;gap:5px;}
 .kb-controls{display:flex;gap:4px;}
-.kctrl{font-size:9px;padding:3px 8px;border-radius:4px;background:transparent;border:1px solid rgba(255,255,255,.06);color:#363d52;cursor:pointer;transition:all .12s;font-weight:600;}
-.kctrl.on{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#c8d0e0;}
+.kctrl{font-size:9px;padding:3px 8px;border-radius:4px;background:transparent;border:1px solid rgba(255,255,255,.12);color:#8b95b0;cursor:pointer;transition:all .12s;font-weight:600;}
+.kctrl.on{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#e2e8f0;}
+.hide-odia .rk .rk-top,.hide-odia .rk .rk-bot{opacity:0;}
+.ractions{display:flex;gap:6px;align-items:center;}
+.rbtn{font-size:10px;font-weight:700;padding:4px 10px;border-radius:5px;border:1px solid rgba(255,255,255,.15);background:#1c2028;color:#e2e8f0;cursor:pointer;}
+.rbtn.primary{background:#f0a500;color:#000;border-color:#f0a500;}
+.rweak{font-size:10px;color:#fca5a5;font-weight:600;}
 
 /* KEYBOARD CONTAINER — scrollable, centered */
 .kb-board{
@@ -208,11 +224,12 @@ nav{height:46px;flex-shrink:0;background:#16191f;border-bottom:1px solid rgba(25
 
 <div class="lbar">
   <span class="lbar-lbl">Lessons</span>
+  <span class="rank-pill" id="rankpill" title="Your overall progress">Beginner · 0/36</span>
   <div class="lstrip" id="strip"></div>
   <div class="lnav">
-    <button class="lbtn" onclick="prevL()">←</button>
+    <button class="lbtn" onclick="prevL()" aria-label="Previous lesson">←</button>
     <span id="lcnt">1/36</span>
-    <button class="lbtn" onclick="nextL()">→</button>
+    <button class="lbtn" onclick="nextL()" aria-label="Next lesson">→</button>
   </div>
 </div>
 
@@ -238,13 +255,17 @@ nav{height:46px;flex-shrink:0;background:#16191f;border-bottom:1px solid rgba(25
   <div class="mob-hint"><i class="fa-solid fa-mobile-screen"></i> Tap box → type English → auto-converts to Odia</div>
 </div>
 
-<div class="rbar" id="rbar">
+<div class="rbar" id="rbar" aria-live="polite">
   <div class="rstars" id="rstars"></div>
   <div class="rstat"><div class="rval" id="rwpm">0</div><div class="rlbl">WPM</div></div>
   <div class="rstat"><div class="rval" id="racc">0%</div><div class="rlbl">Accuracy</div></div>
   <div class="rstat"><div class="rval" id="rtime">0s</div><div class="rlbl">Time</div></div>
   <div class="rmsg" id="rmsg"></div>
-  <div class="rnxt"><i class="fa-solid fa-turn-down"></i> Enter = Next</div>
+  <div class="rweak" id="rweak"></div>
+  <div class="ractions">
+    <button class="rbtn" onclick="resetL()"><i class="fa-solid fa-rotate-left"></i> Retry</button>
+    <button class="rbtn primary" onclick="advance()">Next →</button>
+  </div>
 </div>
 
 <div class="kb-sec">
@@ -252,6 +273,9 @@ nav{height:46px;flex-shrink:0;background:#16191f;border-bottom:1px solid rgba(25
     <div class="kb-hint-bar" id="hintbar"><i class="fa-solid fa-hand-point-right"></i> Click the box above and start typing</div>
     <div class="kb-controls">
       <button class="kctrl on" id="thand" onclick="toggleHand()"><i class="fa-solid fa-hand"></i> Hands</button>
+      <button class="kctrl on" id="tlabels" onclick="toggleLabels()"><i class="fa-solid fa-tag"></i> Labels</button>
+      <button class="kctrl" id="tsound" onclick="toggleSound()"><i class="fa-solid fa-volume-xmark"></i> Sound</button>
+      <button class="kctrl" onclick="resetProgress()" title="Clear saved stars"><i class="fa-solid fa-trash"></i> Reset</button>
     </div>
   </div>
 
@@ -317,17 +341,31 @@ nav{height:46px;flex-shrink:0;background:#16191f;border-bottom:1px solid rgba(25
 
 <script src="src/engine.js"></script>
 <script>
-const {H,ZWNJ,KM,FK,FCOL,FSVG,FNAME,ALL,gsplit,applyKey,getNextHint}=OdiaEngine;
+const {H,ZWNJ,KM,FK,FCOL,FSVG,FNAME,ALL,gsplit,applyKey,getNextHint,computeRank}=OdiaEngine;
 
-let idx=0,out='',halant=false,shifted=false,isOn=false,started=false,t0=null,ldone=false,tot=0,cor=0;
+let idx=0,out='',halant=false,shifted=false,isOn=false,started=false,t0=null,ldone=false,tot=0,cor=0,weak={};
 const SC=JSON.parse(localStorage.getItem('odiaV9')||'{}');
-let showHand=true;
+let showHand=true,showLabels=true,soundOn=false,actx=null;
+
+function beep(ok){
+  if(!soundOn)return;
+  try{
+    if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(),g=actx.createGain();
+    o.type='sine';o.frequency.value=ok?520:220;
+    g.gain.setValueAtTime(0.03,actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+0.05);
+    o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+0.05);
+  }catch(e){}
+}
 
 function proc(k,sh){
   if(ldone){if(k==='Enter'){advance();return;}return;}
   if(!started&&k!=='Backspace'&&k!=='Enter'&&out.replace(/[\s\u200C]/g,'').length>=2){started=true;t0=Date.now();}
-  const next=applyKey({out,halant,tot,cor},k,sh,ALL[idx].t);
-  out=next.out;halant=next.halant;tot=next.tot;cor=next.cor;
+  const prevCor=cor,prevTot=tot;
+  const next=applyKey({out,halant,tot,cor,weak},k,sh,ALL[idx].t);
+  out=next.out;halant=next.halant;tot=next.tot;cor=next.cor;weak=next.weak||{};
+  if(tot>prevTot)beep(cor>prevCor);
   if(!started&&out.replace(/[\s\u200C]/g,'').length>=3){started=true;t0=Date.now();}
   render();
 }
@@ -353,13 +391,15 @@ function showResult(ok){
   document.getElementById('rtime').textContent=Math.round(el)+'s';
   document.getElementById('rstars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);
   document.getElementById('rmsg').textContent=['ଆହୁରି ଅଭ୍ୟାସ 💪','ଭଲ! 👍','ଦୁର୍ଦ୍ଧାନ୍ତ! 🌟','Perfect! 🎉'][stars];
+  const wk=Object.entries(weak).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([ch,n])=>`${ch} (${n})`).join(', ');
+  document.getElementById('rweak').textContent=wk?`Weak keys: ${wk}`:'No errors!';
   document.getElementById('rbar').classList.add('show');buildStrip();
 }
 function advance(){if(idx<ALL.length-1)idx++;buildStrip();resetL();}
 function nextL(){if(idx<ALL.length-1)idx++;buildStrip();resetL();}
 function prevL(){if(idx>0)idx--;buildStrip();resetL();}
 function resetL(){
-  out='';halant=false;started=false;ldone=false;tot=0;cor=0;
+  out='';halant=false;started=false;ldone=false;tot=0;cor=0;weak={};
   document.getElementById('tout').textContent='';document.getElementById('rbar').classList.remove('show');
   const L=ALL[idx];const em=L.lv==='beg'?'🌱':L.lv==='int'?'⚡':'🏆';
   document.getElementById('lbadge').textContent=em+' '+L.n;
@@ -370,6 +410,9 @@ function resetL(){
   render();
 }
 function buildStrip(){
+  const r=computeRank(SC);
+  const rp=document.getElementById('rankpill');
+  if(rp)rp.textContent=`${r.rank} · ${r.done}/${r.total} · ★${r.stars}`;
   const s=document.getElementById('strip');s.innerHTML='';
   ALL.forEach((l,i)=>{
     const sc=SC[i]||{stars:0};const div=document.createElement('div');
@@ -404,14 +447,15 @@ function hlNext(tG,oG){
 function activate(){document.getElementById('hi').focus();isOn=true;document.getElementById('tbox').classList.add('on');document.getElementById('bcur').classList.add('show');}
 document.getElementById('hi').addEventListener('blur',()=>{isOn=false;document.getElementById('tbox').classList.remove('on');document.getElementById('bcur').classList.remove('show');});
 document.addEventListener('keydown',e=>{
+  if(e.target&&e.target.id!=='hi'&&(e.target.tagName==='BUTTON'||e.target.tagName==='A')&&(e.key==='Enter'||e.key===' '))return;
   if(e.key==='Shift'){shifted=true;document.getElementById('sbdg').classList.add('on');return;}
-  if(['F5','F12','F1','F2','F3','F4','Tab'].includes(e.key))return;
+  if(['F5','F12','F1','F2','F3','F4','Tab','Escape'].includes(e.key))return;
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   e.preventDefault();if(!isOn)activate();
   const sp={'Backspace':'Backspace',' ':' ','Enter':'Enter','=':'=','-':'-','.':'.',',':',','[':'[',']':']',';':';',"'":"'",'/':"/",'`':'`'};
   const k=sp[e.key]||(e.key.length===1?e.key.toLowerCase():null);if(!k)return;
   proc(k,e.shiftKey);
-  const el=document.getElementById('rk-'+k);
+  const el=document.getElementById('rk-'+(k===' '?'space':k));
   if(el){el.classList.add('pressed');setTimeout(()=>el.classList.remove('pressed'),120);}
   if(e.shiftKey&&k!=='Backspace'&&k!=='Enter'){shifted=false;document.getElementById('sbdg').classList.remove('on');}
 });
@@ -486,6 +530,23 @@ function toggleHand(){
   showHand=!showHand;
   document.getElementById('handswrap').style.display=showHand?'flex':'none';
   document.getElementById('thand').classList.toggle('on',showHand);
+}
+function toggleLabels(){
+  showLabels=!showLabels;
+  document.getElementById('learn-kb').classList.toggle('hide-odia',!showLabels);
+  document.getElementById('tlabels').classList.toggle('on',showLabels);
+}
+function toggleSound(){
+  soundOn=!soundOn;
+  const b=document.getElementById('tsound');
+  b.classList.toggle('on',soundOn);
+  b.innerHTML=soundOn?'<i class="fa-solid fa-volume-high"></i> Sound':'<i class="fa-solid fa-volume-xmark"></i> Sound';
+}
+function resetProgress(){
+  if(!confirm('Reset all saved stars and WPM scores?'))return;
+  localStorage.removeItem('odiaV9');
+  for(const k of Object.keys(SC))delete SC[k];
+  buildStrip();resetL();
 }
 
 buildLearnKB();buildStrip();resetL();

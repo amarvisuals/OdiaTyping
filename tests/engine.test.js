@@ -57,4 +57,15 @@ E.ALL.forEach((lesson, idx) => {
   assert.strictEqual(st.out, '');
 }
 
+// 5. Weak key tracking & rank calculation
+{
+  let st = E.createState();
+  st = E.applyKey(st, 'g', false, 'କ ଗ'); // wrong char for 'କ'
+  assert.strictEqual(st.weak['କ'], 1);
+  const r = E.computeRank({ 0: { stars: 3 }, 1: { stars: 3 }, 2: { stars: 2 }, 3: { stars: 2 } });
+  assert.strictEqual(r.stars, 10);
+  assert.strictEqual(r.done, 4);
+  assert.strictEqual(r.rank, 'Bronze');
+}
+
 console.log(`PASS: All ${E.ALL.length} lessons typable and engine unit tests passed.`);

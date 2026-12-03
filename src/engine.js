@@ -134,7 +134,7 @@
   }
 
   function createState() {
-    return { out: '', halant: false, tot: 0, cor: 0 };
+    return { out: '', halant: false, tot: 0, cor: 0, weak: {} };
   }
 
   function applyKey(state, k, sh, targetText) {
@@ -194,9 +194,29 @@
     const pos = oG.length - 1;
     if (pos >= 0 && pos < tG.length) {
       s.tot++;
-      if (oG[pos] === tG[pos]) s.cor++;
+      if (oG[pos] === tG[pos]) {
+        s.cor++;
+      } else {
+        const exp = tG[pos];
+        if (exp && exp !== ' ') {
+          s.weak = { ...s.weak, [exp]: (s.weak[exp] || 0) + 1 };
+        }
+      }
     }
     return s;
+  }
+
+  function computeRank(scores) {
+    let stars = 0;
+    let done = 0;
+    for (const v of Object.values(scores || {})) {
+      if (v && v.stars > 0) {
+        stars += v.stars;
+        done++;
+      }
+    }
+    const rank = stars >= 90 ? 'Expert' : stars >= 60 ? 'Gold' : stars >= 30 ? 'Silver' : stars >= 10 ? 'Bronze' : 'Beginner';
+    return { stars, done, total: ALL.length, rank };
   }
 
   // Build reverse lookup: char -> { k, sh }
@@ -278,6 +298,6 @@
     KM, FK, FCOL, FSVG, FNAME,
     IV, MT, CON, isCon, isMT, isIV,
     ALL, gsplit, lastCh,
-    createState, applyKey, planGrapheme, plan, getNextHint
+    createState, applyKey, planGrapheme, plan, getNextHint, computeRank
   };
 }));

@@ -1,0 +1,16 @@
+{
+  "name": "ଓଡ଼ିଆ ଟାଇପିଂ ଶିକ୍ଷା — Odia Typing Tutor",
+  "short_name": "OdiaTyping",
+  "description": "Free online Odia typing tutor using Akruti English Phonetic keyboard with 36 lessons, WPM tracking, and finger guide.",
+  "start_url": "/learn",
+  "display": "standalone",
+  "background_color": "#0b0e1a",
+  "theme_color": "#f59e0b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
