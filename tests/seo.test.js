@@ -10,6 +10,8 @@ const publicPages = [
   'about.html',
   'contact.html',
   'odia-typing-government-exam.html',
+  'odia-dtp-online.html',
+  'odia-inscript-vs-akruti.html',
   'privacy.html'
 ];
 
