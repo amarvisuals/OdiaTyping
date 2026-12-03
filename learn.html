@@ -9,9 +9,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:#111318;color:#c8d0e0;overflow:hidden;}
+html,body{min-height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:#111318;color:#c8d0e0;overflow-x:hidden;overflow-y:auto;}
 body{display:flex;flex-direction:column;}
-@media(max-width:767px){html,body{overflow-y:auto;}}
 
 /* NAV */
 nav{height:46px;flex-shrink:0;background:#16191f;border-bottom:1px solid rgba(255,255,255,.06);padding:0 14px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:50;}
@@ -171,14 +170,11 @@ nav{height:46px;flex-shrink:0;background:#16191f;border-bottom:1px solid rgba(25
 /* FOOTER */
 .fstrip{background:#16191f;border-top:1px solid rgba(255,255,255,.06);padding:3px 12px;font-size:8px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;flex-wrap:wrap;gap:3px;color:#363d52;}
 .fstrip a{color:#f0a500;text-decoration:none;}
-.seo-hidden{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;}
+.seq-chip{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:4px;background:#1c2028;border:1px solid rgba(255,255,255,.12);color:#c8d0e0;font-size:11px;font-weight:700;}
+.seq-chip.cur{background:rgba(240,165,0,.18);border-color:#f0a500;color:#fde047;}
 </style>
 </head>
 <body>
-<div class="seo-hidden">
-  <h1>ଓଡ଼ିଆ ଟାଇପିଂ ଅଭ୍ୟାସ — Free Odia Typing Practice with Akruti English Phonetic Keyboard</h1>
-  <p>Practice Odia typing online free with 36 lessons using Akruti English Phonetic keyboard. Transparent hand guide, 10-finger technique, WPM tracking. OSSC OPSC exam prep. f=Halant, Shift+Y=Ya-phala, f+r=Ra-phala.</p>
-</div>
 
 <nav>
   <a href="index.html" class="nb"><div class="nl2">🏛</div><div class="nt">ଓଡ଼ିଆ ଟାଇପିଂ</div></a>
@@ -199,9 +195,9 @@ nav{height:46px;flex-shrink:0;background:#16191f;border-bottom:1px solid rgba(25
   <div style="max-width:900px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;">
     <div style="flex:1;min-width:260px;">
       <h1 style="font-size:13px;font-weight:700;color:#f0a500;margin-bottom:4px;">ଓଡ଼ିଆ ଟାଇପିଂ ଅଭ୍ୟାସ — Free Odia Typing Practice Online</h1>
-      <p style="font-size:11px;color:#5a6480;line-height:1.6;margin:0;">
-        Learn <strong style="color:#c8d0e0;">Akruti English Phonetic keyboard</strong> — the official layout used in Odisha government offices, OSSC &amp; OPSC typing tests, newspapers and DTP centres. 36 lessons from Beginner (vowels, consonants) to Expert (full Odia paragraphs). Track your WPM speed and accuracy after every lesson. No software needed.
-        <a href="guide.html" style="color:#f0a500;text-decoration:none;margin-left:6px;font-size:10px;">Need finger position help? → Finger Guide</a>
+      <p style="font-size:11px;color:#8b95b0;line-height:1.6;margin:0;">
+        This tutor teaches the <strong style="color:#c8d0e0;">Akruti English Phonetic keyboard</strong> (widely used for Odia DTP and everyday typing). Some government typing tests use Odia Inscript — <a href="odia-typing-government-exam.html" style="color:#f0a500;text-decoration:none;">check exam requirements</a>. 36 lessons from Beginner to Expert with WPM and accuracy tracking.
+        <a href="guide.html" style="color:#f0a500;text-decoration:none;margin-left:6px;font-size:10px;">Finger Guide →</a>
       </p>
     </div>
     <div style="font-size:10px;color:#363d52;line-height:1.8;flex-shrink:0;">
@@ -319,49 +315,21 @@ nav{height:46px;flex-shrink:0;background:#16191f;border-bottom:1px solid rgba(25
   <span>f=Halant · Shift+Y=Ya-phala · f+r=Ra-phala · Enter=Next</span>
 </div>
 
+<script src="src/engine.js"></script>
 <script>
-const H='\u0B4D',ZWNJ='\u200C';
-const KM={'`':['\u0B13','\u0B14'],'1':['\u0B67','!'],'2':['\u0B68','@'],'3':['\u0B69','\u0B37'],'4':['\u0B6A','$'],'5':['\u0B6B','\u0B1E'],'6':['\u0B6C','^'],'7':['\u0B6D','&'],'8':['\u0B6E','\u0B19'],'9':['\u0B6F','('],'0':['\u0B66',')'],'-':['',''],'=':['\u0B43','+'],'q':['\u0B09','\u0B0A'],'w':['\u0B0F','\u0B10'],'e':['\u0B47','\u0B48'],'r':['\u0B30',''],'t':['\u0B24','\u0B25'],'y':['\u0B5F',''],'u':['\u0B41','\u0B42'],'i':['\u0B3F','\u0B40'],'o':['\u0B4B','\u0B4C'],'p':['\u0B2A','\u0B2B'],'[':['\u0B21','\u0B22'],']':['',''],'a':['\u0B3E','\u0B05'],'s':['\u0B38','\u0B36'],'d':['\u0B26','\u0B27'],'f':['',''],'g':['\u0B17','\u0B18'],'h':['\u0B39','\u0B37'],'j':['\u0B1C','\u0B1D'],'k':['\u0B15','\u0B16'],'l':['\u0B32','\u0B33'],';':['','\u0B03'],"'":['\u0B1F','\u0B20'],'z':['\u0B07','\u0B08'],'x':['\u0B02','\u0B01'],'c':['\u0B1A','\u0B1B'],'v':['',''],'b':['\u0B2C','\u0B2D'],'n':['\u0B28','\u0B23'],'m':['\u0B2E',''],',':['\u0B06',''],'.':['\u0964',''],'/':['','?'],' ':[' ',' ']};
-const FK={'`':0,'1':0,'2':1,'3':2,'4':3,'5':3,'6':4,'7':4,'8':5,'9':6,'0':7,'-':7,'=':7,'q':0,'w':1,'e':2,'r':3,'t':3,'y':4,'u':4,'i':5,'o':6,'p':7,'[':7,']':7,'a':0,'s':1,'d':2,'f':3,'g':3,'h':4,'j':4,'k':5,'l':6,';':7,"'":7,'z':0,'x':1,'c':2,'v':3,'b':3,'n':4,'m':5,',':6,'.':7,'/':7,' ':8};
-const FCOL=['#94a3b8','#a78bfa','#60a5fa','#34d399','#fbbf24','#60a5fa','#a78bfa','#94a3b8','#c8d0e0'];
-const FSVG=['fl-lp','fl-lr','fl-lm','fl-li','fl-ri','fl-rm','fl-rr','fl-rp',null];
-const FNAME=['L.Pinky','L.Ring','L.Middle','L.Index','R.Index','R.Middle','R.Ring','R.Pinky','Thumbs'];
-const IV=new Set('\u0B05\u0B06\u0B07\u0B08\u0B09\u0B0A\u0B0B\u0B0C\u0B0F\u0B10\u0B13\u0B14'.split(''));
-const MT=new Set('\u0B3E\u0B3F\u0B40\u0B41\u0B42\u0B43\u0B47\u0B48\u0B4B\u0B4C\u0B01\u0B02\u0B03\u0B4D'.split(''));
-const CON=new Set('\u0B15\u0B16\u0B17\u0B18\u0B19\u0B1A\u0B1B\u0B1C\u0B1D\u0B1E\u0B1F\u0B20\u0B21\u0B22\u0B23\u0B24\u0B25\u0B26\u0B27\u0B28\u0B2A\u0B2B\u0B2C\u0B2D\u0B2E\u0B5F\u0B30\u0B32\u0B33\u0B38\u0B36\u0B37\u0B39'.split(''));
-const isCon=c=>CON.has(c),isMT=c=>MT.has(c),isIV=c=>IV.has(c);
-
-const ALL=[
-  {lv:'beg',n:'Home Row',t:'କ ଗ ହ ଜ ଲ ସ ଦ ନ ମ'},{lv:'beg',n:'Vowels A–U',t:'ଅ ଆ ଇ ଈ ଉ ଊ'},{lv:'beg',n:'Vowels E–O',t:'ଏ ଐ ଓ ଔ'},{lv:'beg',n:'Consonants 1',t:'କ ଖ ଗ ଘ ଙ ଚ ଛ ଜ ଝ ଞ'},{lv:'beg',n:'Consonants 2',t:'ତ ଥ ଦ ଧ ନ ପ ଫ ବ ଭ ମ'},{lv:'beg',n:'Consonants 3',t:'ୟ ର ଲ ଳ ସ ଶ ଷ ହ'},{lv:'beg',n:'Numbers',t:'୧ ୨ ୩ ୪ ୫ ୬ ୭ ୮ ୯ ୦'},{lv:'beg',n:'AA Matra',t:'କା ଗା ହା ଜା ଲା ସା ନା ମା'},{lv:'beg',n:'I/II Matra',t:'କି କୀ ଗି ଗୀ ସି ସୀ ନି ନୀ'},{lv:'beg',n:'U/UU Matra',t:'କୁ କୂ ଗୁ ଗୂ ସୁ ସୂ ନୁ ନୂ'},{lv:'beg',n:'E/AI Matra',t:'କେ କୈ ଗେ ଗୈ ସେ ସୈ ନେ ନୈ'},{lv:'beg',n:'O/AU Matra',t:'କୋ କୌ ଗୋ ଗୌ ସୋ ସୌ ନୋ ନୌ'},
-  {lv:'int',n:'All Matras',t:'କା କି କୀ କୁ କୂ କୃ କେ କୈ କୋ କୌ'},{lv:'int',n:'Words 1',t:'ଘର ଜଳ ନଦୀ ଆକାଶ ମାତା ପିତା'},{lv:'int',n:'Words 2',t:'ଭୂମି ଗଛ ଫୁଲ ଫଳ ଜଳ ବାୟୁ'},{lv:'int',n:'Conjuncts',t:'କ୍ତ ନ୍ତ ସ୍ତ ଦ୍ୱ ଶ୍ଚ'},{lv:'int',n:'Ra-Phala',t:'ଗ୍ର ପ୍ର କ୍ର ଦ୍ର ବ୍ର ଶ୍ର'},{lv:'int',n:'Ya-Phala',t:'କ୍ୟ ଗ୍ୟ ସ୍ୟ ବ୍ୟ ଦ୍ୟ'},{lv:'int',n:'Reph',t:'ର୍କ ର୍ଗ ର୍ତ ର୍ଦ ର୍ପ'},{lv:'int',n:'Anusvara',t:'କଂ ଗଂ ହଂ ସଂ ଜଂ ଦଂ'},{lv:'int',n:'Sentence 1',t:'ଓଡ଼ିଆ ଆମ ମାତୃଭାଷା ।'},{lv:'int',n:'Sentence 2',t:'ଜ୍ଞାନ ହିଁ ଶକ୍ତି ।'},{lv:'int',n:'Sentence 3',t:'ଶ୍ରମ ହିଁ ଧର୍ମ ।'},{lv:'int',n:'Sentence 4',t:'ଜଳ ହିଁ ଜୀବନ ।'},
-  {lv:'exp',n:'ଭାରତ ସଂସ୍କୃତି',t:'ଭାରତ ଏକ ବିଶାଳ ଓ ବିବିଧ ସଂସ୍କୃତିର ଦେଶ । ଏ ବିଭିନ୍ନତା ମଧ୍ୟରେ ଏକତା ।'},{lv:'exp',n:'ଜଗନ୍ନାଥ ଧାମ',t:'ପୁରୀ ସ୍ଥିତ ଜଗନ୍ନାଥ ମନ୍ଦିର ଭାରତର ଏକ ପ୍ରସିଦ୍ଧ ଚାର ଧାମ ।'},{lv:'exp',n:'ଓଡ଼ିଶା ଐତିହ୍ୟ',t:'ଓଡ଼ିଶୀ ନୃତ୍ୟ ଓ ଜଗ ବିଖ୍ୟାତ କୋଣାର୍କ ଆମ ଓଡ଼ିଶାର ଅହଂକାର ।'},{lv:'exp',n:'ଦୟା ଓ ପ୍ରେମ',t:'ଦୟା ଓ ନିଃସ୍ୱାର୍ଥ ପ୍ରେମ ହିଁ ସବୁଠୁ ବଡ଼ ଧର୍ମ ।'},{lv:'exp',n:'ସ୍ୱପ୍ନ ଓ ଲକ୍ଷ୍ୟ',t:'ଉଚ୍ଚ ସ୍ୱପ୍ନ ଦେଖ ଓ ଦୃଢ଼ ଲକ୍ଷ୍ୟ ସ୍ଥିର କର ।'},{lv:'exp',n:'ମଣିଷ ସ୍ୱଭାବ',t:'ମଣିଷ ସ୍ୱଭାବ ଦ୍ୱାରା ଏକ ସ୍ନେହ ପ୍ରବଣ ପ୍ରାଣୀ ।'},{lv:'exp',n:'ମନ ଓ ଭାବନା',t:'ମଣିଷର ମନ ଏକ ଅଦ୍ଭୁତ ଅସୀମ ଶକ୍ତି ।'},{lv:'exp',n:'ସାହସ ଓ ବଳ',t:'ଯିଏ ଦୃଢ଼ ଭାବରେ ଆଗ ବଢ଼େ, ସଫଳତା ତା ପାଇଁ ।'},{lv:'exp',n:'ଜ୍ଞାନ ଓ ଆଲୋ',t:'ଜ୍ଞାନ ହିଁ ଅଜ୍ଞାନ ଅନ୍ଧାରୁ ମୁକ୍ତି ଦେଉଥିବା ଆଲୋକ ।'},{lv:'exp',n:'ପ୍ରକୃତି ଓ ଜଳ',t:'ସବୁଜ ଗଛ ଓ ନୀଳ ଆକାଶ ଆମ ଜୀବନ ଧାରଣର ଆଧାର ।'},{lv:'exp',n:'ମାଆ ଓ ସ୍ନେହ',t:'ମାଆ ହେଉଛନ୍ତି ଈଶ୍ୱରଙ୍କ ଶ୍ରେଷ୍ଠ ଉପହାର ।'},{lv:'exp',n:'ଶ୍ରମ ଓ ସଫଳ',t:'ନିଷ୍ଠା ଦ୍ୱାରା ଯେ କୌଣସି ଲକ୍ଷ୍ୟ ହାସଲ ।'},
-];
+const {H,ZWNJ,KM,FK,FCOL,FSVG,FNAME,ALL,gsplit,applyKey,getNextHint}=OdiaEngine;
 
 let idx=0,out='',halant=false,shifted=false,isOn=false,started=false,t0=null,ldone=false,tot=0,cor=0;
 const SC=JSON.parse(localStorage.getItem('odiaV9')||'{}');
 let showHand=true;
 
-function gsplit(s){try{return[...new Intl.Segmenter('or',{granularity:'grapheme'}).segment(s)].map(x=>x.segment);}catch{return[...s];}}
-function lastCh(){for(let i=out.length-1;i>=0;i--)if(out[i]!==ZWNJ)return out[i];return '';}
-
 function proc(k,sh){
   if(ldone){if(k==='Enter'){advance();return;}return;}
-  if(k==='Backspace'){const g=gsplit(out);if(g.length){g.pop();out=g.join('');}halant=false;render();return;}
-  if(k==='Enter')return;
-  if(k===' '){if(halant){out+=H;halant=false;}else out+=' ';countA();render();return;}
-  if(sh&&k==='7'){out+='\u0B30'+H;render();return;}
-  if(sh&&k==='y'){out+=H+'\u0B5F';halant=false;countA();render();return;}
-  if(!sh&&k==='f'){if(isCon(lastCh()))halant=true;render();return;}
-  const m=KM[k];if(!m)return;
-  const ch=sh?m[1]:m[0];if(!ch)return;
-  if(halant){isCon(ch)?out+=H+ch:out+=ch;halant=false;}
-  else{(isMT(ch)&&isIV(lastCh()))?out+=ZWNJ+ch:out+=ch;}
-  countA();render();
-}
-function countA(){
+  if(!started&&k!=='Backspace'&&k!=='Enter'&&out.replace(/[\s\u200C]/g,'').length>=2){started=true;t0=Date.now();}
+  const next=applyKey({out,halant,tot,cor},k,sh,ALL[idx].t);
+  out=next.out;halant=next.halant;tot=next.tot;cor=next.cor;
   if(!started&&out.replace(/[\s\u200C]/g,'').length>=3){started=true;t0=Date.now();}
-  const tG=gsplit(ALL[idx].t),oG=gsplit(out);const pos=oG.length-1;
-  if(pos>=0&&pos<tG.length){tot++;if(oG[pos]===tG[pos])cor++;}
+  render();
 }
 function render(){
   document.getElementById('tout').textContent=out;
@@ -417,19 +385,21 @@ function hlNext(tG,oG){
   document.querySelectorAll('.rk.glow').forEach(k=>k.classList.remove('glow'));
   clearFingers();
   const bar=document.getElementById('hintbar');
-  if(oG.length>=tG.length)return;
-  const nc=tG[oG.length];if(!nc||nc===' ')return;
-  const fc=[...nc.replace(ZWNJ,'')][0];if(!fc)return;
-  for(const[k,v]of Object.entries(KM)){
-    if(v[0]===fc||v[1]===fc){
-      const kEl=document.getElementById('rk-'+k);if(kEl)kEl.classList.add('glow');
-      const fi=FK[k]??4;const fid=FSVG[fi];const col=FCOL[fi];
-      if(fid){const fEl=document.getElementById(fid);if(fEl){fEl.classList.add('active');fEl.style.setProperty('--fc',col);}}
-      const isS=v[1]===fc;
-      bar.innerHTML=`<span style="color:${col}"><i class="fa-solid fa-hand-point-right"></i> ${isS?'<b>Shift</b> + ':''}<b style="font-size:14px;color:#111;">${k.toUpperCase()}</b>&nbsp;·&nbsp;${FNAME[fi]}</span>`;
-      return;
-    }
-  }
+  const mobHint=document.querySelector('.mob-hint');
+  const hint=getNextHint(ALL[idx].t,out,halant);
+  if(!hint){if(mobHint)mobHint.textContent='Tap above to type';return;}
+  const k=hint.next.k;
+  const kEl=document.getElementById('rk-'+(k===' '?'space':k));
+  if(kEl)kEl.classList.add('glow');
+  const fi=FK[k]??4;const fid=FSVG[fi];const col=FCOL[fi];
+  if(fid){const fEl=document.getElementById(fid);if(fEl){fEl.classList.add('active');fEl.style.setProperty('--fc',col);}}
+  const chips=hint.seq.map((s,si)=>{
+    const lbl=(s.sh?'⇧+':'')+(s.k===' '?'Space':s.k.toUpperCase());
+    return `<span class="seq-chip${si===hint.stepIdx?' cur':''}">${lbl}</span>`;
+  }).join('<span style="color:#5a6480;">→</span>');
+  const html=`<span style="color:${col};display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;"><i class="fa-solid fa-hand-point-right"></i> ${chips} <span style="font-size:10px;color:#8b95b0;">(${FNAME[fi]})</span></span>`;
+  bar.innerHTML=html;
+  if(mobHint)mobHint.innerHTML=html;
 }
 function activate(){document.getElementById('hi').focus();isOn=true;document.getElementById('tbox').classList.add('on');document.getElementById('bcur').classList.add('show');}
 document.getElementById('hi').addEventListener('blur',()=>{isOn=false;document.getElementById('tbox').classList.remove('on');document.getElementById('bcur').classList.remove('show');});
@@ -457,7 +427,7 @@ if(isMob){
 }else{hiEl.setAttribute('inputmode','none');}
 
 // BUILD KEYBOARD — exact same as guide.html but keys get id="rk-{key}"
-const KM_G={'`':['\u0B13','\u0B14',0],'1':['\u0B67','!',0],'2':['\u0B68','@',1],'3':['\u0B69','\u0B37',2],'4':['\u0B6A','$',3],'5':['\u0B6B','\u0B1E',3],'6':['\u0B6C','^',4],'7':['\u0B6D','&',4],'8':['\u0B6E','\u0B19',5],'9':['\u0B6F','(',6],'0':['\u0B66',')',7],'-':['','\u0B1E',7],'=':['ୃ','+',7],'q':['\u0B09','\u0B0A',0],'w':['\u0B0F','\u0B10',1],'e':['\u0B47','\u0B48',2],'r':['\u0B30','',3],'t':['\u0B24','\u0B25',3],'y':['\u0B5F','Y↑',4],'u':['\u0B41','\u0B42',4],'i':['\u0B3F','\u0B40',5],'o':['\u0B4B','\u0B4C',6],'p':['\u0B2A','\u0B2B',7],'[':['\u0B21','\u0B22',7],']':['','',7],'a':['\u0B3E','\u0B05',0],'s':['\u0B38','\u0B36',1],'d':['\u0B26','\u0B27',2],'f':['HL↓','',3],'g':['\u0B17','\u0B18',3],'h':['\u0B39','\u0B37',4],'j':['\u0B1C','\u0B1D',4],'k':['\u0B15','\u0B16',5],'l':['\u0B32','\u0B33',6],';':['','\u0B03',7],"'":['\u0B1F','\u0B20',7],'z':['\u0B07','\u0B08',0],'x':['\u0B02','\u0B01',1],'c':['\u0B1A','\u0B1B',2],'v':['','',3],'b':['\u0B2C','\u0B2D',3],'n':['\u0B28','\u0B23',4],'m':['\u0B2E','',5],',':['\u0B06','',6],'.':['\u0964','',7],'/':['','?',7]};
+const KM_G={'`':['\u0B13','\u0B14',0],'1':['\u0B67','!',0],'2':['\u0B68','@',1],'3':['\u0B69','\u0B37',2],'4':['\u0B6A','$',3],'5':['\u0B6B','\u0B1E',3],'6':['\u0B6C','^',4],'7':['\u0B6D','&',4],'8':['\u0B6E','\u0B19',5],'9':['\u0B6F','(',6],'0':['\u0B66',')',7],'-':['','\u0B1E',7],'=':['ୃ','+',7],'q':['\u0B09','\u0B0A',0],'w':['\u0B0F','\u0B10',1],'e':['\u0B47','\u0B48',2],'r':['\u0B30','',3],'t':['\u0B24','\u0B25',3],'y':['\u0B5F','Y↑',4],'u':['\u0B41','\u0B42',4],'i':['\u0B3F','\u0B40',5],'o':['\u0B4B','\u0B4C',6],'p':['\u0B2A','\u0B2B',7],'[':['\u0B21','\u0B22',7],']':['\u0B3C','',7],'a':['\u0B3E','\u0B05',0],'s':['\u0B38','\u0B36',1],'d':['\u0B26','\u0B27',2],'f':['HL↓','',3],'g':['\u0B17','\u0B18',3],'h':['\u0B39','\u0B37',4],'j':['\u0B1C','\u0B1D',4],'k':['\u0B15','\u0B16',5],'l':['\u0B32','\u0B33',6],';':['\u0B2F','\u0B03',7],"'":['\u0B1F','\u0B20',7],'z':['\u0B07','\u0B08',0],'x':['\u0B02','\u0B01',1],'c':['\u0B1A','\u0B1B',2],'v':['\u0B71','',3],'b':['\u0B2C','\u0B2D',3],'n':['\u0B28','\u0B23',4],'m':['\u0B2E','',5],',':['\u0B06',',',6],'.':['\u0964','',7],'/':['','?',7]};
 const ROWS=[['`','1','2','3','4','5','6','7','8','9','0','-','='],['q','w','e','r','t','y','u','i','o','p','[',']'],['a','s','d','f','g','h','j','k','l',';',"'"],['z','x','c','v','b','n','m',',','.','/',]];
 const FC_G=['rk-f0','rk-f1','rk-f2','rk-f3','rk-f4','rk-f5','rk-f6','rk-f7'];
 const HOME_BUMP=new Set(['f','j']);
@@ -503,6 +473,7 @@ function buildLearnKB(){
   sr.appendChild(mkSpG('Alt','wide sp-key'));
   const sp=document.createElement('div');
   sp.className='rk rk-thumb space-rk';
+  sp.id='rk-space';
   sp.innerHTML='<span class="rk-top"></span><span class="rk-bot">SPACE</span>';
   sp.onclick=()=>{proc(' ',false);activate();};
   sr.appendChild(sp);

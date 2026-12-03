@@ -1,0 +1,60 @@
+const assert = require('assert');
+const E = require('../src/engine.js');
+
+// 1. Typability test: every single lesson in ALL must be 100% completable via plan()
+E.ALL.forEach((lesson, idx) => {
+  const steps = E.plan(lesson.t);
+  let state = E.createState();
+  for (const step of steps) {
+    state = E.applyKey(state, step.k, step.sh, lesson.t);
+  }
+  assert.strictEqual(
+    state.out,
+    lesson.t,
+    `Lesson ${idx + 1} (${lesson.n}) failed typability.\nExpected: ${lesson.t}\nActual:   ${state.out}`
+  );
+});
+
+// 2. Conjunct hint progression test (କ୍ତ -> k, f, t)
+{
+  const target = 'କ୍ତ';
+  let st = E.createState();
+  let hint = E.getNextHint(target, st.out, st.halant);
+  assert.strictEqual(hint.next.k, 'k');
+  assert.strictEqual(hint.seq.map((s) => s.k).join(' '), 'k f t');
+
+  st = E.applyKey(st, 'k', false, target);
+  hint = E.getNextHint(target, st.out, st.halant);
+  assert.strictEqual(hint.next.k, 'f');
+
+  st = E.applyKey(st, 'f', false, target);
+  hint = E.getNextHint(target, st.out, st.halant);
+  assert.strictEqual(hint.next.k, 't');
+
+  st = E.applyKey(st, 't', false, target);
+  assert.strictEqual(st.out, 'କ୍ତ');
+  assert.strictEqual(E.getNextHint(target, st.out, st.halant), null);
+}
+
+// 3. Nukta test (ଡ଼ -> [ + ])
+{
+  const target = 'ଡ଼';
+  let st = E.createState();
+  st = E.applyKey(st, '[', false, target);
+  const hint = E.getNextHint(target, st.out, st.halant);
+  assert.strictEqual(hint.next.k, ']');
+  st = E.applyKey(st, ']', false, target);
+  assert.strictEqual(st.out, 'ଡ଼');
+}
+
+// 4. Backspace by grapheme & Ya-phala shortcut
+{
+  let st = E.createState();
+  st = E.applyKey(st, 'k', false);
+  st = E.applyKey(st, 'y', true); // Shift+Y -> କ୍ୟ
+  assert.strictEqual(st.out, 'କ\u0B4D\u0B5F');
+  st = E.applyKey(st, 'Backspace', false);
+  assert.strictEqual(st.out, '');
+}
+
+console.log(`PASS: All ${E.ALL.length} lessons typable and engine unit tests passed.`);

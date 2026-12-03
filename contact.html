@@ -115,10 +115,10 @@ footer p{font-size:11px;color:var(--text3);}
       <h2><i class="fa-solid fa-paper-plane" style="color:var(--accent)"></i> Send a Message</h2>
       <p class="form-sub">We read every message and respond personally.</p>
       <form onsubmit="submitForm(event)">
-        <div class="form-group"><label><i class="fa-solid fa-user"></i> Your Name</label><input type="text" placeholder="Enter your full name" required/></div>
-        <div class="form-group"><label><i class="fa-solid fa-envelope"></i> Email Address</label><input type="email" placeholder="your@email.com" required/></div>
+        <div class="form-group"><label><i class="fa-solid fa-user"></i> Your Name</label><input type="text" id="cname" placeholder="Enter your full name" required/></div>
+        <div class="form-group"><label><i class="fa-solid fa-envelope"></i> Email Address</label><input type="email" id="cemail" placeholder="your@email.com" required/></div>
         <div class="form-group"><label><i class="fa-solid fa-tag"></i> Subject</label>
-          <select>
+          <select id="csubj">
             <option>General Feedback</option>
             <option>Bug Report — Keyboard Mapping Issue</option>
             <option>Suggest a New Lesson</option>
@@ -127,9 +127,9 @@ footer p{font-size:11px;color:var(--text3);}
             <option>Other</option>
           </select>
         </div>
-        <div class="form-group"><label><i class="fa-solid fa-message"></i> Your Message</label><textarea placeholder="Describe your feedback, issue or question in detail..." required></textarea></div>
-        <button type="submit" class="submit-btn"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
-        <div class="success-msg" id="success-msg"><i class="fa-solid fa-circle-check"></i> ଧନ୍ୟବାଦ! Message received. We'll reply within 48 hours.</div>
+        <div class="form-group"><label><i class="fa-solid fa-message"></i> Your Message</label><textarea id="cmsg" placeholder="Describe your feedback, issue or question in detail..." required></textarea></div>
+        <button type="submit" class="submit-btn"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</button>
+        <div class="success-msg" id="success-msg"><i class="fa-solid fa-arrow-up-right-from-square"></i> Opening WhatsApp with your message...</div>
       </form>
     </div>
   </div>
@@ -153,7 +153,17 @@ footer p{font-size:11px;color:var(--text3);}
   <p>© 2026 ଓଡ଼ିଆ ଟାଇପିଂ ଶିକ୍ଷା · <a href="https://www.amarvisualstudio.in" target="_blank" style="color:var(--accent);text-decoration:none;">Amar Visual Studio</a> · +91 63728 85071</p>
 </footer>
 <script>
-function submitForm(e){e.preventDefault();document.getElementById('success-msg').style.display='block';e.target.reset();setTimeout(()=>document.getElementById('success-msg').style.display='none',6000);}
+function submitForm(e){
+  e.preventDefault();
+  const name=document.getElementById('cname').value.trim();
+  const email=document.getElementById('cemail').value.trim();
+  const subj=document.getElementById('csubj').value;
+  const msg=document.getElementById('cmsg').value.trim();
+  const text=`[odiatyping.in] ${subj}\nName: ${name}\nEmail: ${email}\n\n${msg}`;
+  document.getElementById('success-msg').style.display='block';
+  window.open('https://wa.me/916372885071?text='+encodeURIComponent(text),'_blank','noopener');
+  setTimeout(()=>document.getElementById('success-msg').style.display='none',5000);
+}
 const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 </script>
