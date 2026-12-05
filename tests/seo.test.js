@@ -6,10 +6,12 @@ const root = path.resolve(__dirname, '..');
 const publicPages = [
   'index.html',
   'learn.html',
+  'odia-typing-test.html',
   'guide.html',
   'about.html',
   'contact.html',
   'odia-typing-government-exam.html',
+  'odia-inscript-typing.html',
   'odia-dtp-online.html',
   'odia-inscript-vs-akruti.html',
   'privacy.html'
@@ -28,10 +30,15 @@ for (const file of publicPages) {
   const h1s = html.match(/<h1[\s>]/gi) || [];
   assert.strictEqual(h1s.length, 1, `${file} should have exactly 1 <h1>, found ${h1s.length}`);
 
-  // 2. Title and meta description present
-  assert.ok(/<title>[^<]+<\/title>/i.test(html), `${file} missing <title>`);
-  assert.ok(/<meta\s+name="description"\s+content="[^"]+"/i.test(html), `${file} missing meta description`);
+  // 2. Title, meta description, favicon, and og:image present & well-sized
+  const tMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
+  assert.ok(tMatch && tMatch[1].trim().length > 0, `${file} missing <title>`);
+  assert.ok(tMatch[1].trim().length <= 70, `${file} <title> too long (${tMatch[1].trim().length})`);
+  const dMatch = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+  assert.ok(dMatch && dMatch[1].length > 0, `${file} missing meta description`);
+  assert.ok(dMatch[1].length <= 160, `${file} meta description too long (${dMatch[1].length})`);
   assert.ok(html.includes('favicon.svg'), `${file} missing favicon.svg`);
+  assert.ok(html.includes('og-image.svg'), `${file} missing og:image`);
 
   // 3. No banned / contradictory claims
   for (const rx of bannedPatterns) {
