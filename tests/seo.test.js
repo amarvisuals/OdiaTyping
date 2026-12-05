@@ -40,6 +40,7 @@ for (const file of publicPages) {
   assert.ok(dMatch[1].length <= 160, `${file} meta description too long (${dMatch[1].length})`);
   assert.ok(html.includes('favicon.svg'), `${file} missing favicon.svg`);
   assert.ok(html.includes('og-image.svg'), `${file} missing og:image`);
+  assert.ok(/<meta\s+name="robots"/i.test(html), `${file} missing robots meta`);
 
   // 3. No banned / contradictory claims
   for (const rx of bannedPatterns) {
