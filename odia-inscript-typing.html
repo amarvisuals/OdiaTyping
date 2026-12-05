@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
@@ -70,215 +71,266 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
 }
 </style>
 </head>
+
 <body>
-<nav>
-  <a href="index.html" class="brand">🏛 ଓଡ଼ିଆ ଟାଇପିଂ ଶିକ୍ଷା</a>
-  <div class="links">
-    <a href="index.html">Home</a>
-    <a href="learn.html">Akruti Lessons</a>
-    <a href="odia-typing-test.html">Akruti WPM Test</a>
-    <a href="odia-conjuncts.html">Conjuncts</a>
-    <a href="odia-typing-government-exam.html">Govt Exam</a>
-    <a href="learn.html" class="cta">Start Free</a>
-  </div>
-</nav>
-
-<main>
-  <h1>Odia Inscript Exam Simulator &amp; Guide</h1>
-  <p class="sub">Practice <strong>Odia Inscript</strong> (vowel matras on left hand, consonants on right hand) or <strong>English</strong> in timed OSSC/OSSSC exam mode. Always verify official rules on <code>ossc.gov.in</code> / <code>osssc.gov.in</code>.</p>
-
-  <div class="modes">
-    <button class="pill active" onclick="setMode('odia5',this)">Odia Inscript · 5 Min Drill</button>
-    <button class="pill" onclick="setMode('odia25',this)">OSSC Odia Inscript · 25 Min</button>
-    <button class="pill" onclick="setMode('eng10',this)">OSSC English · 10 Min</button>
-    <button class="btn btn-dark" onclick="resetExam()"><i class="fa-solid fa-rotate-left"></i> Reset</button>
-    <button class="btn btn-dark" onclick="finishExam()"><i class="fa-solid fa-flag-checkered"></i> Finish Now</button>
-  </div>
-
-  <div class="stats">
-    <div class="stat"><div class="sval" id="etime">05:00</div><div class="slbl">Time Left</div></div>
-    <div class="stat"><div class="sval" id="egross">0</div><div class="slbl">Gross WPM</div></div>
-    <div class="stat"><div class="sval" id="enet">0</div><div class="slbl">Net WPM</div></div>
-    <div class="stat"><div class="sval" id="eacc">100%</div><div class="slbl">Accuracy</div></div>
-  </div>
-
-  <div class="scorecard" id="scorecard" aria-live="polite">
-    <h2 style="margin-top:0;color:#fff;">Exam Scorecard — odiatyping.in</h2>
-    <p id="sc-text" style="font-size:15px;color:#e2e8f0;margin-bottom:12px;"></p>
-    <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
-      <button class="btn btn-amber" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> Print / Save Scorecard PDF</button>
-      <button class="btn btn-dark" onclick="resetExam()">Try Another Attempt</button>
+  <nav>
+    <a href="index.html" class="brand">🏛 ଓଡ଼ିଆ ଟାଇପିଂ ଶିକ୍ଷା</a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="learn.html">Akruti Lessons</a>
+      <a href="odia-typing-test.html">Akruti WPM Test</a>
+      <a href="odia-conjuncts.html">Conjuncts</a>
+      <a href="odia-typing-government-exam.html">Govt Exam</a>
+      <a href="learn.html" class="cta">Start Free</a>
     </div>
-  </div>
+  </nav>
 
-  <section class="card" aria-label="Odia Inscript exam simulator">
-    <div id="exam-target"></div>
-    <textarea id="ins-box" placeholder="Click here and start typing (Timer starts on first keystroke)..." aria-label="Exam typing area"></textarea>
-  </section>
+  <main>
+    <h1>Odia Inscript Exam Simulator &amp; Guide</h1>
+    <p class="sub">Practice <strong>Odia Inscript</strong> (vowel matras on left hand, consonants on right hand) or
+      <strong>English</strong> in timed OSSC/OSSSC exam mode. Always verify official rules on <code>ossc.gov.in</code> /
+      <code>osssc.gov.in</code>.
+    </p>
 
-  <h2>Quick Odia Inscript Key Reference</h2>
-  <table>
-    <thead>
-      <tr><th>Hand / Role</th><th>English Keys (Normal)</th><th>Odia Output</th><th>With Shift</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>Left Hand (Matras / Vowels)</strong></td><td><code>e</code> <code>f</code> <code>r</code> <code>g</code> <code>t</code> <code>s</code> <code>w</code> <code>a</code> <code>q</code></td><td><code>ା</code> <code>ି</code> <code>ୀ</code> <code>ୁ</code> <code>ୂ</code> <code>େ</code> <code>ୈ</code> <code>ୋ</code> <code>ୌ</code></td><td><code>ଆ</code> <code>ଇ</code> <code>ଈ</code> <code>ଉ</code> <code>ଊ</code> <code>ଏ</code> <code>ଐ</code> <code>ଓ</code> <code>ଔ</code></td></tr>
-      <tr><td><strong>Left Index (Halant)</strong></td><td><code>d</code></td><td><code>୍</code> (Halant)</td><td><code>ଅ</code> (Shift+D)</td></tr>
-      <tr><td><strong>Right Hand (Consonants)</strong></td><td><code>k</code> <code>i</code> <code>u</code> <code>h</code> <code>p</code> <code>l</code> <code>o</code> <code>v</code> <code>n</code> <code>c</code></td><td><code>କ</code> <code>ଗ</code> <code>ହ</code> <code>ପ</code> <code>ଜ</code> <code>ତ</code> <code>ଦ</code> <code>ନ</code> <code>ଲ</code> <code>ମ</code></td><td><code>ଖ</code> <code>ଘ</code> <code>ଙ</code> <code>ଫ</code> <code>ଝ</code> <code>ଥ</code> <code>ଧ</code> <code>ଶ</code> <code>ଷ</code> <code>ଣ</code></td></tr>
-    </tbody>
-  </table>
+    <div class="modes">
+      <button class="pill active" onclick="setMode('odia5',this)">Odia Inscript · 5 Min Drill</button>
+      <button class="pill" onclick="setMode('odia25',this)">OSSC Odia Inscript · 25 Min</button>
+      <button class="pill" onclick="setMode('eng10',this)">OSSC English · 10 Min</button>
+      <button class="btn btn-dark" onclick="resetExam()"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+      <button class="btn btn-dark" onclick="finishExam()"><i class="fa-solid fa-flag-checkered"></i> Finish Now</button>
+    </div>
 
-  <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
-    <a href="odia-typing-government-exam.html" class="btn btn-amber">OSSC / OSSSC Exam Rules →</a>
-    <a href="learn.html" class="btn btn-blue">Practice 36 Akruti Lessons</a>
-    <a href="odia-conjuncts.html" class="btn btn-blue">50+ Odia Conjuncts Drill</a>
-  </div>
-</main>
+    <div class="stats">
+      <div class="stat">
+        <div class="sval" id="etime">05:00</div>
+        <div class="slbl">Time Left</div>
+      </div>
+      <div class="stat">
+        <div class="sval" id="egross">0</div>
+        <div class="slbl">Gross WPM</div>
+      </div>
+      <div class="stat">
+        <div class="sval" id="enet">0</div>
+        <div class="slbl">Net WPM</div>
+      </div>
+      <div class="stat">
+        <div class="sval" id="eacc">100%</div>
+        <div class="slbl">Accuracy</div>
+      </div>
+    </div>
 
-<footer>
-  <p>
-    <a href="index.html">Home</a>
-    <a href="learn.html">Learn</a>
-    <a href="odia-typing-test.html">Speed Test</a>
-    <a href="odia-conjuncts.html">Conjuncts</a>
-    <a href="guide.html">Finger Guide</a>
-    <a href="privacy.html">Privacy Policy</a>
-  </p>
-  <p style="margin-top:8px;">© 2026 ଓଡ଼ିଆ ଟାଇପିଂ ଶିକ୍ଷା (odiatyping.in)</p>
-</footer>
+    <div class="scorecard" id="scorecard" aria-live="polite">
+      <h2 style="margin-top:0;color:#fff;">Exam Scorecard — odiatyping.in</h2>
+      <p id="sc-text" style="font-size:15px;color:#e2e8f0;margin-bottom:12px;"></p>
+      <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-amber" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> Print / Save
+          Scorecard PDF</button>
+        <button class="btn btn-dark" onclick="resetExam()">Try Another Attempt</button>
+      </div>
+    </div>
 
-<script src="src/analytics.js"></script>
-<script>
-const INS = {
-  'd': ['\u0B4D', '\u0B05'], 'e': ['\u0B3E', '\u0B06'], 'f': ['\u0B3F', '\u0B07'],
-  'r': ['\u0B40', '\u0B08'], 'g': ['\u0B41', '\u0B09'], 't': ['\u0B42', '\u0B0A'],
-  's': ['\u0B47', '\u0B0F'], 'w': ['\u0B48', '\u0B10'], 'a': ['\u0B4B', '\u0B13'],
-  'q': ['\u0B4C', '\u0B14'], 'x': ['\u0B02', '\u0B01'], '=': ['\u0B43', '\u0B0B'],
-  'k': ['\u0B15', '\u0B16'], 'i': ['\u0B17', '\u0B18'], 'u': ['\u0B39', '\u0B19'],
-  ';': ['\u0B1A', '\u0B1B'], 'p': ['\u0B1C', '\u0B1D'], '}': ['\u0B1E', ''],
-  "'": ['\u0B1F', '\u0B20'], '[': ['\u0B21', '\u0B22'], 'l': ['\u0B24', '\u0B25'],
-  'o': ['\u0B26', '\u0B27'], 'v': ['\u0B28', ''], 'h': ['\u0B2A', '\u0B2B'],
-  'y': ['\u0B2C', '\u0B2D'], 'c': ['\u0B2E', '\u0B23'], '/': ['\u0B2F', '\u0B5F'],
-  'j': ['\u0B30', ''], 'n': ['\u0B32', '\u0B33'], 'b': ['\u0B35', ''],
-  'm': ['\u0B38', '\u0B36'], ',': [',', '\u0B37'], '.': ['.', '\u0964'],
-  ']': ['\u0B3C', ''], ' ': [' ', ' ']
-};
+    <section class="card" aria-label="Odia Inscript exam simulator">
+      <div id="exam-target"></div>
+      <textarea id="ins-box" placeholder="Click here and start typing (Timer starts on first keystroke)..."
+        aria-label="Exam typing area"></textarea>
+    </section>
 
-const MODES = {
-  odia5:  { sec: 300,  lang: 'or', text: 'ଓଡ଼ିଆ ଆମ ମାତୃଭାଷା । ଜ୍ଞାନ ହିଁ ଶକ୍ତି ଓ ଶ୍ରମ ହିଁ ଧର୍ମ । ନିଷ୍ଠା ଦ୍ୱାରା ଯେ କୌଣସି ଲକ୍ଷ୍ୟ ହାସଲ ହୋଇପାରେ । ଉଚ୍ଚ ସ୍ୱପ୍ନ ଦେଖ ଓ ଦୃଢ଼ ଲକ୍ଷ୍ୟ ସ୍ଥିର କର ।' },
-  odia25: { sec: 1500, lang: 'or', text: 'ଭାରତ ଏକ ବିଶାଳ ଓ ବିବିଧ ସଂସ୍କୃତିର ଦେଶ । ଏ ବିଭିନ୍ନତା ମଧ୍ୟରେ ଏକତା ଆମର ଶକ୍ତି । ଓଡ଼ିଶୀ ନୃତ୍ୟ ଓ ଜଗ ବିଖ୍ୟାତ କୋଣାର୍କ ଆମ ଓଡ଼ିଶାର ଅହଂକାର । ସବୁଜ ଗଛ ଓ ନୀଳ ଆକାଶ ଆମ ଜୀବନ ଧାରଣର ଆଧାର । ଜଳ ହିଁ ଜୀବନ । ଦୟା ଓ ନିଃସ୍ୱାର୍ଥ ପ୍ରେମ ହିଁ ସବୁଠୁ ବଡ଼ ଧର୍ମ ।' },
-  eng10:  { sec: 600,  lang: 'en', text: 'Consistent daily practice with proper ten-finger home row placement builds both typing accuracy and speed. Focus on keeping your eyes on the screen rather than the keyboard, and verify every official examination notification before test day.' }
-};
+    <h2>Quick Odia Inscript Key Reference</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Hand / Role</th>
+          <th>English Keys (Normal)</th>
+          <th>Odia Output</th>
+          <th>With Shift</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Left Hand (Matras / Vowels)</strong></td>
+          <td><code>e</code> <code>f</code> <code>r</code> <code>g</code> <code>t</code> <code>s</code> <code>w</code>
+            <code>a</code> <code>q</code>
+          </td>
+          <td><code>ା</code> <code>ି</code> <code>ୀ</code> <code>ୁ</code> <code>ୂ</code> <code>େ</code> <code>ୈ</code>
+            <code>ୋ</code> <code>ୌ</code>
+          </td>
+          <td><code>ଆ</code> <code>ଇ</code> <code>ଈ</code> <code>ଉ</code> <code>ଊ</code> <code>ଏ</code> <code>ଐ</code>
+            <code>ଓ</code> <code>ଔ</code>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Left Index (Halant)</strong></td>
+          <td><code>d</code></td>
+          <td><code>୍</code> (Halant)</td>
+          <td><code>ଅ</code> (Shift+D)</td>
+        </tr>
+        <tr>
+          <td><strong>Right Hand (Consonants)</strong></td>
+          <td><code>k</code> <code>i</code> <code>u</code> <code>h</code> <code>p</code> <code>l</code> <code>o</code>
+            <code>v</code> <code>n</code> <code>c</code>
+          </td>
+          <td><code>କ</code> <code>ଗ</code> <code>ହ</code> <code>ପ</code> <code>ଜ</code> <code>ତ</code> <code>ଦ</code>
+            <code>ନ</code> <code>ଲ</code> <code>ମ</code>
+          </td>
+          <td><code>ଖ</code> <code>ଘ</code> <code>ଙ</code> <code>ଫ</code> <code>ଝ</code> <code>ଥ</code> <code>ଧ</code>
+            <code>ଶ</code> <code>ଷ</code> <code>ଣ</code>
+          </td>
+        </tr>
+      </tbody>
+    </table>
 
-let modeKey = 'odia5', timeLeft = 300, timer = null, running = false, finished = false;
-const insBox = document.getElementById('ins-box');
+    <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="odia-typing-government-exam.html" class="btn btn-amber">OSSC / OSSSC Exam Rules →</a>
+      <a href="learn.html" class="btn btn-blue">Practice 36 Akruti Lessons</a>
+      <a href="odia-conjuncts.html" class="btn btn-blue">50+ Odia Conjuncts Drill</a>
+    </div>
+  </main>
 
-function fmtTime(s) {
-  const m = String(Math.floor(s / 60)).padStart(2, '0');
-  const r = String(s % 60).padStart(2, '0');
-  return `${m}:${r}`;
-}
+  <footer>
+    <p>
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn</a>
+      <a href="odia-typing-test.html">Speed Test</a>
+      <a href="odia-conjuncts.html">Conjuncts</a>
+      <a href="guide.html">Finger Guide</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </p>
+    <p style="margin-top:8px;">© 2026 ଓଡ଼ିଆ ଟାଇପିଂ ଶିକ୍ଷା (odiatyping.in)</p>
+  </footer>
 
-function splitG(s) {
-  try { return [...new Intl.Segmenter('or', { granularity: 'grapheme' }).segment(s)].map(x => x.segment); }
-  catch (e) { return [...s]; }
-}
+  <script src="src/analytics.js"></script>
+  <script>
+    const INS = {
+      'd': ['\u0B4D', '\u0B05'], 'e': ['\u0B3E', '\u0B06'], 'f': ['\u0B3F', '\u0B07'],
+      'r': ['\u0B40', '\u0B08'], 'g': ['\u0B41', '\u0B09'], 't': ['\u0B42', '\u0B0A'],
+      's': ['\u0B47', '\u0B0F'], 'w': ['\u0B48', '\u0B10'], 'a': ['\u0B4B', '\u0B13'],
+      'q': ['\u0B4C', '\u0B14'], 'x': ['\u0B02', '\u0B01'], '=': ['\u0B43', '\u0B0B'],
+      'k': ['\u0B15', '\u0B16'], 'i': ['\u0B17', '\u0B18'], 'u': ['\u0B39', '\u0B19'],
+      ';': ['\u0B1A', '\u0B1B'], 'p': ['\u0B1C', '\u0B1D'], '}': ['\u0B1E', ''],
+      "'": ['\u0B1F', '\u0B20'], '[': ['\u0B21', '\u0B22'], 'l': ['\u0B24', '\u0B25'],
+      'o': ['\u0B26', '\u0B27'], 'v': ['\u0B28', ''], 'h': ['\u0B2A', '\u0B2B'],
+      'y': ['\u0B2C', '\u0B2D'], 'c': ['\u0B2E', '\u0B23'], '/': ['\u0B2F', '\u0B5F'],
+      'j': ['\u0B30', ''], 'n': ['\u0B32', '\u0B33'], 'b': ['\u0B35', ''],
+      'm': ['\u0B38', '\u0B36'], ',': [',', '\u0B37'], '.': ['.', '\u0964'],
+      ']': ['\u0B3C', ''], ' ': [' ', ' ']
+    };
 
-function setMode(k, btn) {
-  modeKey = k;
-  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
-  resetExam();
-}
+    const MODES = {
+      odia5: { sec: 300, lang: 'or', text: 'ଓଡ଼ିଆ ଆମ ମାତୃଭାଷା । ଜ୍ଞାନ ହିଁ ଶକ୍ତି ଓ ଶ୍ରମ ହିଁ ଧର୍ମ । ନିଷ୍ଠା ଦ୍ୱାରା ଯେ କୌଣସି ଲକ୍ଷ୍ୟ ହାସଲ ହୋଇପାରେ । ଉଚ୍ଚ ସ୍ୱପ୍ନ ଦେଖ ଓ ଦୃଢ଼ ଲକ୍ଷ୍ୟ ସ୍ଥିର କର ।' },
+      odia25: { sec: 1500, lang: 'or', text: 'ଭାରତ ଏକ ବିଶାଳ ଓ ବିବିଧ ସଂସ୍କୃତିର ଦେଶ । ଏ ବିଭିନ୍ନତା ମଧ୍ୟରେ ଏକତା ଆମର ଶକ୍ତି । ଓଡ଼ିଶୀ ନୃତ୍ୟ ଓ ଜଗ ବିଖ୍ୟାତ କୋଣାର୍କ ଆମ ଓଡ଼ିଶାର ଅହଂକାର । ସବୁଜ ଗଛ ଓ ନୀଳ ଆକାଶ ଆମ ଜୀବନ ଧାରଣର ଆଧାର । ଜଳ ହିଁ ଜୀବନ । ଦୟା ଓ ନିଃସ୍ୱାର୍ଥ ପ୍ରେମ ହିଁ ସବୁଠୁ ବଡ଼ ଧର୍ମ ।' },
+      eng10: { sec: 600, lang: 'en', text: 'Consistent daily practice with proper ten-finger home row placement builds both typing accuracy and speed. Focus on keeping your eyes on the screen rather than the keyboard, and verify every official examination notification before test day.' }
+    };
 
-function calcStats() {
-  const target = MODES[modeKey].text;
-  const tG = splitG(target), oG = splitG(insBox.value);
-  let ok = 0, err = 0, html = '';
-  tG.forEach((c, i) => {
-    const t = oG[i];
-    let cls = 'ch';
-    if (t === undefined) { if (i === oG.length) cls = 'ch cur'; }
-    else if (t === c) { cls = 'ch ok'; ok++; }
-    else { cls = 'ch bad'; err++; }
-    html += `<span class="${cls}">${c}</span>`;
-  });
-  document.getElementById('exam-target').innerHTML = html;
-  const elapsedMin = Math.max((MODES[modeKey].sec - timeLeft) / 60, 1 / 60);
-  const gross = Math.round((oG.length / 5) / elapsedMin);
-  const net = Math.max(0, Math.round(((oG.length - err) / 5) / elapsedMin));
-  const acc = oG.length > 0 ? Math.round((ok / oG.length) * 100) : 100;
-  document.getElementById('egross').textContent = gross;
-  document.getElementById('enet').textContent = net;
-  document.getElementById('eacc').textContent = acc + '%';
-  return { gross, net, acc, ok, err, total: oG.length };
-}
+    let modeKey = 'odia5', timeLeft = 300, timer = null, running = false, finished = false;
+    const insBox = document.getElementById('ins-box');
 
-function startTimer() {
-  if (running) return;
-  running = true;
-  timer = setInterval(() => {
-    timeLeft--;
-    document.getElementById('etime').textContent = fmtTime(timeLeft);
-    calcStats();
-    if (timeLeft <= 0) finishExam();
-  }, 1000);
-}
+    function fmtTime(s) {
+      const m = String(Math.floor(s / 60)).padStart(2, '0');
+      const r = String(s % 60).padStart(2, '0');
+      return `${m}:${r}`;
+    }
 
-function finishExam() {
-  if (finished) return;
-  clearInterval(timer);
-  running = false;
-  finished = true;
-  insBox.disabled = true;
-  const s = calcStats();
-  document.getElementById('sc-text').textContent = `Mode: ${modeKey.toUpperCase()} · Gross WPM: ${s.gross} · Net WPM: ${s.net} · Accuracy: ${s.acc}% (${s.ok} correct, ${s.err} errors)`;
-  document.getElementById('scorecard').classList.add('show');
-  if (window.trackOdiaEvent) window.trackOdiaEvent('exam_test_complete', { mode: modeKey, net_wpm: s.net, accuracy: s.acc });
-}
+    function splitG(s) {
+      try { return [...new Intl.Segmenter('or', { granularity: 'grapheme' }).segment(s)].map(x => x.segment); }
+      catch (e) { return [...s]; }
+    }
 
-function resetExam() {
-  clearInterval(timer);
-  running = false;
-  finished = false;
-  timeLeft = MODES[modeKey].sec;
-  insBox.disabled = false;
-  insBox.value = '';
-  document.getElementById('etime').textContent = fmtTime(timeLeft);
-  document.getElementById('scorecard').classList.remove('show');
-  calcStats();
-}
+    function setMode(k, btn) {
+      modeKey = k;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      resetExam();
+    }
 
-insBox.addEventListener('keydown', function (e) {
-  if (finished) return;
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (['Tab', 'Escape', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
-  if (MODES[modeKey].lang === 'en') {
-    startTimer();
-    setTimeout(calcStats, 0);
-    return;
-  }
-  if (e.key === 'Backspace') {
-    e.preventDefault();
-    const g = splitG(insBox.value);
-    g.pop();
-    insBox.value = g.join('');
-    calcStats();
-    return;
-  }
-  const k = e.key.length === 1 ? e.key.toLowerCase() : null;
-  if (!k || !INS[k]) return;
-  const ch = e.shiftKey ? INS[k][1] : INS[k][0];
-  if (!ch) return;
-  e.preventDefault();
-  startTimer();
-  const s = insBox.selectionStart, end = insBox.selectionEnd;
-  insBox.value = insBox.value.slice(0, s) + ch + insBox.value.slice(end);
-  insBox.selectionStart = insBox.selectionEnd = s + ch.length;
-  calcStats();
-});
+    function calcStats() {
+      const target = MODES[modeKey].text;
+      const tG = splitG(target), oG = splitG(insBox.value);
+      let ok = 0, err = 0, html = '';
+      tG.forEach((c, i) => {
+        const t = oG[i];
+        let cls = 'ch';
+        if (t === undefined) { if (i === oG.length) cls = 'ch cur'; }
+        else if (t === c) { cls = 'ch ok'; ok++; }
+        else { cls = 'ch bad'; err++; }
+        html += `<span class="${cls}">${c}</span>`;
+      });
+      document.getElementById('exam-target').innerHTML = html;
+      const elapsedMin = Math.max((MODES[modeKey].sec - timeLeft) / 60, 1 / 60);
+      const gross = Math.round((oG.length / 5) / elapsedMin);
+      const net = Math.max(0, Math.round(((oG.length - err) / 5) / elapsedMin));
+      const acc = oG.length > 0 ? Math.round((ok / oG.length) * 100) : 100;
+      document.getElementById('egross').textContent = gross;
+      document.getElementById('enet').textContent = net;
+      document.getElementById('eacc').textContent = acc + '%';
+      return { gross, net, acc, ok, err, total: oG.length };
+    }
 
-resetExam();
-</script>
+    function startTimer() {
+      if (running) return;
+      running = true;
+      timer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('etime').textContent = fmtTime(timeLeft);
+        calcStats();
+        if (timeLeft <= 0) finishExam();
+      }, 1000);
+    }
+
+    function finishExam() {
+      if (finished) return;
+      clearInterval(timer);
+      running = false;
+      finished = true;
+      insBox.disabled = true;
+      const s = calcStats();
+      document.getElementById('sc-text').textContent = `Mode: ${modeKey.toUpperCase()} · Gross WPM: ${s.gross} · Net WPM: ${s.net} · Accuracy: ${s.acc}% (${s.ok} correct, ${s.err} errors)`;
+      document.getElementById('scorecard').classList.add('show');
+      if (window.trackOdiaEvent) window.trackOdiaEvent('exam_test_complete', { mode: modeKey, net_wpm: s.net, accuracy: s.acc });
+    }
+
+    function resetExam() {
+      clearInterval(timer);
+      running = false;
+      finished = false;
+      timeLeft = MODES[modeKey].sec;
+      insBox.disabled = false;
+      insBox.value = '';
+      document.getElementById('etime').textContent = fmtTime(timeLeft);
+      document.getElementById('scorecard').classList.remove('show');
+      calcStats();
+    }
+
+    insBox.addEventListener('keydown', function (e) {
+      if (finished) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['Tab', 'Escape', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+      if (MODES[modeKey].lang === 'en') {
+        startTimer();
+        setTimeout(calcStats, 0);
+        return;
+      }
+      if (e.key === 'Backspace') {
+        e.preventDefault();
+        const g = splitG(insBox.value);
+        g.pop();
+        insBox.value = g.join('');
+        calcStats();
+        return;
+      }
+      const k = e.key.length === 1 ? e.key.toLowerCase() : null;
+      if (!k || !INS[k]) return;
+      const ch = e.shiftKey ? INS[k][1] : INS[k][0];
+      if (!ch) return;
+      e.preventDefault();
+      startTimer();
+      const s = insBox.selectionStart, end = insBox.selectionEnd;
+      insBox.value = insBox.value.slice(0, s) + ch + insBox.value.slice(end);
+      insBox.selectionStart = insBox.selectionEnd = s + ch.length;
+      calcStats();
+    });
+
+    resetExam();
+  </script>
 </body>
+
 </html>

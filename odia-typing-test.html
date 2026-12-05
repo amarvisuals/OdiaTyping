@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
@@ -63,57 +64,73 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:24px
 footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
 </style>
 </head>
+
 <body>
-<nav>
-  <a href="index.html" class="brand">🏛 ଓଡ଼ିଆ ଟାଇପିଂ ଶିକ୍ଷା</a>
-  <div class="links">
-    <a href="index.html">Home</a>
-    <a href="learn.html">Lessons</a>
-    <a href="guide.html">Guide</a>
-    <a href="odia-dtp-online.html">DTP Tool</a>
-    <a href="odia-typing-government-exam.html">Govt Exam</a>
-    <a href="learn.html" class="cta">36 Lessons</a>
-  </div>
-</nav>
-
-<main>
-  <h1>Odia Typing Speed Test (Akruti Phonetic)</h1>
-  <p class="sub">Select a duration and passage, then start typing in the box below. Timer starts on your first keystroke. (f = Halant · ] = Nukta · Shift+Y = ୍ୟ)</p>
-
-  <div class="controls">
-    <button class="pill active" onclick="setDur(60,this)">1 Minute</button>
-    <button class="pill" onclick="setDur(180,this)">3 Minutes</button>
-    <button class="pill" onclick="setDur(300,this)">5 Minutes</button>
-    <select class="psel" id="psel" onchange="resetTest()" aria-label="Select passage">
-      <option value="0">Passage 1 — ଓଡ଼ିଶା ଓ ସଂସ୍କୃତି</option>
-      <option value="1">Passage 2 — ଶିକ୍ଷା ଓ ଜ୍ଞାନ</option>
-      <option value="2">Passage 3 — ପ୍ରକୃତି ଓ ପରିବେଶ</option>
-    </select>
-    <button class="btn btn-dark" onclick="resetTest()"><i class="fa-solid fa-rotate-left"></i> Restart</button>
-  </div>
-
-  <div class="stats">
-    <div class="stat"><div class="sval" id="stime">60s</div><div class="slbl">Time Left</div></div>
-    <div class="stat"><div class="sval" id="swpm">0</div><div class="slbl">WPM</div></div>
-    <div class="stat"><div class="sval" id="sacc">100%</div><div class="slbl">Accuracy</div></div>
-    <div class="stat"><div class="sval" id="schars">0</div><div class="slbl">Graphemes</div></div>
-  </div>
-
-  <div class="result" id="result" aria-live="polite">
-    <h2 style="font-size:20px;color:#fff;margin-bottom:6px;">Test Complete!</h2>
-    <p id="rsummary" style="font-size:15px;color:#e2e8f0;"></p>
-    <p id="rweak" style="font-size:13px;color:#fca5a5;margin-top:6px;"></p>
-    <div class="r-btns">
-      <button class="btn btn-amber" onclick="resetTest()"><i class="fa-solid fa-rotate-left"></i> Try Again</button>
-      <a id="washare" href="#" target="_blank" rel="noopener" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i> Share Score on WhatsApp</a>
-      <a href="learn.html" class="btn btn-dark">Practice 36 Lessons →</a>
+  <nav>
+    <a href="index.html" class="brand">🏛 ଓଡ଼ିଆ ଟାଇପିଂ ଶିକ୍ଷା</a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="learn.html">Lessons</a>
+      <a href="guide.html">Guide</a>
+      <a href="odia-dtp-online.html">DTP Tool</a>
+      <a href="odia-typing-government-exam.html">Govt Exam</a>
+      <a href="learn.html" class="cta">36 Lessons</a>
     </div>
-  </div>
+  </nav>
 
-  <div class="card">
-    <div id="target"></div>
-    <textarea id="tinput" placeholder="Click here and start typing in Odia (Akruti Phonetic)..." aria-label="Odia typing speed test input"></textarea>
-  </div>
+  <main>
+    <h1>Odia Typing Speed Test (Akruti Phonetic)</h1>
+    <p class="sub">Select a duration and passage, then start typing in the box below. Timer starts on your first
+      keystroke. (f = Halant · ] = Nukta · Shift+Y = ୍ୟ)</p>
+
+    <div class="controls">
+      <button class="pill active" onclick="setDur(60,this)">1 Minute</button>
+      <button class="pill" onclick="setDur(180,this)">3 Minutes</button>
+      <button class="pill" onclick="setDur(300,this)">5 Minutes</button>
+      <select class="psel" id="psel" onchange="resetTest()" aria-label="Select passage">
+        <option value="0">Passage 1 — ଓଡ଼ିଶା ଓ ସଂସ୍କୃତି</option>
+        <option value="1">Passage 2 — ଶିକ୍ଷା ଓ ଜ୍ଞାନ</option>
+        <option value="2">Passage 3 — ପ୍ରକୃତି ଓ ପରିବେଶ</option>
+      </select>
+      <button class="btn btn-dark" onclick="resetTest()"><i class="fa-solid fa-rotate-left"></i> Restart</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="sval" id="stime">60s</div>
+        <div class="slbl">Time Left</div>
+      </div>
+      <div class="stat">
+        <div class="sval" id="swpm">0</div>
+        <div class="slbl">WPM</div>
+      </div>
+      <div class="stat">
+        <div class="sval" id="sacc">100%</div>
+        <div class="slbl">Accuracy</div>
+      </div>
+      <div class="stat">
+        <div class="sval" id="schars">0</div>
+        <div class="slbl">Graphemes</div>
+      </div>
+    </div>
+
+    <div class="result" id="result" aria-live="polite">
+      <h2 style="font-size:20px;color:#fff;margin-bottom:6px;">Test Complete!</h2>
+      <p id="rsummary" style="font-size:15px;color:#e2e8f0;"></p>
+      <p id="rweak" style="font-size:13px;color:#fca5a5;margin-top:6px;"></p>
+      <div class="r-btns">
+        <button class="btn btn-amber" onclick="resetTest()"><i class="fa-solid fa-rotate-left"></i> Try Again</button>
+        <a id="washare" href="#" target="_blank" rel="noopener" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i>
+          Share Score on WhatsApp</a>
+        <a href="learn.html" class="btn btn-dark">Practice 36 Lessons →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="target"></div>
+      <textarea id="tinput" placeholder="Click here and start typing in Odia (Akruti Phonetic)..."
+        aria-label="Odia typing speed test input"></textarea>
+    </div>
 
   <div class="note">
     <strong>Preparing for OSSC / OSSSC?</strong> Recent OSSC typing tests use the <strong>Odia Inscript</strong> layout rather than Akruti. Check our <a href="odia-typing-government-exam.html" style="color:var(--accent);">Govt Exam Guide</a> and <a href="odia-inscript-typing.html" style="color:var(--accent);">Odia Inscript Guide</a>.
@@ -126,131 +143,132 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
   </section>
 </main>
 
-<footer>
-  <p>
-    <a href="index.html">Home</a>
-    <a href="learn.html">Learn</a>
-    <a href="guide.html">Finger Guide</a>
-    <a href="odia-dtp-online.html">DTP Online</a>
-    <a href="odia-typing-government-exam.html">Govt Exam</a>
-    <a href="privacy.html">Privacy Policy</a>
-  </p>
-  <p style="margin-top:8px;">© 2026 ଓଡ଼ିଆ ଟାଇପିଂ ଶିକ୍ଷା (odiatyping.in)</p>
-</footer>
+  <footer>
+    <p>
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn</a>
+      <a href="guide.html">Finger Guide</a>
+      <a href="odia-dtp-online.html">DTP Online</a>
+      <a href="odia-typing-government-exam.html">Govt Exam</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </p>
+    <p style="margin-top:8px;">© 2026 ଓଡ଼ିଆ ଟାଇପିଂ ଶିକ୍ଷା (odiatyping.in)</p>
+  </footer>
 
-<script src="src/analytics.js"></script>
-<script src="src/engine.js"></script>
-<script>
-const PASSAGES = [
-  'ଓଡ଼ିଆ ଆମ ମାତୃଭାଷା । ଓଡ଼ିଶୀ ନୃତ୍ୟ ଓ ଜଗ ବିଖ୍ୟାତ କୋଣାର୍କ ଆମ ଓଡ଼ିଶାର ଅହଂକାର । ଭାରତ ଏକ ବିଶାଳ ଓ ବିବିଧ ସଂସ୍କୃତିର ଦେଶ । ଏ ବିଭିନ୍ନତା ମଧ୍ୟରେ ଏକତା ଆମର ଶକ୍ତି ।',
-  'ଜ୍ଞାନ ହିଁ ଶକ୍ତି । ଶ୍ରମ ହିଁ ଧର୍ମ । ନିଷ୍ଠା ଦ୍ୱାରା ଯେ କୌଣସି ଲକ୍ଷ୍ୟ ହାସଲ ହୋଇପାରେ । ଉଚ୍ଚ ସ୍ୱପ୍ନ ଦେଖ ଓ ଦୃଢ଼ ଲକ୍ଷ୍ୟ ସ୍ଥିର କର ।',
-  'ସବୁଜ ଗଛ ଓ ନୀଳ ଆକାଶ ଆମ ଜୀବନ ଧାରଣର ଆଧାର । ଜଳ ହିଁ ଜୀବନ । ଦୟା ଓ ନିଃସ୍ୱାର୍ଥ ପ୍ରେମ ହିଁ ସବୁଠୁ ବଡ଼ ଧର୍ମ ।'
-];
+  <script src="src/analytics.js"></script>
+  <script src="src/engine.js"></script>
+  <script>
+    const PASSAGES = [
+      'ଓଡ଼ିଆ ଆମ ମାତୃଭାଷା । ଓଡ଼ିଶୀ ନୃତ୍ୟ ଓ ଜଗ ବିଖ୍ୟାତ କୋଣାର୍କ ଆମ ଓଡ଼ିଶାର ଅହଂକାର । ଭାରତ ଏକ ବିଶାଳ ଓ ବିବିଧ ସଂସ୍କୃତିର ଦେଶ । ଏ ବିଭିନ୍ନତା ମଧ୍ୟରେ ଏକତା ଆମର ଶକ୍ତି ।',
+      'ଜ୍ଞାନ ହିଁ ଶକ୍ତି । ଶ୍ରମ ହିଁ ଧର୍ମ । ନିଷ୍ଠା ଦ୍ୱାରା ଯେ କୌଣସି ଲକ୍ଷ୍ୟ ହାସଲ ହୋଇପାରେ । ଉଚ୍ଚ ସ୍ୱପ୍ନ ଦେଖ ଓ ଦୃଢ଼ ଲକ୍ଷ୍ୟ ସ୍ଥିର କର ।',
+      'ସବୁଜ ଗଛ ଓ ନୀଳ ଆକାଶ ଆମ ଜୀବନ ଧାରଣର ଆଧାର । ଜଳ ହିଁ ଜୀବନ । ଦୟା ଓ ନିଃସ୍ୱାର୍ଥ ପ୍ରେମ ହିଁ ସବୁଠୁ ବଡ଼ ଧର୍ମ ।'
+    ];
 
-let duration = 60, timeLeft = 60, timer = null, running = false, finished = false;
-let state = OdiaEngine.createState();
-const inp = document.getElementById('tinput');
+    let duration = 60, timeLeft = 60, timer = null, running = false, finished = false;
+    let state = OdiaEngine.createState();
+    const inp = document.getElementById('tinput');
 
-function currentPassage() {
-  return PASSAGES[Number(document.getElementById('psel').value) || 0];
-}
-
-function setDur(sec, btn) {
-  duration = sec;
-  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
-  resetTest();
-}
-
-function renderTest() {
-  const target = currentPassage();
-  const tG = OdiaEngine.gsplit(target);
-  const oG = OdiaEngine.gsplit(state.out);
-  let html = '', ok = 0;
-  tG.forEach((c, i) => {
-    const t = oG[i];
-    let cls = 'ch';
-    if (t === undefined) { if (i === oG.length) cls = 'ch cur'; }
-    else if (t === c) { cls = 'ch ok'; ok++; }
-    else cls = 'ch bad';
-    html += `<span class="${cls}">${c}</span>`;
-  });
-  document.getElementById('target').innerHTML = html;
-  inp.value = state.out;
-
-  const elapsed = Math.max(duration - timeLeft, 1);
-  const wpm = running || finished ? Math.round((ok / 5) / (elapsed / 60)) : 0;
-  const acc = state.tot > 0 ? Math.round((state.cor / state.tot) * 100) : 100;
-  document.getElementById('swpm').textContent = wpm;
-  document.getElementById('sacc').textContent = acc + '%';
-  document.getElementById('schars').textContent = ok;
-
-  if (!finished && oG.length >= tG.length && state.out.length > 0) finishTest(ok);
-}
-
-function startTimer() {
-  if (running) return;
-  running = true;
-  timer = setInterval(() => {
-    timeLeft--;
-    document.getElementById('stime').textContent = timeLeft + 's';
-    renderTest();
-    if (timeLeft <= 0) {
-      const tG = OdiaEngine.gsplit(currentPassage());
-      const oG = OdiaEngine.gsplit(state.out);
-      let ok = 0;
-      tG.forEach((c, i) => { if (oG[i] === c) ok++; });
-      finishTest(ok);
+    function currentPassage() {
+      return PASSAGES[Number(document.getElementById('psel').value) || 0];
     }
-  }, 1000);
-}
 
-function finishTest(ok) {
-  clearInterval(timer);
-  running = false;
-  finished = true;
-  inp.disabled = true;
-  const elapsed = Math.max(duration - timeLeft, 1);
-  const wpm = Math.round((ok / 5) / (elapsed / 60));
-  const acc = state.tot > 0 ? Math.round((state.cor / state.tot) * 100) : 100;
-  document.getElementById('rsummary').textContent = `Speed: ${wpm} WPM · Accuracy: ${acc}% · Correct characters: ${ok}`;
-  const wk = Object.entries(state.weak || {}).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} (${v})`).join(', ');
-  document.getElementById('rweak').textContent = wk ? `Weak keys to practice: ${wk}` : 'Zero errors!';
-  const shareTxt = `I scored ${wpm} WPM (${acc}% accuracy) in Odia Typing on https://odiatyping.in/odia-typing-test — try to beat my score!`;
-  const waBtn = document.getElementById('washare');
-  waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(shareTxt);
-  waBtn.onclick = () => { if (window.trackOdiaEvent) window.trackOdiaEvent('share_score', { wpm, accuracy: acc }); };
-  document.getElementById('result').classList.add('show');
-  if (window.trackOdiaEvent) window.trackOdiaEvent('speed_test_complete', { duration, wpm, accuracy: acc });
-}
+    function setDur(sec, btn) {
+      duration = sec;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      resetTest();
+    }
 
-function resetTest() {
-  clearInterval(timer);
-  running = false;
-  finished = false;
-  timeLeft = duration;
-  state = OdiaEngine.createState();
-  inp.disabled = false;
-  inp.value = '';
-  document.getElementById('stime').textContent = duration + 's';
-  document.getElementById('result').classList.remove('show');
-  renderTest();
-}
+    function renderTest() {
+      const target = currentPassage();
+      const tG = OdiaEngine.gsplit(target);
+      const oG = OdiaEngine.gsplit(state.out);
+      let html = '', ok = 0;
+      tG.forEach((c, i) => {
+        const t = oG[i];
+        let cls = 'ch';
+        if (t === undefined) { if (i === oG.length) cls = 'ch cur'; }
+        else if (t === c) { cls = 'ch ok'; ok++; }
+        else cls = 'ch bad';
+        html += `<span class="${cls}">${c}</span>`;
+      });
+      document.getElementById('target').innerHTML = html;
+      inp.value = state.out;
 
-inp.addEventListener('keydown', function (e) {
-  if (finished) return;
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (['Tab', 'Escape'].includes(e.key)) return;
-  const sp = {'Backspace':'Backspace',' ':' ','=':'=','-':'-','.':'.',',':',','[':'[',']':']',';':';',"'":"'",'/':"/",'`':'`'};
-  const k = sp[e.key] || (e.key.length === 1 ? e.key.toLowerCase() : null);
-  if (!k) return;
-  e.preventDefault();
-  startTimer();
-  state = OdiaEngine.applyKey(state, k, e.shiftKey, currentPassage());
-  renderTest();
-});
+      const elapsed = Math.max(duration - timeLeft, 1);
+      const wpm = running || finished ? Math.round((ok / 5) / (elapsed / 60)) : 0;
+      const acc = state.tot > 0 ? Math.round((state.cor / state.tot) * 100) : 100;
+      document.getElementById('swpm').textContent = wpm;
+      document.getElementById('sacc').textContent = acc + '%';
+      document.getElementById('schars').textContent = ok;
 
-resetTest();
-</script>
+      if (!finished && oG.length >= tG.length && state.out.length > 0) finishTest(ok);
+    }
+
+    function startTimer() {
+      if (running) return;
+      running = true;
+      timer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('stime').textContent = timeLeft + 's';
+        renderTest();
+        if (timeLeft <= 0) {
+          const tG = OdiaEngine.gsplit(currentPassage());
+          const oG = OdiaEngine.gsplit(state.out);
+          let ok = 0;
+          tG.forEach((c, i) => { if (oG[i] === c) ok++; });
+          finishTest(ok);
+        }
+      }, 1000);
+    }
+
+    function finishTest(ok) {
+      clearInterval(timer);
+      running = false;
+      finished = true;
+      inp.disabled = true;
+      const elapsed = Math.max(duration - timeLeft, 1);
+      const wpm = Math.round((ok / 5) / (elapsed / 60));
+      const acc = state.tot > 0 ? Math.round((state.cor / state.tot) * 100) : 100;
+      document.getElementById('rsummary').textContent = `Speed: ${wpm} WPM · Accuracy: ${acc}% · Correct characters: ${ok}`;
+      const wk = Object.entries(state.weak || {}).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} (${v})`).join(', ');
+      document.getElementById('rweak').textContent = wk ? `Weak keys to practice: ${wk}` : 'Zero errors!';
+      const shareTxt = `I scored ${wpm} WPM (${acc}% accuracy) in Odia Typing on https://odiatyping.in/odia-typing-test — try to beat my score!`;
+      const waBtn = document.getElementById('washare');
+      waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(shareTxt);
+      waBtn.onclick = () => { if (window.trackOdiaEvent) window.trackOdiaEvent('share_score', { wpm, accuracy: acc }); };
+      document.getElementById('result').classList.add('show');
+      if (window.trackOdiaEvent) window.trackOdiaEvent('speed_test_complete', { duration, wpm, accuracy: acc });
+    }
+
+    function resetTest() {
+      clearInterval(timer);
+      running = false;
+      finished = false;
+      timeLeft = duration;
+      state = OdiaEngine.createState();
+      inp.disabled = false;
+      inp.value = '';
+      document.getElementById('stime').textContent = duration + 's';
+      document.getElementById('result').classList.remove('show');
+      renderTest();
+    }
+
+    inp.addEventListener('keydown', function (e) {
+      if (finished) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['Tab', 'Escape'].includes(e.key)) return;
+      const sp = { 'Backspace': 'Backspace', ' ': ' ', '=': '=', '-': '-', '.': '.', ',': ',', '[': '[', ']': ']', ';': ';', "'": "'", '/': "/", '`': '`' };
+      const k = sp[e.key] || (e.key.length === 1 ? e.key.toLowerCase() : null);
+      if (!k) return;
+      e.preventDefault();
+      startTimer();
+      state = OdiaEngine.applyKey(state, k, e.shiftKey, currentPassage());
+      renderTest();
+    });
+
+    resetTest();
+  </script>
 </body>
+
 </html>
