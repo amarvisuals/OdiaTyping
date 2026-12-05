@@ -256,7 +256,7 @@ nav{height:46px;flex-shrink:0;background:#16191f;border-bottom:1px solid rgba(25
     <div class="bdg" onclick="proc('Backspace',false)"><i class="fa-solid fa-delete-left"></i></div>
     <div class="bdg" onclick="resetL()"><i class="fa-solid fa-rotate-left"></i></div>
   </div>
-  <div class="mob-hint"><i class="fa-solid fa-mobile-screen"></i> Tap box → type English → auto-converts to Odia</div>
+  <div class="mob-hint"><i class="fa-solid fa-mobile-screen"></i> Tap box → type English · <code>f</code>=Halant · <code>]</code>=Nukta · Tip: Use a USB keyboard + OTG adapter for exam speed</div>
 </div>
 
 <div class="rbar" id="rbar" aria-live="polite">
@@ -343,6 +343,7 @@ nav{height:46px;flex-shrink:0;background:#16191f;border-bottom:1px solid rgba(25
   <span>f=Halant · Shift+Y=Ya-phala · f+r=Ra-phala · Enter=Next</span>
 </div>
 
+<script src="src/analytics.js"></script>
 <script src="src/engine.js"></script>
 <script>
 const {H,ZWNJ,KM,FK,FCOL,FSVG,FNAME,ALL,gsplit,applyKey,getNextHint,computeRank}=OdiaEngine;
@@ -398,6 +399,7 @@ function showResult(ok){
   const wk=Object.entries(weak).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([ch,n])=>`${ch} (${n})`).join(', ');
   document.getElementById('rweak').textContent=wk?`Weak keys: ${wk}`:'No errors!';
   document.getElementById('rbar').classList.add('show');buildStrip();
+  if(window.trackOdiaEvent)window.trackOdiaEvent('lesson_complete',{lesson:idx+1,wpm,accuracy:acc,stars});
 }
 function advance(){if(idx<ALL.length-1)idx++;buildStrip();resetL();}
 function nextL(){if(idx<ALL.length-1)idx++;buildStrip();resetL();}

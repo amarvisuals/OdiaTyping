@@ -128,6 +128,7 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
   <p style="margin-top:8px;">© 2026 ଓଡ଼ିଆ ଟାଇପିଂ ଶିକ୍ଷା (odiatyping.in)</p>
 </footer>
 
+<script src="src/analytics.js"></script>
 <script src="src/engine.js"></script>
 <script>
 const PASSAGES = [
@@ -206,8 +207,11 @@ function finishTest(ok) {
   const wk = Object.entries(state.weak || {}).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} (${v})`).join(', ');
   document.getElementById('rweak').textContent = wk ? `Weak keys to practice: ${wk}` : 'Zero errors!';
   const shareTxt = `I scored ${wpm} WPM (${acc}% accuracy) in Odia Typing on https://odiatyping.in/odia-typing-test — try to beat my score!`;
-  document.getElementById('washare').href = 'https://wa.me/?text=' + encodeURIComponent(shareTxt);
+  const waBtn = document.getElementById('washare');
+  waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(shareTxt);
+  waBtn.onclick = () => { if (window.trackOdiaEvent) window.trackOdiaEvent('share_score', { wpm, accuracy: acc }); };
   document.getElementById('result').classList.add('show');
+  if (window.trackOdiaEvent) window.trackOdiaEvent('speed_test_complete', { duration, wpm, accuracy: acc });
 }
 
 function resetTest() {

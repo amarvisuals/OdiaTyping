@@ -68,4 +68,19 @@ E.ALL.forEach((lesson, idx) => {
   assert.strictEqual(r.rank, 'Bronze');
 }
 
+// 6. All 50 conjuncts in odia-conjuncts.html must be typable
+{
+  const fs = require('fs');
+  const html = fs.readFileSync(require('path').resolve(__dirname, '../odia-conjuncts.html'), 'utf8');
+  const match = html.match(/const CONJUNCTS = \[([\s\S]*?)\];/);
+  const list = eval('[' + match[1] + ']');
+  for (const ch of list) {
+    let st = E.createState();
+    for (const step of E.planGrapheme(ch)) {
+      st = E.applyKey(st, step.k, step.sh);
+    }
+    assert.strictEqual(st.out, ch, `Conjunct ${ch} not typable`);
+  }
+}
+
 console.log(`PASS: All ${E.ALL.length} lessons typable and engine unit tests passed.`);
