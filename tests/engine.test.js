@@ -83,4 +83,14 @@ E.ALL.forEach((lesson, idx) => {
   }
 }
 
+// 7. Shift+F -> ଯ and Shift+V -> ଡ଼
+{
+  let st = E.createState();
+  st = E.applyKey(st, 'f', true);
+  assert.strictEqual(st.out, '\u0B2F');
+  st = E.createState();
+  st = E.applyKey(st, 'v', true);
+  assert.strictEqual(st.out, '\u0B21\u0B3C');
+}
+
 console.log(`PASS: All ${E.ALL.length} lessons typable and engine unit tests passed.`);
