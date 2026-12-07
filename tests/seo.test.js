@@ -42,6 +42,10 @@ for (const file of publicPages) {
   assert.ok(html.includes('og-image.svg'), `${file} missing og:image`);
   assert.ok(/<meta\s+name="robots"/i.test(html), `${file} missing robots meta`);
 
+  // 2b. All target="_blank" links must include rel="noopener"
+  const missingNoopener = [...html.matchAll(/target="_blank"[^>]*>/gi)].filter((m) => !/noopener/i.test(m[0]));
+  assert.strictEqual(missingNoopener.length, 0, `${file} has target="_blank" without rel="noopener"`);
+
   // 3. No banned / contradictory claims
   for (const rx of bannedPatterns) {
     assert.ok(!rx.test(html), `${file} contains banned pattern ${rx}`);
