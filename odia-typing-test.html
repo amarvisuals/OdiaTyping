@@ -136,7 +136,7 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
       <div class="cert-box">
         <div style="font-size:14px;font-weight:700;color:#fff;"><i class="fa-solid fa-award" style="color:#f0a500;"></i> Get Your Official Certificate of Achievement</div>
         <div class="cert-row">
-          <input id="certName" class="cert-inp" type="text" placeholder="Enter your full name..." maxlength="48" />
+          <input id="certName" class="cert-inp" type="text" aria-label="Full name for certificate" placeholder="Enter your full name..." maxlength="48" />
           <button class="btn btn-amber" onclick="generateCert('png')"><i class="fa-solid fa-download"></i> Download Certificate (PNG)</button>
           <button class="btn btn-dark" onclick="generateCert('print')"><i class="fa-solid fa-print"></i> Print / Save PDF</button>
         </div>
@@ -425,7 +425,7 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
       } else {
         const w = window.open('', '_blank');
         if (w) {
-          w.document.write(`<html><head><title>Odia Typing Certificate</title></head><body style="margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;"><img src="${dataUrl}" style="max-width:100%;height:auto;" onload="window.print()"/></body></html>`);
+          w.document.write(`<html><head><title>Odia Typing Certificate</title></head><body style="margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;"><img src="${dataUrl}" alt="Odia Typing Certificate" style="max-width:100%;height:auto;" onload="window.print()"/></body></html>`);
           w.document.close();
         }
       }
