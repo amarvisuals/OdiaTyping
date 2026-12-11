@@ -117,7 +117,7 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
     <li><strong>Halant (ଫଳା / ଯୁକ୍ତାକ୍ଷର):</strong> Press <code>f</code> between consonants (e.g. <code>p + f + r = ପ୍ର</code>).</li>
     <li><strong>Nukta (ଡ଼ / ଢ଼):</strong> Press <code>]</code> after <code>[</code> (ଡ) or <code>Shift+[</code> (ଢ).</li>
     <li><strong>Ya-phala (୍ୟ):</strong> Press <code>Shift + Y</code> after any consonant.</li>
-    <li><strong>Reph (ର୍):</strong> Press <code>r + f</code> or <code>Shift + 7</code> before a consonant.</li>
+    <li><strong>Reph (ର୍):</strong> Press <code>r + f</code> before a consonant, or <code>Shift + 7</code> (<code>&amp;</code>) after a consonant/conjunct (e.g. <code>b + &amp;</code> = ର୍ବ).</li>
     <li><strong>Danda (।):</strong> Press <code>.</code> (period key).</li>
   </ul>
 
@@ -154,11 +154,10 @@ box.addEventListener('keydown', function (e) {
     box.value = state.out;
     return;
   }
-  const sp = {'Backspace':'Backspace',' ':' ','=':'=','-':'-','.':'.',',':',','[':'[',']':']',';':';',"'":"'",'/':"/",'`':'`'};
-  const k = sp[e.key] || (e.key.length === 1 ? e.key.toLowerCase() : null);
-  if (!k) return;
+  const norm = OdiaEngine.normalizeKeyEvent(e);
+  if (!norm) return;
   e.preventDefault();
-  state = OdiaEngine.applyKey(state, k, e.shiftKey);
+  state = OdiaEngine.applyKey(state, norm.k, norm.sh);
   box.value = state.out;
 });
 

@@ -14,20 +14,20 @@
     '`': ['\u0B13', '\u0B14'],
     '1': ['\u0B67', '!'],
     '2': ['\u0B68', '@'],
-    '3': ['\u0B69', '\u0B37'],
+    '3': ['\u0B69', '\u0B15\u0B4D\u0B37'],
     '4': ['\u0B6A', '$'],
-    '5': ['\u0B6B', '\u0B1E'],
+    '5': ['\u0B6B', '\u0B1E\u0B4D\u0B1C'],
     '6': ['\u0B6C', '^'],
     '7': ['\u0B6D', '&'],
     '8': ['\u0B6E', '\u0B19'],
     '9': ['\u0B6F', '('],
     '0': ['\u0B66', ')'],
-    '-': ['', ''],
-    '=': ['\u0B43', '+'],
+    '-': ['', '\u0B1E'],
+    '=': ['\u0B43', '\u0B43'],
     'q': ['\u0B09', '\u0B0A'],
     'w': ['\u0B0F', '\u0B10'],
     'e': ['\u0B47', '\u0B48'],
-    'r': ['\u0B30', ''],
+    'r': ['\u0B30', '\u0B3F'],
     't': ['\u0B24', '\u0B25'],
     'y': ['\u0B5F', ''],
     'u': ['\u0B41', '\u0B42'],
@@ -54,8 +54,8 @@
     'b': ['\u0B2C', '\u0B2D'],
     'n': ['\u0B28', '\u0B23'],
     'm': ['\u0B2E', ''],
-    ',': ['\u0B06', ','],
-    '.': ['\u0964', ''],
+    ',': [',', '\u0B0B'],
+    '.': ['\u0964', '>'],
     '/': ['', '?'],
     ' ': [' ', ' ']
   };
@@ -159,7 +159,19 @@
       return scoreStep(s, targetText);
     }
     if (sh && k === '7') {
-      s.out += '\u0B30' + H;
+      let idx = s.out.length - 1;
+      while (idx >= 0 && (s.out[idx] === NUKTA || (isMT(s.out[idx]) && s.out[idx] !== H))) {
+        idx--;
+      }
+      if (idx >= 0 && isCon(s.out[idx])) {
+        let insertAt = idx;
+        while (insertAt >= 2 && s.out[insertAt - 1] === H && isCon(s.out[insertAt - 2])) {
+          insertAt -= 2;
+        }
+        s.out = s.out.slice(0, insertAt) + '\u0B30' + H + s.out.slice(insertAt);
+      } else {
+        s.out += '\u0B30' + H;
+      }
       s.halant = false;
       return scoreStep(s, targetText);
     }
@@ -177,7 +189,7 @@
     const ch = sh ? m[1] : m[0];
     if (!ch) return s;
     if (s.halant) {
-      s.out += isCon(ch) ? H + ch : ch;
+      s.out += isCon(ch[0]) ? H + ch : ch;
       s.halant = false;
     } else if (ch === '\u0B3E' && lastCh(s.out) === '\u0B05') {
       // Akruti convention: Shift+A (ଅ) + a (ା) -> ଆ
@@ -231,6 +243,12 @@
 
   // Convert a single grapheme (or full text) into an array of { k, sh, emits }
   function planGrapheme(grapheme) {
+    if (grapheme === '\u0B06') {
+      return [
+        { k: 'a', sh: true, emits: '\u0B05' },
+        { k: 'a', sh: false, emits: '\u0B3E' }
+      ];
+    }
     const steps = [];
     const chars = [...grapheme];
     for (let i = 0; i < chars.length; i++) {
@@ -267,7 +285,7 @@
       const lastIdx = oG.length - 1;
       const lastTyped = oG[lastIdx];
       const expected = tG[lastIdx];
-      if (expected && lastTyped !== expected && expected.startsWith(lastTyped)) {
+      if (expected && lastTyped !== expected && (expected.startsWith(lastTyped) || (expected === '\u0B06' && lastTyped === '\u0B05'))) {
         gi = lastIdx;
         typedSoFar = lastTyped + (halant ? H : '');
       }
@@ -296,11 +314,36 @@
     };
   }
 
+  const SHIFT_SYM = {
+    '~': '`', '!': '1', '@': '2', '#': '3', '$': '4', '%': '5',
+    '^': '6', '&': '7', '*': '8', '(': '9', ')': '0', '_': '-', '+': '=',
+    '{': '[', '}': ']', ':': ';', '"': "'", '<': ',', '>': '.', '?': '/'
+  };
+
+  function normalizeKeyEvent(e) {
+    if (!e || !e.key) return null;
+    if (e.key === 'Backspace' || e.key === 'Enter' || e.key === ' ') {
+      return { k: e.key, sh: !!e.shiftKey };
+    }
+    if (e.key.length !== 1) return null;
+    if (e.key in SHIFT_SYM) {
+      return { k: SHIFT_SYM[e.key], sh: true };
+    }
+    if (e.key >= 'A' && e.key <= 'Z') {
+      return { k: e.key.toLowerCase(), sh: true };
+    }
+    const lo = e.key.toLowerCase();
+    if (lo in KM) {
+      return { k: lo, sh: !!e.shiftKey };
+    }
+    return null;
+  }
+
   return {
     H, ZWNJ, NUKTA,
     KM, FK, FCOL, FSVG, FNAME,
     IV, MT, CON, isCon, isMT, isIV,
     ALL, gsplit, lastCh,
-    createState, applyKey, planGrapheme, plan, getNextHint, computeRank
+    createState, applyKey, planGrapheme, plan, getNextHint, computeRank, normalizeKeyEvent
   };
 }));

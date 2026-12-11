@@ -259,12 +259,11 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
       if (finished) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (['Tab', 'Escape'].includes(e.key)) return;
-      const sp = { 'Backspace': 'Backspace', ' ': ' ', '=': '=', '-': '-', '.': '.', ',': ',', '[': '[', ']': ']', ';': ';', "'": "'", '/': "/", '`': '`' };
-      const k = sp[e.key] || (e.key.length === 1 ? e.key.toLowerCase() : null);
-      if (!k) return;
+      const norm = OdiaEngine.normalizeKeyEvent(e);
+      if (!norm) return;
       e.preventDefault();
       startTimer();
-      state = OdiaEngine.applyKey(state, k, e.shiftKey, currentPassage());
+      state = OdiaEngine.applyKey(state, norm.k, norm.sh, currentPassage());
       renderTest();
     });
 
