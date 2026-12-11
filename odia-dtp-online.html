@@ -144,6 +144,7 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
 const box = document.getElementById('dtp-box');
 const statusEl = document.getElementById('dtp-status');
 let state = OdiaEngine.createState();
+let lastVal = '';
 
 box.addEventListener('keydown', function (e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -152,6 +153,7 @@ box.addEventListener('keydown', function (e) {
     e.preventDefault();
     state = { ...state, out: state.out + '\n', halant: false };
     box.value = state.out;
+    lastVal = state.out;
     return;
   }
   const norm = OdiaEngine.normalizeKeyEvent(e);
@@ -159,6 +161,13 @@ box.addEventListener('keydown', function (e) {
   e.preventDefault();
   state = OdiaEngine.applyKey(state, norm.k, norm.sh);
   box.value = state.out;
+  lastVal = state.out;
+});
+
+box.addEventListener('input', function () {
+  state = OdiaEngine.applyInputDiff(state, lastVal, box.value, null, true);
+  box.value = state.out;
+  lastVal = state.out;
 });
 
 function copyText() {
@@ -172,6 +181,7 @@ function copyText() {
 function clearPad() {
   state = OdiaEngine.createState();
   box.value = '';
+  lastVal = '';
   box.focus();
 }
 </script>

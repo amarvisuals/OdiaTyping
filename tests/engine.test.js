@@ -97,4 +97,16 @@ E.ALL.forEach((lesson, idx) => {
   assert.strictEqual(st.out, '\u0B06');
 }
 
+// 8. Mobile applyInputDiff test (typing, backspace, newline)
+{
+  let st = E.createState();
+  st = E.applyInputDiff(st, '', 'k', null, true);
+  st = E.applyInputDiff(st, 'କ', 'କa', null, true);
+  assert.strictEqual(st.out, 'କା');
+  st = E.applyInputDiff(st, 'କା', 'କା\n', null, true);
+  assert.strictEqual(st.out, 'କା\n');
+  st = E.applyInputDiff(st, 'କା\n', 'କା', null, true);
+  assert.strictEqual(st.out, 'କା');
+}
+
 console.log(`PASS: All ${E.ALL.length} lessons typable and engine unit tests passed.`);

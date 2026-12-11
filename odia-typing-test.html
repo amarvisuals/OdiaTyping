@@ -167,6 +167,7 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
 
     let duration = 60, timeLeft = 60, timer = null, running = false, finished = false;
     let state = OdiaEngine.createState();
+    let lastInpVal = '';
     const inp = document.getElementById('tinput');
 
     function currentPassage() {
@@ -250,6 +251,7 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
       state = OdiaEngine.createState();
       inp.disabled = false;
       inp.value = '';
+      lastInpVal = '';
       document.getElementById('stime').textContent = duration + 's';
       document.getElementById('result').classList.remove('show');
       renderTest();
@@ -264,6 +266,15 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
       e.preventDefault();
       startTimer();
       state = OdiaEngine.applyKey(state, norm.k, norm.sh, currentPassage());
+      lastInpVal = state.out;
+      renderTest();
+    });
+
+    inp.addEventListener('input', function () {
+      if (finished) return;
+      startTimer();
+      state = OdiaEngine.applyInputDiff(state, lastInpVal, inp.value, currentPassage(), false);
+      lastInpVal = state.out;
       renderTest();
     });
 

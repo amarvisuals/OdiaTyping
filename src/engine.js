@@ -115,7 +115,11 @@
     { lv: 'exp', n: 'ଜ୍ଞାନ ଓ ଆଲୋ', t: 'ଜ୍ଞାନ ହିଁ ଅଜ୍ଞାନ ଅନ୍ଧାରୁ ମୁକ୍ତି ଦେଉଥିବା ଆଲୋକ ।' },
     { lv: 'exp', n: 'ପ୍ରକୃତି ଓ ଜଳ', t: 'ସବୁଜ ଗଛ ଓ ନୀଳ ଆକାଶ ଆମ ଜୀବନ ଧାରଣର ଆଧାର ।' },
     { lv: 'exp', n: 'ମାଆ ଓ ସ୍ନେହ', t: 'ମାଆ ହେଉଛନ୍ତି ଈଶ୍ୱରଙ୍କ ଶ୍ରେଷ୍ଠ ଉପହାର ।' },
-    { lv: 'exp', n: 'ଶ୍ରମ ଓ ସଫଳ', t: 'ନିଷ୍ଠା ଦ୍ୱାରା ଯେ କୌଣସି ଲକ୍ଷ୍ୟ ହାସଲ ।' }
+    { lv: 'exp', n: 'ଶ୍ରମ ଓ ସଫଳ', t: 'ନିଷ୍ଠା ଦ୍ୱାରା ଯେ କୌଣସି ଲକ୍ଷ୍ୟ ହାସଲ ।' },
+    { lv: 'exp', n: 'DTP Conjuncts 1', t: 'ମଞ୍ଚେଶ୍ୱର କାଞ୍ଚନ ବାଞ୍ଛାନିଧି ମଞ୍ଜି ନିରଞ୍ଜନ' },
+    { lv: 'exp', n: 'DTP Conjuncts 2', t: 'ପାର୍ଥସାରଥି କୁମ୍ଭକର୍ଣ୍ଣ ସୌହାର୍ଦ୍ଦ୍ୟ କ୍ଷୁବ୍ଧ ଉର୍ବର' },
+    { lv: 'exp', n: 'DTP Conjuncts 3', t: 'କୋଷ୍ଠକାଠିନ୍ୟ ଆଣ୍ଠୁଗଣ୍ଠି ବୈଶିଷ୍ଟ୍ୟ ହୃଷ୍ଟପୃଷ୍ଠ ଅର୍ଦ୍ଧଳି' },
+    { lv: 'exp', n: 'DTP Conjuncts 4', t: 'ଜନ୍ମେଞ୍ଜୟ ଧନଞ୍ଜୟ ସ୍ୱାସ୍ଥ୍ୟବସ୍ଥା ପରମ୍ପରା ଜହ୍ନମାମୁଁ' }
   ];
 
   function gsplit(s) {
@@ -339,11 +343,30 @@
     return null;
   }
 
+  function applyInputDiff(state, prevVal, curVal, targetText, allowNewline) {
+    let s = state;
+    if (curVal.length < prevVal.length) {
+      return applyKey(s, 'Backspace', false, targetText);
+    }
+    const added = curVal.slice(prevVal.length);
+    for (const ch of added) {
+      if (ch === '\n' && allowNewline) {
+        s = { ...s, out: s.out + '\n', halant: false };
+      } else if (ch === '\u0964') {
+        s = applyKey(s, '.', false, targetText);
+      } else {
+        const norm = normalizeKeyEvent({ key: ch, shiftKey: false });
+        if (norm) s = applyKey(s, norm.k, norm.sh, targetText);
+      }
+    }
+    return s;
+  }
+
   return {
     H, ZWNJ, NUKTA,
     KM, FK, FCOL, FSVG, FNAME,
     IV, MT, CON, isCon, isMT, isIV,
     ALL, gsplit, lastCh,
-    createState, applyKey, planGrapheme, plan, getNextHint, computeRank, normalizeKeyEvent
+    createState, applyKey, applyInputDiff, planGrapheme, plan, getNextHint, computeRank, normalizeKeyEvent
   };
 }));
