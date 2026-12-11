@@ -325,38 +325,70 @@ footer p{font-size:11px;opacity:.6;margin-top:6px;}
       <div class="hand-card">
         <h4><i class="fa-solid fa-hand" style="color:var(--saffron)"></i> ବାମ ହାତ — Left Hand</h4>
         <p>A S D F G ← ଏ ୫ ଚାବି ବାମ ହାତ ପାଇଁ। F ଚାବିରେ ତର୍ଜନୀ ଆଙ୍ଗୁଳି ରଖ।</p>
-        <svg viewBox="0 0 220 260" width="180" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="110" cy="200" rx="75" ry="58" fill="#f9dcc4" stroke="#e5b48a" stroke-width="2"/>
-          <ellipse cx="44" cy="178" rx="14" ry="30" fill="#f9dcc4" stroke="#e5b48a" stroke-width="1.5" transform="rotate(-35 44 178)"/>
-          <text x="24" y="190" font-size="8" fill="#d97706" font-weight="700">Thumb</text>
-          <!-- Index F,G - deep orange -->
-          <rect x="62" y="48" width="26" height="96" rx="13" fill="#f97316" stroke="#c2410c" stroke-width="2" opacity=".8"/>
-          <text x="66" y="85" font-size="10" fill="white" font-weight="800">F</text>
-          <text x="66" y="100" font-size="10" fill="white" font-weight="800">G</text>
-          <text x="58" y="162" font-size="8" fill="#c2410c" font-weight="700">ତର୍ଜନୀ</text>
-          <!-- Middle D - red -->
-          <rect x="92" y="32" width="26" height="106" rx="13" fill="#f87171" stroke="#dc2626" stroke-width="2" opacity=".8"/>
-          <text x="98" y="78" font-size="10" fill="white" font-weight="800">D</text>
-          <text x="88" y="156" font-size="8" fill="#dc2626" font-weight="700">ମଧ୍ୟମା</text>
-          <!-- Ring S - orange -->
-          <rect x="122" y="42" width="26" height="100" rx="13" fill="#fb923c" stroke="#ea580c" stroke-width="2" opacity=".8"/>
-          <text x="129" y="81" font-size="10" fill="white" font-weight="800">S</text>
-          <text x="118" y="158" font-size="8" fill="#ea580c" font-weight="700">ଅନାମିକା</text>
-          <!-- Pinky A - gold -->
-          <rect x="150" y="60" width="22" height="82" rx="11" fill="#f59e0b" stroke="#d97706" stroke-width="2" opacity=".8"/>
-          <text x="156" y="95" font-size="10" fill="white" font-weight="800">A</text>
-          <text x="146" y="156" font-size="8" fill="#d97706" font-weight="700">କନିଷ୍ଠା</text>
-          <!-- Home row line -->
-          <line x1="55" y1="132" x2="180" y2="132" stroke="var(--dark-red)" stroke-width="2" stroke-dasharray="4,3" opacity=".5"/>
-          <text x="72" y="125" font-size="8" fill="var(--dark-red)" font-weight="700">Home Row →</text>
-          <!-- Knuckles -->
-          <ellipse cx="75" cy="144" rx="11" ry="7" fill="#f3c5a0" opacity=".7"/>
-          <ellipse cx="105" cy="138" rx="11" ry="7" fill="#f3c5a0" opacity=".7"/>
-          <ellipse cx="135" cy="142" rx="11" ry="7" fill="#f3c5a0" opacity=".7"/>
-          <ellipse cx="161" cy="142" rx="9" ry="6" fill="#f3c5a0" opacity=".7"/>
-          <!-- Space -->
-          <rect x="25" y="224" width="65" height="20" rx="5" fill="#d6d3d1" stroke="#a8a29e" stroke-width="1.5"/>
-          <text x="36" y="238" font-size="9" fill="#555" font-weight="600">SPACE</text>
+        <svg viewBox="0 0 260 270" width="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left hand resting on home row keys A S D F and Space">
+          <defs>
+            <linearGradient id="skinL" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f9d4b4"/>
+              <stop offset="60%" stop-color="#f0be96"/>
+              <stop offset="100%" stop-color="#dfa379"/>
+            </linearGradient>
+            <linearGradient id="palmShadeL" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
+              <stop offset="100%" stop-color="rgba(160,82,45,0.16)"/>
+            </linearGradient>
+            <filter id="handShadowL" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5c2d16" flood-opacity="0.2"/>
+            </filter>
+          </defs>
+          <!-- Mini Home Row Keys under fingertips -->
+          <g font-family="monospace" font-weight="800" font-size="11" text-anchor="middle">
+            <rect x="26" y="42" width="32" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="42" y="57" fill="#92400e">A</text>
+            <rect x="64" y="24" width="32" height="32" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+            <text x="80" y="39" fill="#7c2d12">S</text>
+            <rect x="104" y="14" width="32" height="32" rx="6" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="120" y="29" fill="#7f1d1d">D</text>
+            <rect x="144" y="26" width="34" height="32" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+            <text x="161" y="41" fill="#9a3412">F</text>
+            <rect x="168" y="218" width="76" height="24" rx="6" fill="#e7e5e4" stroke="#a8a29e" stroke-width="1.5"/>
+            <text x="206" y="234" fill="#57534e" font-size="10">SPACE</text>
+          </g>
+          <!-- Realistic Left Hand Silhouette (Pinky left -> Index right, Thumb bottom-right) -->
+          <g filter="url(#handShadowL)">
+            <path d="M56,258 L52,208 C42,190 36,165 38,140 L31,80 C30,68 47,66 49,78 L58,128 L66,56 C67,43 87,43 88,57 L90,118 L104,40 C106,27 127,27 128,41 L126,118 L146,52 C149,39 169,43 166,57 L154,132 C164,138 174,148 182,158 L206,184 C216,195 206,214 192,205 L164,186 C158,205 148,220 144,234 L144,258 Z"
+              fill="url(#skinL)" stroke="#c98b63" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M56,258 L52,208 C42,190 36,165 38,140 L31,80 C30,68 47,66 49,78 L58,128 L66,56 C67,43 87,43 88,57 L90,118 L104,40 C106,27 127,27 128,41 L126,118 L146,52 C149,39 169,43 166,57 L154,132 C164,138 174,148 182,158 L206,184 C216,195 206,214 192,205 L164,186 C158,205 148,220 144,234 L144,258 Z"
+              fill="url(#palmShadeL)"/>
+          </g>
+          <!-- Fingernails & Knuckle Creases -->
+          <g fill="#fde6d4" stroke="#d59a74" stroke-width="0.9" opacity="0.85">
+            <rect x="35" y="71" width="10" height="12" rx="5" transform="rotate(-6 40 77)"/>
+            <rect x="71" y="48" width="12" height="14" rx="5" transform="rotate(-3 77 55)"/>
+            <rect x="110" y="33" width="12" height="15" rx="6"/>
+            <rect x="150" y="47" width="12" height="14" rx="5" transform="rotate(8 156 54)"/>
+            <ellipse cx="198" cy="193" rx="7" ry="5" transform="rotate(35 198 193)"/>
+          </g>
+          <g stroke="#c68760" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5">
+            <path d="M36,105 Q43,103 49,105"/>
+            <path d="M70,88 Q78,86 85,88"/>
+            <path d="M108,76 Q117,74 125,76"/>
+            <path d="M145,89 Q153,88 160,91"/>
+            <path d="M62,152 Q105,142 146,154"/>
+          </g>
+          <!-- Color-coded fingertip zone rings -->
+          <circle cx="40" cy="77" r="10" fill="#f59e0b" fill-opacity="0.35" stroke="#d97706" stroke-width="1.6"/>
+          <circle cx="77" cy="56" r="11" fill="#fb923c" fill-opacity="0.35" stroke="#ea580c" stroke-width="1.6"/>
+          <circle cx="116" cy="41" r="11" fill="#f87171" fill-opacity="0.35" stroke="#dc2626" stroke-width="1.6"/>
+          <circle cx="156" cy="55" r="11" fill="#f97316" fill-opacity="0.4" stroke="#c2410c" stroke-width="2"/>
+          <circle cx="197" cy="194" r="10" fill="#a8a29e" fill-opacity="0.35" stroke="#78716c" stroke-width="1.5"/>
+          <!-- Odia Finger Labels -->
+          <g font-size="9" font-weight="700" text-anchor="middle">
+            <text x="36" y="138" fill="#92400e">କନିଷ୍ଠା</text>
+            <text x="72" y="120" fill="#9a3412">ଅନାମିକା</text>
+            <text x="112" y="108" fill="#991b1b">ମଧ୍ୟମା</text>
+            <text x="150" y="124" fill="#9a3412">ତର୍ଜନୀ</text>
+            <text x="192" y="172" fill="#57534e">ଅଙ୍ଗୁଷ୍ଠ</text>
+          </g>
         </svg>
         <div class="home-keys-list">
           <span class="hk-badge" style="background:#f59e0b">A</span>
@@ -370,38 +402,70 @@ footer p{font-size:11px;opacity:.6;margin-top:6px;}
       <div class="hand-card">
         <h4><i class="fa-solid fa-hand" style="color:var(--saffron);transform:scaleX(-1);display:inline-block"></i> ଡାହାଣ ହାତ — Right Hand</h4>
         <p>H J K L ; ← ଏ ୫ ଚାବି ଡାହାଣ ହାତ ପାଇଁ। J ଚାବିରେ ତର୍ଜନୀ ଆଙ୍ଗୁଳି ରଖ।</p>
-        <svg viewBox="0 0 220 260" width="180" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="110" cy="200" rx="75" ry="58" fill="#f9dcc4" stroke="#e5b48a" stroke-width="2"/>
-          <ellipse cx="176" cy="178" rx="14" ry="30" fill="#f9dcc4" stroke="#e5b48a" stroke-width="1.5" transform="rotate(35 176 178)"/>
-          <text x="158" y="190" font-size="8" fill="#d97706" font-weight="700">Thumb</text>
-          <!-- Index H,J - purple -->
-          <rect x="130" y="48" width="26" height="96" rx="13" fill="#a78bfa" stroke="#7c3aed" stroke-width="2" opacity=".8"/>
-          <text x="135" y="85" font-size="10" fill="white" font-weight="800">H</text>
-          <text x="136" y="100" font-size="10" fill="white" font-weight="800">J</text>
-          <text x="126" y="162" font-size="8" fill="#7c3aed" font-weight="700">ତର୍ଜନୀ</text>
-          <!-- Middle K - red -->
-          <rect x="100" y="32" width="26" height="106" rx="13" fill="#f87171" stroke="#dc2626" stroke-width="2" opacity=".8"/>
-          <text x="107" y="78" font-size="10" fill="white" font-weight="800">K</text>
-          <text x="96" y="156" font-size="8" fill="#dc2626" font-weight="700">ମଧ୍ୟମା</text>
-          <!-- Ring L - orange -->
-          <rect x="70" y="42" width="26" height="100" rx="13" fill="#fb923c" stroke="#ea580c" stroke-width="2" opacity=".8"/>
-          <text x="78" y="81" font-size="10" fill="white" font-weight="800">L</text>
-          <text x="64" y="158" font-size="8" fill="#ea580c" font-weight="700">ଅନାମିକା</text>
-          <!-- Pinky ; - gold -->
-          <rect x="46" y="60" width="22" height="82" rx="11" fill="#f59e0b" stroke="#d97706" stroke-width="2" opacity=".8"/>
-          <text x="52" y="96" font-size="10" fill="white" font-weight="800">;</text>
-          <text x="40" y="156" font-size="8" fill="#d97706" font-weight="700">କନିଷ୍ଠା</text>
-          <!-- Home row line -->
-          <line x1="40" y1="132" x2="164" y2="132" stroke="var(--dark-red)" stroke-width="2" stroke-dasharray="4,3" opacity=".5"/>
-          <text x="46" y="125" font-size="8" fill="var(--dark-red)" font-weight="700">← Home Row</text>
-          <!-- Knuckles -->
-          <ellipse cx="143" cy="144" rx="11" ry="7" fill="#f3c5a0" opacity=".7"/>
-          <ellipse cx="113" cy="138" rx="11" ry="7" fill="#f3c5a0" opacity=".7"/>
-          <ellipse cx="83" cy="142" rx="11" ry="7" fill="#f3c5a0" opacity=".7"/>
-          <ellipse cx="57" cy="142" rx="9" ry="6" fill="#f3c5a0" opacity=".7"/>
-          <!-- Space -->
-          <rect x="128" y="224" width="65" height="20" rx="5" fill="#d6d3d1" stroke="#a8a29e" stroke-width="1.5"/>
-          <text x="139" y="238" font-size="9" fill="#555" font-weight="600">SPACE</text>
+        <svg viewBox="0 0 260 270" width="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right hand resting on home row keys J K L semicolon and Space">
+          <defs>
+            <linearGradient id="skinR" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f9d4b4"/>
+              <stop offset="60%" stop-color="#f0be96"/>
+              <stop offset="100%" stop-color="#dfa379"/>
+            </linearGradient>
+            <linearGradient id="palmShadeR" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
+              <stop offset="100%" stop-color="rgba(160,82,45,0.16)"/>
+            </linearGradient>
+            <filter id="handShadowR" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5c2d16" flood-opacity="0.2"/>
+            </filter>
+          </defs>
+          <!-- Mini Home Row Keys under fingertips -->
+          <g font-family="monospace" font-weight="800" font-size="11" text-anchor="middle">
+            <rect x="82" y="26" width="34" height="32" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+            <text x="99" y="41" fill="#5b21b6">J</text>
+            <rect x="124" y="14" width="32" height="32" rx="6" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="140" y="29" fill="#7f1d1d">K</text>
+            <rect x="164" y="24" width="32" height="32" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+            <text x="180" y="39" fill="#7c2d12">L</text>
+            <rect x="202" y="42" width="32" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="218" y="57" fill="#92400e">;</text>
+            <rect x="16" y="218" width="76" height="24" rx="6" fill="#e7e5e4" stroke="#a8a29e" stroke-width="1.5"/>
+            <text x="54" y="234" fill="#57534e" font-size="10">SPACE</text>
+          </g>
+          <!-- Realistic Right Hand Silhouette (Thumb bottom-left, Index -> Pinky right) -->
+          <g filter="url(#handShadowR)">
+            <path d="M204,258 L208,208 C218,190 224,165 222,140 L229,80 C230,68 213,66 211,78 L202,128 L194,56 C193,43 173,43 172,57 L170,118 L156,40 C154,27 133,27 132,41 L134,118 L114,52 C111,39 91,43 94,57 L106,132 C96,138 86,148 78,158 L54,184 C44,195 54,214 68,205 L96,186 C102,205 112,220 116,234 L116,258 Z"
+              fill="url(#skinR)" stroke="#c98b63" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M204,258 L208,208 C218,190 224,165 222,140 L229,80 C230,68 213,66 211,78 L202,128 L194,56 C193,43 173,43 172,57 L170,118 L156,40 C154,27 133,27 132,41 L134,118 L114,52 C111,39 91,43 94,57 L106,132 C96,138 86,148 78,158 L54,184 C44,195 54,214 68,205 L96,186 C102,205 112,220 116,234 L116,258 Z"
+              fill="url(#palmShadeR)"/>
+          </g>
+          <!-- Fingernails & Knuckle Creases -->
+          <g fill="#fde6d4" stroke="#d59a74" stroke-width="0.9" opacity="0.85">
+            <rect x="215" y="71" width="10" height="12" rx="5" transform="rotate(6 220 77)"/>
+            <rect x="177" y="48" width="12" height="14" rx="5" transform="rotate(3 183 55)"/>
+            <rect x="138" y="33" width="12" height="15" rx="6"/>
+            <rect x="98" y="47" width="12" height="14" rx="5" transform="rotate(-8 104 54)"/>
+            <ellipse cx="62" cy="193" rx="7" ry="5" transform="rotate(-35 62 193)"/>
+          </g>
+          <g stroke="#c68760" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5">
+            <path d="M211,105 Q217,103 224,105"/>
+            <path d="M175,88 Q182,86 190,88"/>
+            <path d="M135,76 Q143,74 152,76"/>
+            <path d="M100,91 Q107,88 115,89"/>
+            <path d="M114,154 Q155,142 198,152"/>
+          </g>
+          <!-- Color-coded fingertip zone rings -->
+          <circle cx="220" cy="77" r="10" fill="#f59e0b" fill-opacity="0.35" stroke="#d97706" stroke-width="1.6"/>
+          <circle cx="183" cy="56" r="11" fill="#fb923c" fill-opacity="0.35" stroke="#ea580c" stroke-width="1.6"/>
+          <circle cx="144" cy="41" r="11" fill="#f87171" fill-opacity="0.35" stroke="#dc2626" stroke-width="1.6"/>
+          <circle cx="104" cy="55" r="11" fill="#a78bfa" fill-opacity="0.4" stroke="#7c3aed" stroke-width="2"/>
+          <circle cx="63" cy="194" r="10" fill="#a8a29e" fill-opacity="0.35" stroke="#78716c" stroke-width="1.5"/>
+          <!-- Odia Finger Labels -->
+          <g font-size="9" font-weight="700" text-anchor="middle">
+            <text x="110" y="124" fill="#5b21b6">ତର୍ଜନୀ</text>
+            <text x="148" y="108" fill="#991b1b">ମଧ୍ୟମା</text>
+            <text x="188" y="120" fill="#9a3412">ଅନାମିକା</text>
+            <text x="224" y="138" fill="#92400e">କନିଷ୍ଠା</text>
+            <text x="68" y="172" fill="#57534e">ଅଙ୍ଗୁଷ୍ଠ</text>
+          </g>
         </svg>
         <div class="home-keys-list">
           <span class="hk-badge" style="background:#a78bfa">H</span>
