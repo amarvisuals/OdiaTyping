@@ -207,6 +207,17 @@ footer p{font-size:11px;opacity:.6;margin-top:6px;}
 /* Animate on scroll */
 .aos{opacity:0;transform:translateY(24px);transition:all .5s ease;}
 .aos.visible{opacity:1;transform:translateY(0);}
+.kb-inspector{margin:12px auto 0;max-width:740px;background:#fff8ec;border:1px solid #f59e0b;border-radius:10px;padding:10px 14px;font-size:13px;color:#333;text-align:center;font-weight:600;}
+.rk.rk-active{outline:2px solid var(--saffron);transform:translateY(-2px);box-shadow:0 4px 12px rgba(255,107,0,.28);}
+.cheat-box{background:#fff;border:1px solid #f0e4d4;border-radius:14px;padding:18px;margin-top:18px;box-shadow:0 3px 10px rgba(139,26,26,.06);}
+.cheat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px;}
+.cheat-item{background:#fffaf2;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;font-size:12px;color:#333;}
+.cheat-item code{background:#fef3c7;color:#92400e;padding:1px 5px;border-radius:4px;font-weight:700;}
+@media print{
+  nav,.hero,.cta-band,.wa-banner,footer,.scroll-top,.no-print{display:none!important;}
+  body{background:#fff!important;}
+  .aos{opacity:1!important;transform:none!important;}
+}
 </style>
 <link rel="canonical" href="https://odiatyping.in/guide"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/>
@@ -237,6 +248,8 @@ footer p{font-size:11px;opacity:.6;margin-top:6px;}
   <div style="display:flex;gap:3px;align-items:center;" id="gnl">
     <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
     <a href="learn.html"><i class="fa-solid fa-keyboard"></i> Learn</a>
+    <a href="odia-typing-test.html"><i class="fa-solid fa-gauge-high"></i> Speed Test</a>
+    <a href="odia-dtp-online.html"><i class="fa-solid fa-pen-to-square"></i> DTP Online</a>
     <a href="guide.html" class="active"><i class="fa-solid fa-hand"></i> Finger Guide</a>
     <a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a>
     <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a>
@@ -256,9 +269,21 @@ footer p{font-size:11px;opacity:.6;margin-top:6px;}
   <div class="kb-guide-wrap aos">
     <h3><i class="fa-solid fa-keyboard" style="color:var(--saffron)"></i> ଅକ୍ର୍ୟୁଟି ଇଂରାଜୀ ଫୋନେଟିକ କୀବୋର୍ଡ — Akruti English Phonetic Layout</h3>
     <div class="realistic-keyboard" id="guide-kb"></div>
+    <div class="kb-inspector" id="kb-inspector">Tap or hover any key above to inspect its Normal, Shift, and Finger mapping.</div>
     <div class="home-row-label"><i class="fa-solid fa-house"></i> HOME ROW — ଘର ଧାଡ଼ି (A S D F · H J K L)</div>
-    <div style="text-align:center;margin-top:12px;">
+    <div class="no-print" style="text-align:center;margin-top:12px;">
       <button onclick="window.print()" style="background:var(--saffron);color:#fff;border:none;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;"><i class="fa-solid fa-file-pdf"></i> Print / Save Akruti Keyboard Layout PDF</button>
+    </div>
+    <div class="cheat-box">
+      <h3 style="font-size:15px;color:var(--dark-red);margin:0;"><i class="fa-solid fa-bolt" style="color:var(--saffron)"></i> Akruti Special Keys &amp; Conjuncts Cheat Sheet</h3>
+      <div class="cheat-grid">
+        <div class="cheat-item"><code>Shift+A</code> then <code>a</code> → <strong>ଆ</strong> (vowel)</div>
+        <div class="cheat-item"><code>f</code> → <strong>Halant</strong> (<code>k+f+t</code> = କ୍ତ, <code>k+f+Space</code> = କ୍)</div>
+        <div class="cheat-item"><code>r+f+k</code> → <strong>ର୍କ</strong> · <code>b+Shift+7</code> (<code>&amp;</code>) → <strong>ର୍ବ</strong> (postfix Reph)</div>
+        <div class="cheat-item"><code>Shift+3</code> (<code>#</code>) → <strong>କ୍ଷ</strong> · <code>Shift+5</code> (<code>%</code>) → <strong>ଞ୍ଜ</strong></div>
+        <div class="cheat-item"><code>Shift+-</code> (<code>_</code>) → <strong>ଞ</strong> · <code>Shift+8</code> (<code>*</code>) → <strong>ଙ</strong></div>
+        <div class="cheat-item"><code>Shift+R</code> → <strong>ି</strong> · <code>Shift+=</code> (<code>+</code>) → <strong>ୃ</strong> · <code>Shift+V</code> → <strong>ଡ଼</strong></div>
+      </div>
     </div>
   </div>
 
@@ -555,6 +580,10 @@ footer p{font-size:11px;opacity:.6;margin-top:6px;}
   <div class="footer-links">
     <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
     <a href="learn.html"><i class="fa-solid fa-keyboard"></i> Learn</a>
+    <a href="odia-typing-test.html"><i class="fa-solid fa-gauge-high"></i> Speed Test</a>
+    <a href="odia-dtp-online.html"><i class="fa-solid fa-pen-to-square"></i> DTP Online</a>
+    <a href="odia-conjuncts.html"><i class="fa-solid fa-link"></i> Conjuncts</a>
+    <a href="odia-typing-government-exam.html"><i class="fa-solid fa-landmark"></i> Govt Exam</a>
     <a href="guide.html"><i class="fa-solid fa-hand"></i> Finger Guide</a>
     <a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a>
     <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a>
@@ -592,6 +621,10 @@ function buildGuideKB(){
       el.className='rk '+fc+(k==='f'?' halant-key':'')+(HOME_BUMP.has(k)?' home-bump':'');
       const dc=FCOLORS_G[m[2]]||'#ccc';
       el.innerHTML=`<span class="rk-top">${m[1]}</span><span class="rk-lbl">${k.toUpperCase()}</span><span class="rk-bot">${m[0]||k}</span><span class="rk-dot" style="background:${dc}"></span>`;
+      const FN=['Left Pinky','Left Ring','Left Middle','Left Index','Right Index','Right Middle','Right Ring','Right Pinky'];
+      const inspect=()=>{document.querySelectorAll('#guide-kb .rk.rk-active').forEach(x=>x.classList.remove('rk-active'));el.classList.add('rk-active');const insp=document.getElementById('kb-inspector');if(insp)insp.innerHTML=`Key: <strong>${k.toUpperCase()}</strong> &nbsp;|&nbsp; Normal: <strong>${m[0]||'—'}</strong> &nbsp;|&nbsp; Shift: <strong>${m[1]||'—'}</strong> &nbsp;|&nbsp; Finger: <strong>${FN[m[2]]||'Finger'}</strong>`;};
+      el.addEventListener('mouseenter',inspect);
+      el.addEventListener('click',inspect);
       div.appendChild(el);
     });
 
