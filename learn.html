@@ -967,6 +967,41 @@ body{display:flex;flex-direction:column;}
       border-color: #f0a500;
       color: #fde047;
     }
+
+    .streak-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, .14);
+      border: 1px solid rgba(249, 115, 22, .35);
+      color: #fb923c;
+      white-space: nowrap;
+    }
+
+    .fs-sm #target, .fs-sm .tbox { font-size: 16px !important; }
+    .fs-lg #target, .fs-lg .tbox { font-size: 24px !important; }
+
+    .lvl-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+    .lvl-modal.open { display: flex; }
+    .lvl-card {
+      background: #16191f;
+      border: 1px solid rgba(240, 165, 0, .35);
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+      color: #eef1f8;
+    }
   </style>
 </head>
 
@@ -1018,7 +1053,9 @@ body{display:flex;flex-direction:column;}
 
   <div class="lbar">
     <span class="lbar-lbl">Lessons</span>
-    <span class="rank-pill" id="rankpill" title="Your overall progress">Beginner · 0/36</span>
+    <span class="rank-pill" id="rankpill" title="Your overall progress">Beginner · 0/40</span>
+    <span class="streak-pill" id="streakpill" title="Daily practice streak">🔥 0d</span>
+    <button class="lbtn" onclick="openLevelCheck()" title="Quick 20s level check" style="width:auto;padding:0 8px;font-size:11px;">Level Check</button>
     <div class="lstrip" id="strip"></div>
     <div class="lnav">
       <button class="lbtn" onclick="prevL()" aria-label="Previous lesson">←</button>
@@ -1080,6 +1117,7 @@ body{display:flex;flex-direction:column;}
       <div class="kb-controls">
         <button class="kctrl on" id="thand" onclick="toggleHand()"><i class="fa-solid fa-hand"></i> Hands</button>
         <button class="kctrl on" id="tlabels" onclick="toggleLabels()"><i class="fa-solid fa-tag"></i> Labels</button>
+        <button class="kctrl" id="tfont" onclick="cycleFontSize()" title="Toggle Odia text size"><i class="fa-solid fa-text-height"></i> Size</button>
         <button class="kctrl" id="tsound" onclick="toggleSound()"><i class="fa-solid fa-volume-xmark"></i>
           Sound</button>
         <button class="kctrl" onclick="resetProgress()" title="Clear saved stars"><i class="fa-solid fa-trash"></i>
@@ -1253,7 +1291,7 @@ body{display:flex;flex-direction:column;}
       document.getElementById('rmsg').textContent = ['ଆହୁରି ଅଭ୍ୟାସ 💪', 'ଭଲ! 👍', 'ଦୁର୍ଦ୍ଧାନ୍ତ! 🌟', 'Perfect! 🎉'][stars];
       const wk = Object.entries(weak).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([ch, n]) => `${ch} (${n})`).join(', ');
       document.getElementById('rweak').textContent = wk ? `Weak keys: ${wk}` : 'No errors!';
-      document.getElementById('rbar').classList.add('show'); buildStrip();
+      document.getElementById('rbar').classList.add('show'); updateStreak(true); buildStrip();
       if (window.trackOdiaEvent) window.trackOdiaEvent('lesson_complete', { lesson: idx + 1, wpm, accuracy: acc, stars });
     }
     function advance() { if (idx < ALL.length - 1) idx++; buildStrip(); resetL(); }
@@ -1296,6 +1334,11 @@ body{display:flex;flex-direction:column;}
       const kEl = document.getElementById('rk-' + (k === ' ' ? 'space' : k));
       if (kEl) kEl.classList.add('glow');
       const fi = FK[k] ?? 4; const fid = FSVG[fi]; const col = FCOL[fi];
+      if (hint.next.sh) {
+        const shId = fi <= 3 ? 'rk-shiftR' : 'rk-shiftL';
+        const shEl = document.getElementById(shId);
+        if (shEl) shEl.classList.add('glow');
+      }
       if (fid) { const fEl = document.getElementById(fid); if (fEl) { fEl.classList.add('active'); fEl.style.setProperty('--fc', col); } }
       const chips = hint.seq.map((s, si) => {
         const lbl = (s.sh ? '⇧+' : '') + (s.k === ' ' ? 'Space' : s.k.toUpperCase());
@@ -1351,7 +1394,7 @@ body{display:flex;flex-direction:column;}
         if (ri === 0) div.appendChild(mkSpG('Esc', 'wide sp-key'));
         else if (ri === 1) div.appendChild(mkSpG('Tab ⇥', 'wide sp-key'));
         else if (ri === 2) div.appendChild(mkSpG('Caps', 'wider sp-key'));
-        else { const shL = mkSpG('⇧ Shift', 'widest sp-key'); shL.onclick = () => { shifted = !shifted; document.getElementById('sbdg').classList.toggle('on', shifted); activate(); }; div.appendChild(shL); }
+        else { const shL = mkSpG('⇧ Shift', 'widest sp-key'); shL.id = 'rk-shiftL'; shL.onclick = () => { shifted = !shifted; document.getElementById('sbdg').classList.toggle('on', shifted); activate(); }; div.appendChild(shL); }
 
         row.forEach(k => {
           const m = KM_G[k] || ['', '', 0];
@@ -1369,7 +1412,7 @@ body{display:flex;flex-direction:column;}
         if (ri === 0) div.appendChild(mkSpG('⌫ Back', 'wide sp-key'));
         else if (ri === 1) div.appendChild(mkSpG('\\', 'wider sp-key'));
         else if (ri === 2) div.appendChild(mkSpG('Enter ↵', 'wider sp-key'));
-        else { const shL = mkSpG('⇧ Shift', 'widest sp-key'); shL.onclick = () => { shifted = !shifted; document.getElementById('sbdg').classList.toggle('on', shifted); activate(); }; div.appendChild(shL); }
+        else { const shR = mkSpG('⇧ Shift', 'widest sp-key'); shR.id = 'rk-shiftR'; shR.onclick = () => { shifted = !shifted; document.getElementById('sbdg').classList.toggle('on', shifted); activate(); }; div.appendChild(shR); }
         kb.appendChild(div);
       });
 
@@ -1410,8 +1453,97 @@ body{display:flex;flex-direction:column;}
       buildStrip(); resetL();
     }
 
-    buildLearnKB(); buildStrip(); resetL();
+    const FONT_MODES = ['', 'fs-lg', 'fs-sm'];
+    let fontIdx = Number(localStorage.getItem('odiaFontIdx') || 0) % 3;
+    function applyFontMode() {
+      document.body.classList.remove('fs-lg', 'fs-sm');
+      if (FONT_MODES[fontIdx]) document.body.classList.add(FONT_MODES[fontIdx]);
+      const lbl = ['Size: M', 'Size: L', 'Size: S'][fontIdx];
+      const btn = document.getElementById('tfont');
+      if (btn) btn.innerHTML = `<i class="fa-solid fa-text-height"></i> ${lbl}`;
+    }
+    function cycleFontSize() {
+      fontIdx = (fontIdx + 1) % 3;
+      localStorage.setItem('odiaFontIdx', String(fontIdx));
+      applyFontMode();
+    }
+
+    function updateStreak(completedNow) {
+      const today = new Date().toISOString().slice(0, 10);
+      let st = { count: 0, last: '' };
+      try { st = JSON.parse(localStorage.getItem('odiaStreakV1') || '{"count":0,"last":""}'); } catch (e) {}
+      if (completedNow && st.last !== today) {
+        const yday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        st.count = st.last === yday ? st.count + 1 : 1;
+        st.last = today;
+        localStorage.setItem('odiaStreakV1', JSON.stringify(st));
+      }
+      const el = document.getElementById('streakpill');
+      if (el) el.textContent = `🔥 ${st.count}d`;
+    }
+
+    let lvlState = null, lvlT0 = 0;
+    const LVL_TEXT = 'କ ଗ ହ ଘର ଜଳ ନଦୀ ଭାରତ ଏକ ବିଶାଳ ଦେଶ ।';
+    function openLevelCheck() {
+      lvlState = OdiaEngine.createState();
+      lvlT0 = 0;
+      document.getElementById('lvlTarget').textContent = LVL_TEXT;
+      document.getElementById('lvlInput').value = '';
+      document.getElementById('lvlRes').textContent = 'Type the Odia line above using Akruti keys (or click a level below).';
+      document.getElementById('lvlModal').classList.add('open');
+      setTimeout(() => document.getElementById('lvlInput').focus(), 50);
+    }
+    function closeLevelCheck() {
+      document.getElementById('lvlModal').classList.remove('open');
+      activate();
+    }
+    function jumpToLevel(i) {
+      idx = i; buildStrip(); resetL(); closeLevelCheck();
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const li = document.getElementById('lvlInput');
+      if (!li) return;
+      li.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { closeLevelCheck(); return; }
+        e.stopPropagation();
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const norm = OdiaEngine.normalizeKeyEvent(e);
+        if (!norm) return;
+        e.preventDefault();
+        if (!lvlT0) lvlT0 = Date.now();
+        lvlState = OdiaEngine.applyKey(lvlState, norm.k, norm.sh, LVL_TEXT);
+        li.value = lvlState.out;
+        const tG = gsplit(LVL_TEXT), oG = gsplit(lvlState.out);
+        if (oG.length >= tG.length) {
+          const sec = Math.max((Date.now() - lvlT0) / 1000, 1);
+          let ok = 0; tG.forEach((c, i) => { if (oG[i] === c) ok++; });
+          const wpm = Math.round((ok / 5) / (sec / 60));
+          const acc = Math.round((ok / tG.length) * 100);
+          const recIdx = wpm >= 22 && acc >= 85 ? 24 : wpm >= 12 && acc >= 75 ? 12 : 0;
+          const recName = recIdx === 24 ? 'Expert (Lesson 25)' : recIdx === 12 ? 'Intermediate (Lesson 13)' : 'Beginner (Lesson 1)';
+          document.getElementById('lvlRes').innerHTML = `Result: <strong>${wpm} WPM · ${acc}%</strong> → Recommended: <button class="rbtn primary" onclick="jumpToLevel(${recIdx})" style="margin-left:6px;">Start ${recName}</button>`;
+        }
+      });
+    });
+
+    buildLearnKB(); buildStrip(); applyFontMode(); updateStreak(false); resetL();
   </script>
+  <div class="lvl-modal" id="lvlModal" role="dialog" aria-modal="true" aria-labelledby="lvlTitle">
+    <div class="lvl-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 id="lvlTitle" style="font-size:16px;color:#f0a500;margin:0;">Quick Level Check</h2>
+        <button class="lbtn" onclick="closeLevelCheck()" aria-label="Close">✕</button>
+      </div>
+      <div id="lvlTarget" style="font-size:20px;line-height:1.8;background:#0e1014;padding:12px;border-radius:8px;margin-bottom:10px;"></div>
+      <input id="lvlInput" type="text" placeholder="Type here in Akruti Phonetic..." style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:#0e1014;color:#fff;font-size:18px;margin-bottom:10px;" />
+      <div id="lvlRes" style="font-size:13px;color:#cbd5e1;margin-bottom:12px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="rbtn" onclick="jumpToLevel(0)">🌱 Beginner (L1)</button>
+        <button class="rbtn" onclick="jumpToLevel(12)">⚡ Intermediate (L13)</button>
+        <button class="rbtn" onclick="jumpToLevel(24)">🏆 Expert (L25)</button>
+      </div>
+    </div>
+  </div>
 </body>
 
 </html>
