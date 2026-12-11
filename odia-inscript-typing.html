@@ -182,7 +182,7 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
 
     <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
       <a href="odia-typing-government-exam.html" class="btn btn-amber">OSSC / OSSSC Exam Rules →</a>
-      <a href="learn.html" class="btn btn-blue">Practice 36 Akruti Lessons</a>
+      <a href="learn.html" class="btn btn-blue">Practice 40 Akruti Lessons</a>
       <a href="odia-conjuncts.html" class="btn btn-blue">50+ Odia Conjuncts Drill</a>
     </div>
   </main>
@@ -207,22 +207,23 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
       's': ['\u0B47', '\u0B0F'], 'w': ['\u0B48', '\u0B10'], 'a': ['\u0B4B', '\u0B13'],
       'q': ['\u0B4C', '\u0B14'], 'x': ['\u0B02', '\u0B01'], '=': ['\u0B43', '\u0B0B'],
       'k': ['\u0B15', '\u0B16'], 'i': ['\u0B17', '\u0B18'], 'u': ['\u0B39', '\u0B19'],
-      ';': ['\u0B1A', '\u0B1B'], 'p': ['\u0B1C', '\u0B1D'], '}': ['\u0B1E', ''],
+      ';': ['\u0B1A', '\u0B1B'], 'p': ['\u0B1C', '\u0B1D'],
       "'": ['\u0B1F', '\u0B20'], '[': ['\u0B21', '\u0B22'], 'l': ['\u0B24', '\u0B25'],
       'o': ['\u0B26', '\u0B27'], 'v': ['\u0B28', ''], 'h': ['\u0B2A', '\u0B2B'],
       'y': ['\u0B2C', '\u0B2D'], 'c': ['\u0B2E', '\u0B23'], '/': ['\u0B2F', '\u0B5F'],
       'j': ['\u0B30', ''], 'n': ['\u0B32', '\u0B33'], 'b': ['\u0B35', ''],
       'm': ['\u0B38', '\u0B36'], ',': [',', '\u0B37'], '.': ['.', '\u0964'],
-      ']': ['\u0B3C', ''], ' ': [' ', ' ']
+      ']': ['\u0B3C', '\u0B1E'], ' ': [' ', ' ']
     };
+    const INS_SHIFT_SYM = { '}': ']', '{': '[', '+': '=', '<': ',', '>': '.', '?': '/', ':': ';', '"': "'" };
 
     const MODES = {
       odia5: { sec: 300, lang: 'or', text: 'ଓଡ଼ିଆ ଆମ ମାତୃଭାଷା । ଜ୍ଞାନ ହିଁ ଶକ୍ତି ଓ ଶ୍ରମ ହିଁ ଧର୍ମ । ନିଷ୍ଠା ଦ୍ୱାରା ଯେ କୌଣସି ଲକ୍ଷ୍ୟ ହାସଲ ହୋଇପାରେ । ଉଚ୍ଚ ସ୍ୱପ୍ନ ଦେଖ ଓ ଦୃଢ଼ ଲକ୍ଷ୍ୟ ସ୍ଥିର କର ।' },
-      odia25: { sec: 1500, lang: 'or', text: 'ଭାରତ ଏକ ବିଶାଳ ଓ ବିବିଧ ସଂସ୍କୃତିର ଦେଶ । ଏ ବିଭିନ୍ନତା ମଧ୍ୟରେ ଏକତା ଆମର ଶକ୍ତି । ଓଡ଼ିଶୀ ନୃତ୍ୟ ଓ ଜଗ ବିଖ୍ୟାତ କୋଣାର୍କ ଆମ ଓଡ଼ିଶାର ଅହଂକାର । ସବୁଜ ଗଛ ଓ ନୀଳ ଆକାଶ ଆମ ଜୀବନ ଧାରଣର ଆଧାର । ଜଳ ହିଁ ଜୀବନ । ଦୟା ଓ ନିଃସ୍ୱାର୍ଥ ପ୍ରେମ ହିଁ ସବୁଠୁ ବଡ଼ ଧର୍ମ ।' },
-      eng10: { sec: 600, lang: 'en', text: 'Consistent daily practice with proper ten-finger home row placement builds both typing accuracy and speed. Focus on keeping your eyes on the screen rather than the keyboard, and verify every official examination notification before test day.' }
+      odia25: { sec: 1500, lang: 'or', text: 'ଭାରତ ଏକ ବିଶାଳ ଓ ବିବିଧ ସଂସ୍କୃତିର ଦେଶ । ଏ ବିଭିନ୍ନତା ମଧ୍ୟରେ ଏକତା ଆମର ଶକ୍ତି । ଓଡ଼ିଶୀ ନୃତ୍ୟ ଓ ଜଗ ବିଖ୍ୟାତ କୋଣାର୍କ ଆମ ଓଡ଼ିଶାର ଅହଂକାର । ସବୁଜ ଗଛ ଓ ନୀଳ ଆକାଶ ଆମ ଜୀବନ ଧାରଣର ଆଧାର । ଜଳ ହିଁ ଜୀବନ । ଦୟା ଓ ନିଃସ୍ୱାର୍ଥ ପ୍ରେମ ହିଁ ସବୁଠୁ ବଡ଼ ଧର୍ମ । ପୁରୀ ସ୍ଥିତ ଜଗନ୍ନାଥ ମନ୍ଦିର ଭାରତର ଏକ ପ୍ରସିଦ୍ଧ ଚାର ଧାମ । ମଣିଷ ସ୍ୱଭାବ ଦ୍ୱାରା ଏକ ସ୍ନେହ ପ୍ରବଣ ପ୍ରାଣୀ । ମଣିଷର ମନ ଏକ ଅଦ୍ଭୁତ ଅସୀମ ଶକ୍ତି । ଯିଏ ଦୃଢ଼ ଭାବରେ ଆଗ ବଢ଼େ, ସଫଳତା ତା ପାଇଁ । ଜ୍ଞାନ ହିଁ ଅଜ୍ଞାନ ଅନ୍ଧାରୁ ମୁକ୍ତି ଦେଉଥିବା ଆଲୋକ । ମାଆ ହେଉଛନ୍ତି ଈଶ୍ୱରଙ୍କ ଶ୍ରେଷ୍ଠ ଉପହାର । ନିଷ୍ଠା ଦ୍ୱାରା ଯେ କୌଣସି ଲକ୍ଷ୍ୟ ହାସଲ ହୋଇପାରେ । ଓଡ଼ିଆ ଆମ ମାତୃଭାଷା । ପ୍ରତିଦିନ ପନ୍ଦରରୁ ତିରିଶ ମିନିଟ ନିୟମିତ ଅଭ୍ୟାସ କଲେ ଓଡ଼ିଆ ଟାଇପିଂ ଗତି ଓ ସଠିକତା ସହଜରେ ବଢ଼ିଥାଏ । ପରୀକ୍ଷାରେ ସଫଳ ହେବା ପାଇଁ ଧୈର୍ଯ୍ୟ ଓ ଏକାଗ୍ରତା ସବୁଠୁ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ।' },
+      eng10: { sec: 600, lang: 'en', text: 'Consistent daily practice with proper ten-finger home row placement builds both typing accuracy and speed. Focus on keeping your eyes on the screen rather than the keyboard, and verify every official examination notification before test day. Government skill tests evaluate both gross speed and net words per minute after deducting errors, so maintaining high accuracy from the beginning is essential. Start each session with slow, deliberate keystrokes on the home row keys before gradually increasing your pace across sentences, punctuation, and numbers. Good posture, relaxed wrists, and regular short breaks prevent fatigue during twenty-five minute Odia and ten minute English typing assessments.' }
     };
 
-    let modeKey = 'odia5', timeLeft = 300, timer = null, running = false, finished = false;
+    let modeKey = 'odia5', timeLeft = 300, timer = null, running = false, finished = false, lastInsVal = '';
     const insBox = document.getElementById('ins-box');
 
     function fmtTime(s) {
@@ -296,6 +297,7 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
       timeLeft = MODES[modeKey].sec;
       insBox.disabled = false;
       insBox.value = '';
+      lastInsVal = '';
       document.getElementById('etime').textContent = fmtTime(timeLeft);
       document.getElementById('scorecard').classList.remove('show');
       calcStats();
@@ -318,15 +320,40 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
         calcStats();
         return;
       }
-      const k = e.key.length === 1 ? e.key.toLowerCase() : null;
+      let k = null, sh = !!e.shiftKey;
+      if (e.key.length === 1) {
+        if (e.key in INS_SHIFT_SYM) { k = INS_SHIFT_SYM[e.key]; sh = true; }
+        else if (e.key >= 'A' && e.key <= 'Z') { k = e.key.toLowerCase(); sh = true; }
+        else { k = e.key.toLowerCase(); }
+      }
       if (!k || !INS[k]) return;
-      const ch = e.shiftKey ? INS[k][1] : INS[k][0];
+      const ch = sh ? INS[k][1] : INS[k][0];
       if (!ch) return;
       e.preventDefault();
       startTimer();
       const s = insBox.selectionStart, end = insBox.selectionEnd;
       insBox.value = insBox.value.slice(0, s) + ch + insBox.value.slice(end);
       insBox.selectionStart = insBox.selectionEnd = s + ch.length;
+      lastInsVal = insBox.value;
+      calcStats();
+    });
+
+    insBox.addEventListener('input', function () {
+      if (finished || MODES[modeKey].lang === 'en') { lastInsVal = insBox.value; return; }
+      const cur = insBox.value;
+      if (cur.length < lastInsVal.length) { lastInsVal = cur; calcStats(); return; }
+      const added = cur.slice(lastInsVal.length);
+      let out = lastInsVal;
+      for (const raw of added) {
+        let k = raw.toLowerCase(), sh = false;
+        if (raw in INS_SHIFT_SYM) { k = INS_SHIFT_SYM[raw]; sh = true; }
+        else if (raw >= 'A' && raw <= 'Z') { sh = true; }
+        const ch = INS[k] ? (sh ? INS[k][1] : INS[k][0]) : '';
+        if (ch) out += ch;
+      }
+      startTimer();
+      insBox.value = out;
+      lastInsVal = out;
       calcStats();
     });
 
