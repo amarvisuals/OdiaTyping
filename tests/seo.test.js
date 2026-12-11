@@ -39,7 +39,8 @@ for (const file of publicPages) {
   assert.ok(dMatch && dMatch[1].length > 0, `${file} missing meta description`);
   assert.ok(dMatch[1].length <= 160, `${file} meta description too long (${dMatch[1].length})`);
   assert.ok(html.includes('favicon.svg'), `${file} missing favicon.svg`);
-  assert.ok(html.includes('og-image.svg'), `${file} missing og:image`);
+  assert.ok(html.includes('og-image.png'), `${file} missing og:image (og-image.png)`);
+  assert.ok(html.includes('apple-touch-icon.png'), `${file} missing apple-touch-icon.png`);
   assert.ok(/<meta\s+name="robots"/i.test(html), `${file} missing robots meta`);
 
   // 2b. All target="_blank" links must include rel="noopener"

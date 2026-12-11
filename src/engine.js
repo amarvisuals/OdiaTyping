@@ -179,6 +179,9 @@
     if (s.halant) {
       s.out += isCon(ch) ? H + ch : ch;
       s.halant = false;
+    } else if (ch === '\u0B3E' && lastCh(s.out) === '\u0B05') {
+      // Akruti convention: Shift+A (ଅ) + a (ା) -> ଆ
+      s.out = s.out.slice(0, -1) + '\u0B06';
     } else if (isMT(ch) && isIV(lastCh(s.out))) {
       s.out += ZWNJ + ch;
     } else {
