@@ -103,6 +103,20 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
   <h2 style="font-size:18px;color:var(--white);margin-bottom:6px;">Common Odia Conjuncts — Akruti Key Sequences</h2>
   <div class="grid" id="cgrid"></div>
   <div class="print-brand">Free Odia Typing Cheat Sheet · odiatyping.in · Practice online free at https://odiatyping.in/learn</div>
+  <section style="margin-top:32px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;">
+    <h2 style="font-size:20px;color:#fff;margin-bottom:10px;">How to Type Odia Conjuncts (ଯୁକ୍ତାକ୍ଷର) in Akruti Phonetic</h2>
+    <p style="font-size:15px;color:var(--text2);margin-bottom:12px;">In the Akruti English Phonetic keyboard, the <strong><code>f</code></strong> key acts as the <strong>Halant (୍)</strong> joiner. Type the first consonant, press <code>f</code>, and then type the second consonant to form any Odia <em>Juktakhyara</em> (conjunct):</p>
+    <ul style="margin-left:20px;font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:16px;">
+      <li><strong>Standard Conjuncts:</strong> <code>k + f + t = କ୍ତ</code>, <code>p + f + r = ପ୍ର</code>, <code>S + f + r = ଶ୍ର</code>.</li>
+      <li><strong>Single-Key Shortcuts:</strong> <code>Shift + 3 (#) = କ୍ଷ</code>, <code>Shift + 5 (%) = ଞ୍ଜ</code>.</li>
+      <li><strong>Ya-phala (୍ୟ):</strong> Press <code>Shift + Y</code> after any consonant (e.g., <code>k + Shift+Y = କ୍ୟ</code>).</li>
+      <li><strong>Reph (ର୍):</strong> Type <code>r + f</code> before a consonant (<code>r + f + k = ର୍କ</code>), or press <code>Shift + 7 (&amp;)</code> after a consonant/conjunct (<code>b + &amp; = ର୍ବ</code>).</li>
+      <li><strong>Nukta (ଡ଼ / ଢ଼):</strong> Press <code>]</code> after <code>[</code> (ଡ) or <code>Shift + [</code> (ଢ), or press <code>Shift + V</code> for ଡ଼.</li>
+    </ul>
+    <h3 style="font-size:17px;color:#fff;margin-bottom:8px;">Frequently Asked Questions</h3>
+    <p style="font-size:14px;color:var(--text2);margin-bottom:8px;"><strong>Which Odia conjuncts appear most in DTP and exam passages?</strong><br/>Conjuncts like କ୍ତ, କ୍ଷ, ଜ୍ଞ, ନ୍ତ, ସ୍ତ, ଦ୍ୱ, ଶ୍ର, ପ୍ର, ସ୍ୱ, ର୍କ, ଙ୍କ, ଞ୍ଚ, ଞ୍ଜ, and ଷ୍ଠ appear frequently in newspapers, books, and government skill tests.</p>
+    <p style="font-size:14px;color:var(--text2);margin:0;"><strong>Can I practice these conjuncts inside full words?</strong><br/>Yes — try Lessons 37–40 in our <a href="learn.html" style="color:var(--accent);">40-Lesson Odia Typing Course</a> or download our <a href="https://rzp.io/rzp/odiatyping" target="_blank" rel="noopener" style="color:var(--accent);">57-Page Akruti eBook (₹47)</a>.</p>
+  </section>
 </main>
 
 <footer>
@@ -154,11 +168,10 @@ function nextConj() {
 
 dInput.addEventListener('keydown', function (e) {
   if (e.ctrlKey || e.metaKey || e.altKey || ['Tab', 'Escape'].includes(e.key)) return;
-  const sp = {'Backspace':'Backspace',' ':' ','=':'=','-':'-','.':'.',',':',','[':'[',']':']',';':';',"'":"'",'/':"/",'`':'`'};
-  const k = sp[e.key] || (e.key.length === 1 ? e.key.toLowerCase() : null);
-  if (!k) return;
+  const norm = OdiaEngine.normalizeKeyEvent(e);
+  if (!norm) return;
   e.preventDefault();
-  state = OdiaEngine.applyKey(state, k, e.shiftKey);
+  state = OdiaEngine.applyKey(state, norm.k, norm.sh);
   dInput.value = state.out;
   if (state.out === CONJUNCTS[cIdx]) {
     document.getElementById('dmsg').textContent = 'Correct! Moving to next...';
