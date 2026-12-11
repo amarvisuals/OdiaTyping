@@ -60,6 +60,12 @@ select.psel{background:var(--surface);border:1px solid var(--border);color:var(-
 .btn-amber{background:var(--accent);color:#000;}
 .btn-wa{background:#25d366;color:#fff;}
 .btn-dark{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+.cert-box{margin-top:16px;padding-top:16px;border-top:1px solid var(--border);}
+.cert-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+.cert-inp{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:14px;min-width:220px;}
+.cert-prev{margin-top:14px;display:none;text-align:center;}
+.cert-prev img{max-width:100%;border-radius:10px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.4);}
+.verify-banner{display:none;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4);color:#bbf7d0;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:14px;}
 .note{font-size:13px;color:var(--text2);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;}
 footer{background:var(--surface);border-top:1px solid var(--border);padding:24px;text-align:center;font-size:12px;color:var(--text2);margin-top:40px;}
 footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
@@ -81,6 +87,7 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
 
   <main>
     <h1>Odia Typing Speed Test (Akruti Phonetic)</h1>
+    <div id="verify-banner" class="verify-banner" role="status"></div>
     <p class="sub">Select a duration and passage, then start typing in the box below. Timer starts on your first
       keystroke. (f = Halant · ] = Nukta · Shift+Y = ୍ୟ)</p>
 
@@ -118,12 +125,24 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
     <div class="result" id="result" aria-live="polite">
       <h2 style="font-size:20px;color:#fff;margin-bottom:6px;">Test Complete!</h2>
       <p id="rsummary" style="font-size:15px;color:#e2e8f0;"></p>
+      <p id="rbest" style="font-size:13px;color:#fbbf24;margin-top:4px;"></p>
       <p id="rweak" style="font-size:13px;color:#fca5a5;margin-top:6px;"></p>
       <div class="r-btns">
         <button class="btn btn-amber" onclick="resetTest()"><i class="fa-solid fa-rotate-left"></i> Try Again</button>
         <a id="washare" href="#" target="_blank" rel="noopener" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i>
           Share Score on WhatsApp</a>
         <a href="learn.html" class="btn btn-dark">Practice 36 Lessons →</a>
+      </div>
+      <div class="cert-box">
+        <div style="font-size:14px;font-weight:700;color:#fff;"><i class="fa-solid fa-award" style="color:#f0a500;"></i> Get Your Official Certificate of Achievement</div>
+        <div class="cert-row">
+          <input id="certName" class="cert-inp" type="text" placeholder="Enter your full name..." maxlength="48" />
+          <button class="btn btn-amber" onclick="generateCert('png')"><i class="fa-solid fa-download"></i> Download Certificate (PNG)</button>
+          <button class="btn btn-dark" onclick="generateCert('print')"><i class="fa-solid fa-print"></i> Print / Save PDF</button>
+        </div>
+        <div id="cert-prev" class="cert-prev">
+          <img id="cert-img" alt="Odia Typing Certificate Preview" />
+        </div>
       </div>
     </div>
 
@@ -166,6 +185,7 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
     ];
 
     let duration = 60, timeLeft = 60, timer = null, running = false, finished = false;
+    let lastResult = { wpm: 0, acc: 100, dur: 60, date: '' };
     let state = OdiaEngine.createState();
     let lastInpVal = '';
     const inp = document.getElementById('tinput');
@@ -232,7 +252,12 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
       const elapsed = Math.max(duration - timeLeft, 1);
       const wpm = Math.round((ok / 5) / (elapsed / 60));
       const acc = state.tot > 0 ? Math.round((state.cor / state.tot) * 100) : 100;
+      const dateStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      lastResult = { wpm, acc, dur: duration, date: dateStr };
+      let best = Number(localStorage.getItem('odiaTestBestWpm') || 0);
+      if (wpm > best) { best = wpm; localStorage.setItem('odiaTestBestWpm', String(best)); }
       document.getElementById('rsummary').textContent = `Speed: ${wpm} WPM · Accuracy: ${acc}% · Correct characters: ${ok}`;
+      document.getElementById('rbest').textContent = `Personal Best: ${best} WPM`;
       const wk = Object.entries(state.weak || {}).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} (${v})`).join(', ');
       document.getElementById('rweak').textContent = wk ? `Weak keys to practice: ${wk}` : 'Zero errors!';
       const shareTxt = `I scored ${wpm} WPM (${acc}% accuracy) in Odia Typing on https://odiatyping.in/odia-typing-test — try to beat my score!`;
@@ -254,8 +279,164 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
       lastInpVal = '';
       document.getElementById('stime').textContent = duration + 's';
       document.getElementById('result').classList.remove('show');
+      document.getElementById('cert-prev').style.display = 'none';
       renderTest();
     }
+
+    function encodeVerify(obj) {
+      return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function decodeVerify(tok) {
+      const b64 = tok.replace(/-/g, '+').replace(/_/g, '/');
+      return JSON.parse(decodeURIComponent(escape(atob(b64))));
+    }
+    function checkVerifyHash() {
+      if (!location.hash.startsWith('#verify=')) return;
+      try {
+        const d = decodeVerify(location.hash.slice(8));
+        const el = document.getElementById('verify-banner');
+        el.innerHTML = `<i class="fa-solid fa-circle-check"></i> <strong>Verified Certificate:</strong> Awarded to <strong>${String(d.n || '').replace(/[<>&]/g, '')}</strong> · ${Number(d.w)} WPM · ${Number(d.a)}% Accuracy · ${Number(d.m)} Minute Odia Typing Test (${String(d.d || '').replace(/[<>&]/g, '')})`;
+        el.style.display = 'block';
+      } catch (e) {}
+    }
+
+    function drawStar(ctx, cx, cy, r, fill) {
+      ctx.save(); ctx.beginPath(); ctx.fillStyle = fill;
+      for (let i = 0; i < 10; i++) {
+        const rad = i % 2 === 0 ? r : r * 0.45;
+        const a = (Math.PI / 5) * i - Math.PI / 2;
+        if (i === 0) ctx.moveTo(cx + rad * Math.cos(a), cy + rad * Math.sin(a));
+        else ctx.lineTo(cx + rad * Math.cos(a), cy + rad * Math.sin(a));
+      }
+      ctx.closePath(); ctx.fill(); ctx.restore();
+    }
+
+    function generateCert(mode) {
+      const nameInput = document.getElementById('certName');
+      const name = (nameInput.value || '').trim() || 'Odia Typist';
+      localStorage.setItem('odiaCertName', name);
+      const mins = Math.round(lastResult.dur / 60);
+      const tok = encodeVerify({ n: name, w: lastResult.wpm, a: lastResult.acc, m: mins, d: lastResult.date });
+      const verifyUrl = `https://odiatyping.in/odia-typing-test#verify=${tok}`;
+
+      const c = document.createElement('canvas');
+      c.width = 1600; c.height = 1130;
+      const ctx = c.getContext('2d');
+
+      // White card + subtle wave lines
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 1600, 1130);
+      ctx.strokeStyle = 'rgba(240,165,0,0.08)';
+      ctx.lineWidth = 2;
+      for (let y = 70; y < 1080; y += 28) {
+        ctx.beginPath();
+        for (let x = 60; x <= 1540; x += 40) {
+          const yy = y + Math.sin(x / 65) * 6;
+          if (x === 60) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+        }
+        ctx.stroke();
+      }
+
+      // Double border
+      ctx.strokeStyle = '#f0a500'; ctx.lineWidth = 8;
+      ctx.strokeRect(48, 48, 1504, 1034);
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3;
+      ctx.strokeRect(66, 66, 1468, 998);
+
+      // Corner stars
+      drawStar(ctx, 160, 160, 38, 'rgba(240,165,0,0.28)');
+      drawStar(ctx, 235, 130, 18, 'rgba(240,165,0,0.22)');
+      drawStar(ctx, 136, 238, 16, 'rgba(240,165,0,0.22)');
+      drawStar(ctx, 1440, 160, 38, 'rgba(240,165,0,0.28)');
+      drawStar(ctx, 1365, 130, 18, 'rgba(240,165,0,0.22)');
+      drawStar(ctx, 1464, 238, 16, 'rgba(240,165,0,0.22)');
+
+      // Title
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 84px system-ui, -apple-system, Segoe UI, sans-serif';
+      ctx.fillText('GREAT JOB!', 800, 200);
+      ctx.fillStyle = '#334155';
+      ctx.font = '700 38px system-ui, -apple-system, Segoe UI, sans-serif';
+      ctx.fillText('CERTIFICATE OF ACHIEVEMENT', 800, 268);
+
+      // Left rosette ribbon seal
+      ctx.save();
+      ctx.fillStyle = '#d97706';
+      ctx.beginPath();
+      ctx.moveTo(235, 650); ctx.lineTo(235, 930); ctx.lineTo(355, 855); ctx.lineTo(475, 930); ctx.lineTo(475, 650);
+      ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      for (let i = 0; i < 24; i++) {
+        const a = (Math.PI * 2 / 24) * i;
+        const r = i % 2 === 0 ? 185 : 165;
+        const x = 355 + r * Math.cos(a), y = 550 + r * Math.sin(a);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath(); ctx.fillStyle = '#f0a500'; ctx.fill();
+      ctx.beginPath(); ctx.arc(355, 550, 140, 0, Math.PI * 2); ctx.fillStyle = '#0f172a'; ctx.fill();
+      ctx.fillStyle = '#f0a500'; ctx.textAlign = 'center';
+      ctx.font = '800 36px system-ui, sans-serif';
+      ctx.fillText('odiatyping.in', 355, 545);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '600 20px system-ui, sans-serif';
+      ctx.fillText('VERIFIED SCORE', 355, 585);
+      ctx.restore();
+
+      // Right-side details
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#64748b'; ctx.font = '600 24px system-ui, sans-serif';
+      ctx.fillText('Awarded to', 620, 390);
+      ctx.fillStyle = '#d97706'; ctx.font = '800 58px system-ui, sans-serif';
+      ctx.fillText(name, 620, 456);
+
+      ctx.fillStyle = '#64748b'; ctx.font = '600 24px system-ui, sans-serif';
+      ctx.fillText('For completion of the', 620, 535);
+      ctx.fillStyle = '#0f172a'; ctx.font = '700 38px system-ui, sans-serif';
+      ctx.fillText(`${mins} Minute Odia Typing Test (Akruti Phonetic)`, 620, 586);
+
+      ctx.fillStyle = '#64748b'; ctx.font = '600 24px system-ui, sans-serif';
+      ctx.fillText('Typing speed', 620, 675);
+      ctx.fillText('Accuracy', 980, 675);
+      ctx.fillStyle = '#0f172a'; ctx.font = '800 46px system-ui, sans-serif';
+      ctx.fillText(`${lastResult.wpm} WPM`, 620, 730);
+      ctx.fillText(`${lastResult.acc}%`, 980, 730);
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(930, 645); ctx.lineTo(930, 740); ctx.stroke();
+
+      ctx.fillStyle = '#64748b'; ctx.font = '600 24px system-ui, sans-serif';
+      ctx.fillText('Completed on', 620, 825);
+      ctx.fillStyle = '#0f172a'; ctx.font = '700 38px system-ui, sans-serif';
+      ctx.fillText(lastResult.date, 620, 875);
+
+      ctx.fillStyle = '#64748b'; ctx.font = '600 18px system-ui, sans-serif';
+      ctx.fillText('Verify score at:', 620, 960);
+      ctx.fillStyle = '#334155'; ctx.font = '500 16px monospace';
+      ctx.fillText(verifyUrl.slice(0, 82) + (verifyUrl.length > 82 ? '...' : ''), 620, 988);
+
+      const dataUrl = c.toDataURL('image/png');
+      document.getElementById('cert-img').src = dataUrl;
+      document.getElementById('cert-prev').style.display = 'block';
+
+      if (mode === 'png') {
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `OdiaTyping-Certificate-${lastResult.wpm}WPM.png`;
+        a.click();
+      } else {
+        const w = window.open('', '_blank');
+        if (w) {
+          w.document.write(`<html><head><title>Odia Typing Certificate</title></head><body style="margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;"><img src="${dataUrl}" style="max-width:100%;height:auto;" onload="window.print()"/></body></html>`);
+          w.document.close();
+        }
+      }
+      if (window.trackOdiaEvent) window.trackOdiaEvent('certificate_generated', { wpm: lastResult.wpm, accuracy: lastResult.acc, mode });
+    }
+
+    (function () {
+      const savedName = localStorage.getItem('odiaCertName');
+      if (savedName) document.getElementById('certName').value = savedName;
+      checkVerifyHash();
+    })();
 
     inp.addEventListener('keydown', function (e) {
       if (finished) return;
