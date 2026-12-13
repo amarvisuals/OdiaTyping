@@ -104,6 +104,11 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
       <button class="btn btn-dark" onclick="finishExam()"><i class="fa-solid fa-flag-checkered"></i> Finish Now</button>
     </div>
 
+    <div style="margin-bottom:14px;">
+      <div style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;">Guided Odia Inscript Lessons (Beginner to Exam)</div>
+      <div id="ins-lessons" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    </div>
+
     <div class="stats">
       <div class="stat">
         <div class="sval" id="etime">05:00</div>
@@ -242,8 +247,39 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
     const MODES = {
       odia5: { sec: 300, lang: 'or', text: 'ଓଡ଼ିଆ ଆମ ମାତୃଭାଷା । ଜ୍ଞାନ ହିଁ ଶକ୍ତି ଓ ଶ୍ରମ ହିଁ ଧର୍ମ । ନିଷ୍ଠା ଦ୍ୱାରା ଯେ କୌଣସି ଲକ୍ଷ୍ୟ ହାସଲ ହୋଇପାରେ । ଉଚ୍ଚ ସ୍ୱପ୍ନ ଦେଖ ଓ ଦୃଢ଼ ଲକ୍ଷ୍ୟ ସ୍ଥିର କର ।' },
       odia25: { sec: 1500, lang: 'or', text: 'ଭାରତ ଏକ ବିଶାଳ ଓ ବିବିଧ ସଂସ୍କୃତିର ଦେଶ । ଏ ବିଭିନ୍ନତା ମଧ୍ୟରେ ଏକତା ଆମର ଶକ୍ତି । ଓଡ଼ିଶୀ ନୃତ୍ୟ ଓ ଜଗ ବିଖ୍ୟାତ କୋଣାର୍କ ଆମ ଓଡ଼ିଶାର ଅହଂକାର । ସବୁଜ ଗଛ ଓ ନୀଳ ଆକାଶ ଆମ ଜୀବନ ଧାରଣର ଆଧାର । ଜଳ ହିଁ ଜୀବନ । ଦୟା ଓ ନିଃସ୍ୱାର୍ଥ ପ୍ରେମ ହିଁ ସବୁଠୁ ବଡ଼ ଧର୍ମ । ପୁରୀ ସ୍ଥିତ ଜଗନ୍ନାଥ ମନ୍ଦିର ଭାରତର ଏକ ପ୍ରସିଦ୍ଧ ଚାର ଧାମ । ମଣିଷ ସ୍ୱଭାବ ଦ୍ୱାରା ଏକ ସ୍ନେହ ପ୍ରବଣ ପ୍ରାଣୀ । ମଣିଷର ମନ ଏକ ଅଦ୍ଭୁତ ଅସୀମ ଶକ୍ତି । ଯିଏ ଦୃଢ଼ ଭାବରେ ଆଗ ବଢ଼େ, ସଫଳତା ତା ପାଇଁ । ଜ୍ଞାନ ହିଁ ଅଜ୍ଞାନ ଅନ୍ଧାରୁ ମୁକ୍ତି ଦେଉଥିବା ଆଲୋକ । ମାଆ ହେଉଛନ୍ତି ଈଶ୍ୱରଙ୍କ ଶ୍ରେଷ୍ଠ ଉପହାର । ନିଷ୍ଠା ଦ୍ୱାରା ଯେ କୌଣସି ଲକ୍ଷ୍ୟ ହାସଲ ହୋଇପାରେ । ଓଡ଼ିଆ ଆମ ମାତୃଭାଷା । ପ୍ରତିଦିନ ପନ୍ଦରରୁ ତିରିଶ ମିନିଟ ନିୟମିତ ଅଭ୍ୟାସ କଲେ ଓଡ଼ିଆ ଟାଇପିଂ ଗତି ଓ ସଠିକତା ସହଜରେ ବଢ଼ିଥାଏ । ପରୀକ୍ଷାରେ ସଫଳ ହେବା ପାଇଁ ଧୈର୍ଯ୍ୟ ଓ ଏକାଗ୍ରତା ସବୁଠୁ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ।' },
-      eng10: { sec: 600, lang: 'en', text: 'Consistent daily practice with proper ten-finger home row placement builds both typing accuracy and speed. Focus on keeping your eyes on the screen rather than the keyboard, and verify every official examination notification before test day. Government skill tests evaluate both gross speed and net words per minute after deducting errors, so maintaining high accuracy from the beginning is essential. Start each session with slow, deliberate keystrokes on the home row keys before gradually increasing your pace across sentences, punctuation, and numbers. Good posture, relaxed wrists, and regular short breaks prevent fatigue during twenty-five minute Odia and ten minute English typing assessments.' }
+      eng10: { sec: 600, lang: 'en', text: 'Consistent daily practice with proper ten-finger home row placement builds both typing accuracy and speed. Focus on keeping your eyes on the screen rather than the keyboard, and verify every official examination notification before test day. Government skill tests evaluate both gross speed and net words per minute after deducting errors, so maintaining high accuracy from the beginning is essential. Start each session with slow, deliberate keystrokes on the home row keys before gradually increasing your pace across sentences, punctuation, and numbers. Good posture, relaxed wrists, and regular short breaks prevent fatigue during twenty-five minute Odia and ten minute English typing assessments.' },
+      lesson: { sec: 300, lang: 'or', text: '' }
     };
+
+    const INS_LESSONS = [
+      { n: '1. Home Row', t: 'କ ପ ହ ଜ ତ ଦ କ ପ ହ ଜ ତ ଦ କପ ହଜ ତଦ ପଦ ଜପ' },
+      { n: '2. Right Hand', t: 'ଗ ର ଲ ମ ନ ବ ସ ଗର ଲମ ନବ ସର ମଲ ବନ' },
+      { n: '3. Shift Consonants', t: 'ଖ ଘ ଥ ଧ ଫ ଝ ଶ ଷ ଣ ଖଗ ଘର ଥଳ ଧନ ଫଳ' },
+      { n: '4. Matras (Left)', t: 'କା କି କୀ କୁ କୂ କେ କୋ କୌ ପା ପି ପୁ ପେ ପୋ' },
+      { n: '5. Vowels (Shift)', t: 'ଅ ଆ ଇ ଈ ଉ ଊ ଏ ଐ ଓ ଔ ଅମ ଆମ ଇତି ଉଦୟ' },
+      { n: '6. Retroflex & Sibilants', t: 'ଟ ଠ ଡ ଢ ଣ ଶ ଷ ସ ଟୀକା ଠିକ ଡର ଢାଲ ଶତ' },
+      { n: '7. Halant & Conjuncts', t: 'କ୍ତ କ୍ଷ ଜ୍ଞ ପ୍ର ଶ୍ର ଦ୍ୱ ସ୍ୱ ଶକ୍ତି ଜ୍ଞାନ ପ୍ରଭାତ' },
+      { n: '8. 2-Letter Words', t: 'ଘର ଜଳ ମନ ଧନ କାମ ନାମ ଗାଁ ପଥ ରଥ ବଳ' },
+      { n: '9. 3-Letter Words', t: 'ଭାରତ ଓଡ଼ିଶା ଜୀବନ ଆକାଶ ସକାଳ ପାଠଶାଳା' },
+      { n: '10. Exam Words', t: 'ସରକାର ନିଯୁକ୍ତି ପରୀକ୍ଷା ସଠିକତା ନିୟମିତ ଅଭ୍ୟାସ' },
+      { n: '11. Short Sentences', t: 'ଓଡ଼ିଆ ଆମ ମାତୃଭାଷା । ଶ୍ରମ ହିଁ ଧର୍ମ । ଜ୍ଞାନ ହିଁ ଶକ୍ତି ।' },
+      { n: '12. Exam Mini-Test', t: 'ପ୍ରତିଦିନ ନିୟମିତ ଅଭ୍ୟାସ କଲେ ଓଡ଼ିଆ ଟାଇପିଂ ଗତି ଓ ସଠିକତା ସହଜରେ ବଢ଼ିଥାଏ ।' }
+    ];
+
+    (function buildInsLessons() {
+      const wrap = document.getElementById('ins-lessons');
+      if (!wrap) return;
+      INS_LESSONS.forEach((l, i) => {
+        const b = document.createElement('button');
+        b.className = 'pill';
+        b.textContent = l.n;
+        b.onclick = function () {
+          MODES.lesson.text = l.t;
+          setMode('lesson', b);
+        };
+        wrap.appendChild(b);
+      });
+    })();
 
     let modeKey = 'odia5', timeLeft = 300, timer = null, running = false, finished = false, lastInsVal = '';
     const insBox = document.getElementById('ins-box');

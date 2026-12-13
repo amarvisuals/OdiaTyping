@@ -106,7 +106,10 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
     <div class="arena-overlay" id="overlay">
       <h2 id="ov-title" style="font-size:24px;color:#fff;margin-bottom:8px;">Ready to Play Word Rain?</h2>
       <p id="ov-sub" style="font-size:14px;color:#cbd5e1;max-width:460px;margin-bottom:16px;">Choose a mode above and press Start. Type using Akruti Phonetic keys for Odia (or regular keys for English).</p>
-      <button class="btn btn-amber" onclick="startGame()"><i class="fa-solid fa-play"></i> Start Game</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+        <button class="btn btn-amber" onclick="startGame()"><i class="fa-solid fa-play"></i> Start Game</button>
+        <a id="wa-share" class="btn" style="display:none;background:#25D366;color:#000;" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Challenge a Friend</a>
+      </div>
     </div>
   </div>
 
@@ -328,6 +331,7 @@ function startGame() {
   renderHint();
   updateHud();
   overlay.classList.add('hidden');
+  document.getElementById('wa-share').style.display = 'none';
   document.getElementById('pauseBtn').textContent = '⏸ Pause';
   gInput.focus();
   raf = requestAnimationFrame(loop);
@@ -345,6 +349,10 @@ function endGame() {
   cancelAnimationFrame(raf);
   document.getElementById('ov-title').textContent = `Game Over! Score: ${score}`;
   document.getElementById('ov-sub').textContent = `Best Score: ${best} · Try another mode or play again to beat your record!`;
+  const waBtn = document.getElementById('wa-share');
+  const msg = `🎮 I scored ${score} points (Best: ${best}) in the Odia & English Word Rain Typing Game (${gMode})! Can you beat my score? Play free: https://odiatyping.in/odia-typing-game`;
+  waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  waBtn.style.display = 'inline-flex';
   overlay.classList.remove('hidden');
   if (window.trackOdiaEvent) window.trackOdiaEvent('game_complete', { mode: gMode, score, best });
 }
