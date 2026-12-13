@@ -303,8 +303,10 @@ function startGame() {
   cancelAnimationFrame(raf);
   words.forEach(w => w.el.remove());
   words = [];
-  score = 0; combo = 1; lives = 3; running = true; paused = false; lastTick = 0; spawnTimer = 2;
+  score = 0; combo = 1; lives = 3; running = true; paused = false; lastTick = 0; spawnTimer = 0;
   clearInput();
+  spawnWord();
+  renderHint();
   updateHud();
   overlay.classList.add('hidden');
   document.getElementById('pauseBtn').textContent = '⏸ Pause';
