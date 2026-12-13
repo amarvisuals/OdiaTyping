@@ -15,6 +15,9 @@ const publicPages = [
   'odia-conjuncts.html',
   'odia-dtp-online.html',
   'odia-inscript-vs-akruti.html',
+  'akruti-odia-keyboard-layout-pdf.html',
+  'odia-typing-speed-tips.html',
+  'how-to-reach-40-wpm-english-typing.html',
   'odia-typing-game.html',
   'english-typing.html',
   'privacy.html'
@@ -44,6 +47,10 @@ for (const file of publicPages) {
   assert.ok(html.includes('og-image.png'), `${file} missing og:image (og-image.png)`);
   assert.ok(html.includes('apple-touch-icon.png'), `${file} missing apple-touch-icon.png`);
   assert.ok(/<meta\s+name="robots"/i.test(html), `${file} missing robots meta`);
+  assert.ok(/<link\s+rel="canonical"/i.test(html), `${file} missing canonical link`);
+  assert.ok(/property="og:url"/i.test(html), `${file} missing og:url`);
+  assert.ok(/property="og:title"/i.test(html), `${file} missing og:title`);
+  assert.ok(/property="og:description"/i.test(html), `${file} missing og:description`);
 
   // 2b. All target="_blank" links must include rel="noopener"
   const missingNoopener = [...html.matchAll(/target="_blank"[^>]*>/gi)].filter((m) => !/noopener/i.test(m[0]));

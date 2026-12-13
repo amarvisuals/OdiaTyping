@@ -10,7 +10,9 @@ const PAGES = [
   'index.html', 'learn.html', 'odia-typing-test.html', 'guide.html',
   'about.html', 'contact.html', 'odia-typing-government-exam.html',
   'odia-inscript-typing.html', 'odia-conjuncts.html', 'odia-dtp-online.html',
-  'odia-inscript-vs-akruti.html', 'odia-typing-game.html', 'english-typing.html', 'privacy.html'
+  'odia-inscript-vs-akruti.html', 'akruti-odia-keyboard-layout-pdf.html',
+  'odia-typing-speed-tips.html', 'how-to-reach-40-wpm-english-typing.html',
+  'odia-typing-game.html', 'english-typing.html', 'privacy.html'
 ];
 const VIEWPORTS = [
   { name: 'mobile', width: 360, height: 800 },
