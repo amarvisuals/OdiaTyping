@@ -892,32 +892,50 @@ body{display:flex;flex-direction:column;}
     }
 
     /* HANDS */
-    .kb-hands {
-      flex: 1;
-      min-height: 0;
+    .kb-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      width: 100%;
+      padding: 4px 12px;
+    }
+
+    .kb-stage.hide-hands .hand-side {
+      display: none;
+    }
+
+    .hand-side {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      padding: 4px 12px;
+      flex: 0 0 185px;
+      background: rgba(255, 255, 255, .025);
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 14px;
+      padding: 8px 6px 6px;
     }
 
-    .hands-svg {
-      width: 100%;
-      max-width: 820px;
-      height: 100%;
-      max-height: 120px;
+    .hand-side-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 1119px) {
+      .hand-side { display: none; }
     }
 
     .finger-path {
       transition: opacity .15s, filter .15s;
-      opacity: .35;
+      opacity: .22;
     }
 
     .finger-path.active {
-      opacity: .9;
-      filter: drop-shadow(0 0 6px var(--fc, #fff));
+      opacity: .88;
+      filter: drop-shadow(0 0 8px var(--fc, #fbbf24));
     }
 
     .kb-footer-txt {
@@ -1130,109 +1148,75 @@ body{display:flex;flex-direction:column;}
       </div>
     </div>
 
-    <!-- REALISTIC KEYBOARD — exact copy from guide.html -->
-    <div class="kb-board">
-      <div class="realistic-keyboard" id="learn-kb"></div>
-    </div>
+    <!-- REALISTIC KEYBOARD + SIDE HAND GUIDES -->
+    <div class="kb-stage" id="handswrap">
+      <!-- LEFT HAND -->
+      <div class="hand-side" aria-hidden="true">
+        <svg viewBox="0 0 240 250" width="170" height="176" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skinL" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f9d4b4"/><stop offset="60%" stop-color="#f0be96"/><stop offset="100%" stop-color="#dfa379"/>
+            </linearGradient>
+          </defs>
+          <path d="M52,244 L48,196 C38,178 32,155 34,132 L27,76 C26,64 43,62 45,74 L54,122 L62,52 C63,39 83,39 84,53 L86,112 L100,36 C102,23 123,23 124,37 L122,112 L142,48 C145,35 165,39 162,53 L150,126 C154,138 158,142 168,136 L204,108 C216,100 226,118 212,130 L168,162 C158,184 146,206 138,224 L138,244 Z"
+            fill="url(#skinL)" stroke="#c98b63" stroke-width="1.8" stroke-linejoin="round"/>
+          <g fill="#fde6d4" stroke="#d59a74" stroke-width="0.9" opacity="0.85">
+            <rect x="31" y="67" width="10" height="11" rx="5" transform="rotate(-6 36 72)"/>
+            <rect x="67" y="44" width="12" height="13" rx="5" transform="rotate(-3 73 50)"/>
+            <rect x="106" y="29" width="12" height="14" rx="6"/>
+            <rect x="146" y="43" width="12" height="13" rx="5" transform="rotate(8 152 49)"/>
+            <ellipse cx="208" cy="118" rx="7" ry="5" transform="rotate(-28 208 118)"/>
+          </g>
+          <g stroke="#c68760" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.45">
+            <path d="M32,100 Q39,98 45,100"/><path d="M66,83 Q74,81 81,83"/><path d="M104,71 Q113,69 121,71"/><path d="M141,84 Q149,83 156,86"/><path d="M58,146 Q100,136 140,148"/>
+          </g>
+          <path id="fl-lp" class="finger-path" d="M27,76 C26,64 43,62 45,74 L52,126 L34,130 Z" fill="#94a3b8"/>
+          <path id="fl-lr" class="finger-path" d="M62,52 C63,39 83,39 84,53 L86,116 L60,116 Z" fill="#a78bfa"/>
+          <path id="fl-lm" class="finger-path" d="M100,36 C102,23 123,23 124,37 L122,116 L96,116 Z" fill="#60a5fa"/>
+          <path id="fl-li" class="finger-path" d="M142,48 C145,35 165,39 162,53 L150,126 L130,122 Z" fill="#34d399"/>
+          <g font-size="9" font-weight="800" fill="#1e293b" text-anchor="middle">
+            <text x="36" y="88">A</text><text x="73" y="68">S</text><text x="112" y="54">D</text><text x="152" y="68">F</text>
+          </g>
+        </svg>
+        <div class="hand-side-lbl">Left Hand (A S D F)</div>
+      </div>
 
-    <!-- TRANSPARENT HANDS -->
-    <div class="kb-hands" id="handswrap">
-      <div class="kb-footer-txt">Keyboard Layout — Akruti English Phonetic · Halant = f · Nukta = ]</div>
-      <svg class="hands-svg" viewBox="0 0 900 120" xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <filter id="fg">
-            <feGaussianBlur stdDeviation="2.5" result="b" />
-            <feMerge>
-              <feMergeNode in="b" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-          <linearGradient id="glp" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#94a3b8" stop-opacity=".9" />
-            <stop offset="100%" stop-color="#94a3b8" stop-opacity=".1" />
-          </linearGradient>
-          <linearGradient id="glr" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#a78bfa" stop-opacity=".9" />
-            <stop offset="100%" stop-color="#a78bfa" stop-opacity=".1" />
-          </linearGradient>
-          <linearGradient id="glm" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#60a5fa" stop-opacity=".9" />
-            <stop offset="100%" stop-color="#60a5fa" stop-opacity=".1" />
-          </linearGradient>
-          <linearGradient id="gli" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#34d399" stop-opacity=".9" />
-            <stop offset="100%" stop-color="#34d399" stop-opacity=".1" />
-          </linearGradient>
-          <linearGradient id="gri" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fbbf24" stop-opacity=".9" />
-            <stop offset="100%" stop-color="#fbbf24" stop-opacity=".1" />
-          </linearGradient>
-          <linearGradient id="grm" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#60a5fa" stop-opacity=".9" />
-            <stop offset="100%" stop-color="#60a5fa" stop-opacity=".1" />
-          </linearGradient>
-          <linearGradient id="grr" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#a78bfa" stop-opacity=".9" />
-            <stop offset="100%" stop-color="#a78bfa" stop-opacity=".1" />
-          </linearGradient>
-          <linearGradient id="grp" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#94a3b8" stop-opacity=".9" />
-            <stop offset="100%" stop-color="#94a3b8" stop-opacity=".1" />
-          </linearGradient>
-        </defs>
-        <g filter="url(#fg)">
-          <ellipse cx="200" cy="112" rx="72" ry="10" fill="rgba(160,180,220,0.06)" />
-          <path id="fl-lp" class="finger-path"
-            d="M134,112 Q132,88 131,68 Q130,56 134,50 Q139,44 145,48 Q150,52 148,65 L146,112Z" fill="url(#glp)"
-            stroke="rgba(148,163,184,0.4)" stroke-width="1.2" />
-          <path id="fl-lr" class="finger-path"
-            d="M153,112 Q151,80 150,52 Q149,39 155,32 Q162,25 169,32 Q176,39 172,56 L170,112Z" fill="url(#glr)"
-            stroke="rgba(167,139,250,0.4)" stroke-width="1.2" />
-          <path id="fl-lm" class="finger-path"
-            d="M175,112 Q174,74 173,42 Q172,27 179,20 Q187,13 194,20 Q201,27 197,46 L195,112Z" fill="url(#glm)"
-            stroke="rgba(96,165,250,0.4)" stroke-width="1.2" />
-          <path id="fl-li" class="finger-path"
-            d="M199,112 Q199,76 200,48 Q201,33 208,26 Q216,19 223,26 Q230,33 226,51 L224,112Z" fill="url(#gli)"
-            stroke="rgba(52,211,153,0.4)" stroke-width="1.2" />
-          <path d="M206,112 Q226,107 248,112 Q258,116 254,121 Q249,126 234,124 L206,118Z"
-            fill="rgba(160,180,220,0.08)" />
-          <circle cx="210" cy="117" r="4" fill="rgba(52,211,153,0.8)" />
-          <text x="210" y="120" text-anchor="middle" font-size="5" fill="white" font-weight="bold">F</text>
-        </g>
-        <g filter="url(#fg)">
-          <ellipse cx="700" cy="112" rx="72" ry="10" fill="rgba(160,180,220,0.06)" />
-          <path id="fl-ri" class="finger-path"
-            d="M677,112 Q675,76 675,48 Q676,33 683,26 Q691,19 698,26 Q705,33 701,51 L699,112Z" fill="url(#gri)"
-            stroke="rgba(251,191,36,0.4)" stroke-width="1.2" />
-          <path id="fl-rm" class="finger-path"
-            d="M703,112 Q702,74 702,42 Q703,27 710,20 Q718,13 725,20 Q732,27 728,46 L726,112Z" fill="url(#grm)"
-            stroke="rgba(96,165,250,0.4)" stroke-width="1.2" />
-          <path id="fl-rr" class="finger-path"
-            d="M729,112 Q727,80 727,52 Q727,39 733,32 Q740,25 746,32 Q752,39 748,56 L746,112Z" fill="url(#grr)"
-            stroke="rgba(167,139,250,0.4)" stroke-width="1.2" />
-          <path id="fl-rp" class="finger-path"
-            d="M751,112 Q749,88 748,68 Q748,56 752,50 Q757,44 762,48 Q767,52 765,65 L763,112Z" fill="url(#grp)"
-            stroke="rgba(148,163,184,0.4)" stroke-width="1.2" />
-          <path d="M694,112 Q674,107 652,112 Q642,116 646,121 Q651,126 666,124 L694,118Z"
-            fill="rgba(160,180,220,0.08)" />
-          <circle cx="690" cy="117" r="4" fill="rgba(251,191,36,0.8)" />
-          <text x="690" y="120" text-anchor="middle" font-size="5" fill="white" font-weight="bold">J</text>
-        </g>
-        <text x="450" y="112" text-anchor="middle" font-size="8" fill="rgba(90,100,128,0.7)">─── SPACE — Both Thumbs
-          ───</text>
-        <g font-size="9" fill="#cbd5e1">
-          <circle cx="30" cy="108" r="3" fill="#94a3b8" /><text x="37" y="111">L.Pinky</text>
-          <circle cx="82" cy="108" r="3" fill="#a78bfa" /><text x="89" y="111">L.Ring</text>
-          <circle cx="128" cy="108" r="3" fill="#60a5fa" /><text x="135" y="111">L.Mid</text>
-          <circle cx="170" cy="108" r="3" fill="#34d399" /><text x="177" y="111">L.Index</text>
-          <circle cx="720" cy="108" r="3" fill="#fbbf24" /><text x="727" y="111">R.Index</text>
-          <circle cx="762" cy="108" r="3" fill="#60a5fa" /><text x="769" y="111">R.Mid</text>
-          <circle cx="806" cy="108" r="3" fill="#a78bfa" /><text x="813" y="111">R.Ring</text>
-          <circle cx="850" cy="108" r="3" fill="#94a3b8" /><text x="857" y="111">R.Pinky</text>
-        </g>
-      </svg>
+      <div class="kb-board">
+        <div class="realistic-keyboard" id="learn-kb"></div>
+      </div>
+
+      <!-- RIGHT HAND -->
+      <div class="hand-side" aria-hidden="true">
+        <svg viewBox="0 0 240 250" width="170" height="176" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skinR" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f9d4b4"/><stop offset="60%" stop-color="#f0be96"/><stop offset="100%" stop-color="#dfa379"/>
+            </linearGradient>
+          </defs>
+          <path d="M188,244 L192,196 C202,178 208,155 206,132 L213,76 C214,64 197,62 195,74 L186,122 L178,52 C177,39 157,39 156,53 L154,112 L140,36 C138,23 117,23 116,37 L118,112 L98,48 C95,35 75,39 78,53 L90,126 C86,138 82,142 72,136 L36,108 C24,100 14,118 28,130 L72,162 C82,184 94,206 102,224 L102,244 Z"
+            fill="url(#skinR)" stroke="#c98b63" stroke-width="1.8" stroke-linejoin="round"/>
+          <g fill="#fde6d4" stroke="#d59a74" stroke-width="0.9" opacity="0.85">
+            <rect x="199" y="67" width="10" height="11" rx="5" transform="rotate(6 204 72)"/>
+            <rect x="161" y="44" width="12" height="13" rx="5" transform="rotate(3 167 50)"/>
+            <rect x="122" y="29" width="12" height="14" rx="6"/>
+            <rect x="82" y="43" width="12" height="13" rx="5" transform="rotate(-8 88 49)"/>
+            <ellipse cx="32" cy="118" rx="7" ry="5" transform="rotate(28 32 118)"/>
+          </g>
+          <g stroke="#c68760" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.45">
+            <path d="M195,100 Q201,98 208,100"/><path d="M159,83 Q166,81 174,83"/><path d="M119,71 Q127,69 136,71"/><path d="M84,86 Q91,83 99,84"/><path d="M100,148 Q140,136 182,146"/>
+          </g>
+          <path id="fl-ri" class="finger-path" d="M98,48 C95,35 75,39 78,53 L90,126 L110,122 Z" fill="#fbbf24"/>
+          <path id="fl-rm" class="finger-path" d="M140,36 C138,23 117,23 116,37 L118,116 L144,116 Z" fill="#60a5fa"/>
+          <path id="fl-rr" class="finger-path" d="M178,52 C177,39 157,39 156,53 L154,116 L180,116 Z" fill="#a78bfa"/>
+          <path id="fl-rp" class="finger-path" d="M213,76 C214,64 197,62 195,74 L188,126 L206,130 Z" fill="#94a3b8"/>
+          <g font-size="9" font-weight="800" fill="#1e293b" text-anchor="middle">
+            <text x="88" y="68">J</text><text x="128" y="54">K</text><text x="167" y="68">L</text><text x="204" y="88">;</text>
+          </g>
+        </svg>
+        <div class="hand-side-lbl">Right Hand (J K L ;)</div>
+      </div>
     </div>
+    <div class="kb-footer-txt" style="margin-top:4px;">Keyboard Layout — Akruti English Phonetic · Halant = f · Nukta = ]</div>
   </div>
 
   <div class="fstrip">
@@ -1438,7 +1422,7 @@ body{display:flex;flex-direction:column;}
 
     function toggleHand() {
       showHand = !showHand;
-      document.getElementById('handswrap').style.display = showHand ? 'flex' : 'none';
+      document.getElementById('handswrap').classList.toggle('hide-hands', !showHand);
       document.getElementById('thand').classList.toggle('on', showHand);
     }
     function toggleLabels() {
