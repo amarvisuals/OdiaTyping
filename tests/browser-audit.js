@@ -10,7 +10,7 @@ const PAGES = [
   'index.html', 'learn.html', 'odia-typing-test.html', 'guide.html',
   'about.html', 'contact.html', 'odia-typing-government-exam.html',
   'odia-inscript-typing.html', 'odia-conjuncts.html', 'odia-dtp-online.html',
-  'odia-inscript-vs-akruti.html', 'privacy.html'
+  'odia-inscript-vs-akruti.html', 'odia-typing-game.html', 'english-typing.html', 'privacy.html'
 ];
 const VIEWPORTS = [
   { name: 'mobile', width: 360, height: 800 },
@@ -199,6 +199,31 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       returnByValue: true
     });
     console.log('INTERACTIVE odia-inscript-typing.html:', JSON.stringify(insRes.result.value));
+
+    await cdp.send('Page.navigate', { url: `${baseUrl}/odia-typing-game.html` });
+    await sleep(500);
+    const gameRes = await cdp.send('Runtime.evaluate', {
+      expression: `(() => {
+        startGame();
+        const active = !document.getElementById('overlay').classList.contains('hidden');
+        const pillCount = document.querySelectorAll('.word-pill').length;
+        return { active, pillCount };
+      })()`,
+      returnByValue: true
+    });
+    console.log('INTERACTIVE odia-typing-game.html:', JSON.stringify(gameRes.result.value));
+
+    await cdp.send('Page.navigate', { url: `${baseUrl}/english-typing.html` });
+    await sleep(500);
+    const engRes = await cdp.send('Runtime.evaluate', {
+      expression: `(() => {
+        const keys = document.querySelectorAll('#ekb .ek').length;
+        const lessons = document.querySelectorAll('#estrip .lcard').length;
+        return { keys, lessons };
+      })()`,
+      returnByValue: true
+    });
+    console.log('INTERACTIVE english-typing.html:', JSON.stringify(engRes.result.value));
 
     console.log(`SUMMARY: ${issues.length} viewport/page issues found.`);
     process.exitCode = issues.length ? 1 : 0;

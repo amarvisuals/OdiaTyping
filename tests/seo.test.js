@@ -15,6 +15,8 @@ const publicPages = [
   'odia-conjuncts.html',
   'odia-dtp-online.html',
   'odia-inscript-vs-akruti.html',
+  'odia-typing-game.html',
+  'english-typing.html',
   'privacy.html'
 ];
 

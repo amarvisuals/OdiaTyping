@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Odia Typing Game — Free Word Rain Speed Game (Akruti &amp; English)</title>
+<meta name="description" content="Play the free Odia Word Rain typing game online! Practice Akruti Odia letters, words, conjuncts, and English speed typing with live key hints and high scores."/>
+<meta name="keywords" content="Odia typing game, Odia word rain game, Akruti typing game, learn Odia typing fun, Odia speed typing game online"/>
+<link rel="canonical" href="https://odiatyping.in/odia-typing-game"/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/>
+<meta property="og:title" content="Odia Typing Game — Word Rain Speed Game | OdiaTyping"/>
+<meta property="og:description" content="Practice Odia Akruti &amp; English typing with falling words, live key hints, combos, and high scores."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://odiatyping.in/odia-typing-game"/>
+<meta property="og:image" content="https://odiatyping.in/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://odiatyping.in/og-image.png"/>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3"/><link rel="icon" type="image/svg+xml" href="favicon.svg?v=3"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;800&display=swap"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://odiatyping.in/"},{"@type":"ListItem","position":2,"name":"Odia Typing Game","item":"https://odiatyping.in/odia-typing-game"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Odia Word Rain Typing Game","url":"https://odiatyping.in/odia-typing-game","applicationCategory":"EducationalApplication","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<style>
+:root{--bg:#0b0e1a;--surface:#111827;--surface2:#1a2035;--border:#1e2d47;--accent:#f59e0b;--green:#10b981;--red:#ef4444;--blue:#60a5fa;--text:#e2e8f0;--text2:#94a3b8;--white:#fff;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+nav{position:sticky;top:0;z-index:100;background:rgba(11,14,26,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white);font-weight:700;font-size:14px;}
+.links{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.links a{color:var(--text2);text-decoration:none;font-size:13px;}
+.links a:hover,.links a.active{color:var(--accent);}
+.links a.cta{background:var(--accent);color:#000;padding:6px 12px;border-radius:7px;font-weight:700;}
+@media(max-width:768px){nav{height:auto;padding:10px 16px;flex-wrap:wrap;}}
+main{max-width:960px;margin:0 auto;padding:26px 20px 60px;}
+h1{font-size:28px;color:var(--white);margin-bottom:6px;}
+.sub{font-size:14px;color:var(--text2);margin-bottom:16px;}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;}
+.mode-btn{background:var(--surface);border:1px solid var(--border);color:var(--text2);padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;}
+.mode-btn.active{background:var(--accent);color:#000;border-color:var(--accent);}
+.hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px;}
+.hud-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;}
+.hud-val{font-size:22px;font-weight:800;color:var(--accent);}
+.hud-lbl{font-size:11px;color:var(--text2);text-transform:uppercase;}
+.arena{position:relative;height:340px;background:radial-gradient(circle at 50% 20%,rgba(245,158,11,.08),#0d1222 75%);border:1.5px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:14px;}
+.word-pill{position:absolute;transform:translateX(-50%);padding:8px 14px;border-radius:12px;background:rgba(26,32,53,.95);border:1.5px solid rgba(255,255,255,.15);font-family:'Noto Sans Oriya','Segoe UI',sans-serif;font-size:22px;font-weight:700;color:#fff;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.45);}
+.word-pill.target{border-color:var(--accent);box-shadow:0 0 20px rgba(245,158,11,.35);}
+.word-pill .ok-part{color:var(--green);}
+.arena-overlay{position:absolute;inset:0;background:rgba(11,14,26,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:10;}
+.arena-overlay.hidden{display:none;}
+.btn{border:none;border-radius:9px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;}
+.btn-amber{background:var(--accent);color:#000;}
+.btn-dark{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+.input-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;}
+#ginput{flex:1;min-width:220px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;font-family:'Noto Sans Oriya','Segoe UI',sans-serif;font-size:22px;color:#fff;outline:none;}
+#ginput:focus{border-color:var(--accent);}
+.hint-strip{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--text2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+.hint-strip strong{color:var(--accent);}
+.seo-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin-top:20px;}
+.seo-card h2{font-size:19px;color:#fff;margin-bottom:10px;}
+.seo-card p,.seo-card li{font-size:14px;color:var(--text2);line-height:1.75;margin-bottom:8px;}
+footer{background:var(--surface);border-top:1px solid var(--border);padding:24px;text-align:center;font-size:12px;color:var(--text2);margin-top:40px;}
+footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6095161276494732" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-6095161276494732">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="brand"><img src="favicon.png?v=3" alt="OdiaTyping Logo" width="26" height="26" style="border-radius:6px;"/> ଓଡ଼ିଆ ଟାଇପିଂ ଶିକ୍ଷା</a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="learn.html">40 Lessons</a>
+    <a href="english-typing.html">English 10-Finger</a>
+    <a href="odia-typing-game.html" class="active">Typing Game</a>
+    <a href="odia-typing-test.html">Speed Test</a>
+    <a href="guide.html">Guide</a>
+    <a href="learn.html" class="cta">Practice Free</a>
+  </div>
+</nav>
+
+<main>
+  <h1>Odia &amp; English Word Rain Typing Game</h1>
+  <p class="sub">Type the falling words before they reach the bottom! Build Odia Akruti muscle memory and English 10-finger speed.</p>
+
+  <div class="toolbar">
+    <button class="mode-btn active" onclick="setGameMode('letters',this)">🌱 Odia Letters</button>
+    <button class="mode-btn" onclick="setGameMode('words',this)">⚡ Odia Words</button>
+    <button class="mode-btn" onclick="setGameMode('conjuncts',this)">🏆 Odia Conjuncts</button>
+    <button class="mode-btn" onclick="setGameMode('english',this)">🔤 English 10-Finger</button>
+    <button class="btn btn-dark" id="sndBtn" onclick="toggleSound()" style="padding:7px 12px;font-size:12px;"><i class="fa-solid fa-volume-xmark"></i> Sound</button>
+    <button class="btn btn-dark" onclick="togglePause()" id="pauseBtn" style="padding:7px 12px;font-size:12px;">⏸ Pause</button>
+  </div>
+
+  <div class="hud">
+    <div class="hud-box"><div class="hud-val" id="gscore">0</div><div class="hud-lbl">Score</div></div>
+    <div class="hud-box"><div class="hud-val" id="gcombo">x1</div><div class="hud-lbl">Combo</div></div>
+    <div class="hud-box"><div class="hud-val" id="glives">❤️❤️❤️</div><div class="hud-lbl">Lives</div></div>
+    <div class="hud-box"><div class="hud-val" id="gbest">0</div><div class="hud-lbl">Best Score</div></div>
+  </div>
+
+  <div class="arena" id="arena">
+    <div class="arena-overlay" id="overlay">
+      <h2 id="ov-title" style="font-size:24px;color:#fff;margin-bottom:8px;">Ready to Play Word Rain?</h2>
+      <p id="ov-sub" style="font-size:14px;color:#cbd5e1;max-width:460px;margin-bottom:16px;">Choose a mode above and press Start. Type using Akruti Phonetic keys for Odia (or regular keys for English).</p>
+      <button class="btn btn-amber" onclick="startGame()"><i class="fa-solid fa-play"></i> Start Game</button>
+    </div>
+  </div>
+
+  <div class="input-row">
+    <input id="ginput" type="text" aria-label="Game typing input" placeholder="Click Start and type falling words here..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+    <button class="btn btn-dark" onclick="clearInput()">Clear</button>
+  </div>
+
+  <div class="hint-strip">
+    <span>Next Key Hint: <strong id="ghint">Press Start to begin</strong></span>
+    <span><a href="learn.html" style="color:var(--accent);text-decoration:none;font-weight:700;">40 Guided Lessons →</a> · <a href="english-typing.html" style="color:var(--blue);text-decoration:none;font-weight:700;">English 10-Finger Tutor →</a></span>
+  </div>
+
+  <section class="seo-card">
+    <h2>How the Odia &amp; English Word Rain Game Improves Typing Speed</h2>
+    <p>Playing short 2–3 minute Word Rain rounds trains your brain to recognize Odia letters, matras, and conjuncts (ଯୁକ୍ତାକ୍ଷର) without looking down at the keyboard. Every active target bubble shows the exact next Akruti keystroke hint so even beginners can play and learn.</p>
+    <ul style="margin-left:20px;">
+      <li><strong>Odia Letters &amp; Words:</strong> Practice home-row consonants, matras, and everyday Odia vocabulary.</li>
+      <li><strong>Odia Conjuncts:</strong> Master tricky DTP clusters like ଶକ୍ତି, ଜ୍ଞାନ, ଧର୍ମ, ସ୍ୱପ୍ନ, ବ୍ରହ୍ମ, and ଚନ୍ଦ୍ର under time pressure.</li>
+      <li><strong>English 10-Finger Mode:</strong> Build reflex speed toward the 40 WPM OSSC/OSSSC English skill test benchmark.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>
+    <a href="index.html">Home</a>
+    <a href="learn.html">40 Lessons</a>
+    <a href="english-typing.html">English 10-Finger</a>
+    <a href="odia-typing-test.html">Speed Test</a>
+    <a href="guide.html">Finger Guide</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </p>
+  <p style="margin-top:8px;">© 2026 ଓଡ଼ିଆ ଟାଇପିଂ ଶିକ୍ଷା (odiatyping.in)</p>
+</footer>
+
+<script src="src/analytics.js"></script>
+<script src="src/engine.js"></script>
+<script>
+const BANKS = {
+  letters: ['କ','ଖ','ଗ','ଘ','ଚ','ଛ','ଜ','ଟ','ଠ','ଡ','ଣ','ତ','ଥ','ଦ','ଧ','ନ','ପ','ଫ','ବ','ଭ','ମ','ଯ','ର','ଲ','ଳ','ଶ','ଷ','ସ','ହ','ଅ','ଆ','ଇ','ଉ','ଏ','ଓ'],
+  words: ['ଘର','ଜଳ','ନଦୀ','ଆକାଶ','ମାତା','ପିତା','ଭାରତ','ଓଡ଼ିଶା','ଫୁଲ','ଫଳ','ଶିକ୍ଷା','ଜୀବନ','ସମୟ','ଦେଶ','ଗଛ','ବହି','ଆଲୋକ','ସବୁଜ','ନୀଳ','ବାୟୁ','ସାହସ','ଦୟା','ପ୍ରେମ'],
+  conjuncts: ['ଶକ୍ତି','ଧର୍ମ','ଜ୍ଞାନ','ସ୍ୱପ୍ନ','ଲକ୍ଷ୍ୟ','ମନ୍ଦିର','ପ୍ରସିଦ୍ଧ','ବ୍ରହ୍ମ','ଉର୍ବର','ଶବ୍ଦ','ଚନ୍ଦ୍ର','ପଦ୍ମ','ଅଗ୍ନି','ରତ୍ନ','ନମ୍ର','ବିଶ୍ୱ','ଶ୍ରମ','ସ୍ନେହ','ନିଷ୍ଠା'],
+  english: ['home','fast','type','odia','skill','exam','speed','focus','learn','keyboard','practice','accuracy','rhythm','finger','index','thumb','shift','space','typing','master']
+};
+
+let gMode = 'letters', running = false, paused = false, score = 0, combo = 1, lives = 3;
+let best = Number(localStorage.getItem('odiaGameBestV1') || 0);
+let words = [], lastTick = 0, spawnTimer = 0, raf = null, soundOn = false, actx = null;
+let engState = OdiaEngine.createState(), lastVal = '';
+
+const arena = document.getElementById('arena');
+const gInput = document.getElementById('ginput');
+const overlay = document.getElementById('overlay');
+
+function beep(ok) {
+  if (!soundOn) return;
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.connect(g); g.connect(actx.destination);
+    o.frequency.value = ok ? 660 : 210;
+    g.gain.setValueAtTime(0.06, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.09);
+    o.start(); o.stop(actx.currentTime + 0.09);
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  const b = document.getElementById('sndBtn');
+  b.innerHTML = soundOn ? '<i class="fa-solid fa-volume-high"></i> Sound' : '<i class="fa-solid fa-volume-xmark"></i> Sound';
+}
+
+function setGameMode(m, btn) {
+  gMode = m;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (running) startGame();
+}
+
+function updateHud() {
+  document.getElementById('gscore').textContent = score;
+  document.getElementById('gcombo').textContent = 'x' + combo;
+  document.getElementById('glives').textContent = '❤️'.repeat(Math.max(0, lives)) || '💔';
+  document.getElementById('gbest').textContent = best;
+}
+
+function clearInput() {
+  engState = OdiaEngine.createState();
+  gInput.value = '';
+  lastVal = '';
+  renderHint();
+}
+
+function spawnWord() {
+  const list = BANKS[gMode];
+  const txt = list[Math.floor(Math.random() * list.length)];
+  const el = document.createElement('div');
+  el.className = 'word-pill';
+  el.textContent = txt;
+  const x = 14 + Math.random() * 72;
+  el.style.left = x + '%';
+  el.style.top = '-36px';
+  arena.appendChild(el);
+  const baseSpeed = gMode === 'letters' ? 28 : gMode === 'english' ? 36 : 26;
+  const speed = baseSpeed + Math.min(score / 25, 35);
+  words.push({ txt, y: -36, speed, el });
+}
+
+function getActiveTarget() {
+  const typed = gInput.value;
+  if (!words.length) return null;
+  if (typed) {
+    const match = words.find(w => w.txt.startsWith(typed));
+    if (match) return match;
+  }
+  return words.reduce((a, b) => (b.y > a.y ? b : a), words[0]);
+}
+
+function renderHint() {
+  const tgt = getActiveTarget();
+  const hEl = document.getElementById('ghint');
+  words.forEach(w => w.el.classList.remove('target'));
+  if (!tgt) { hEl.textContent = running ? 'Get ready...' : 'Press Start to begin'; return; }
+  tgt.el.classList.add('target');
+  const typed = gInput.value;
+  if (typed && tgt.txt.startsWith(typed)) {
+    tgt.el.innerHTML = `<span class="ok-part">${typed}</span>${tgt.txt.slice(typed.length)}`;
+  } else {
+    tgt.el.textContent = tgt.txt;
+  }
+  if (gMode === 'english') {
+    const nxt = tgt.txt[typed.length] || tgt.txt[0];
+    hEl.textContent = nxt ? nxt.toUpperCase() : '';
+  } else {
+    const hint = OdiaEngine.getNextHint(tgt.txt, typed, engState.halant);
+    if (hint && hint.next) {
+      hEl.textContent = (hint.next.sh ? '⇧+' : '') + (hint.next.k === ' ' ? 'Space' : hint.next.k.toUpperCase()) + ` (${OdiaEngine.FNAME[OdiaEngine.FK[hint.next.k] ?? 4]})`;
+    }
+  }
+}
+
+function checkMatch() {
+  const val = gInput.value;
+  if (!val) { renderHint(); return; }
+  const idx = words.findIndex(w => w.txt === val);
+  if (idx !== -1) {
+    const w = words[idx];
+    w.el.remove();
+    words.splice(idx, 1);
+    score += 10 * combo;
+    combo = Math.min(combo + 1, 5);
+    if (score > best) { best = score; localStorage.setItem('odiaGameBestV1', String(best)); }
+    beep(true);
+    clearInput();
+    updateHud();
+    return;
+  }
+  renderHint();
+}
+
+function loop(ts) {
+  if (!running || paused) return;
+  if (!lastTick) lastTick = ts;
+  const dt = Math.min((ts - lastTick) / 1000, 0.1);
+  lastTick = ts;
+  spawnTimer += dt;
+  const interval = Math.max(1.1, 2.5 - Math.min(score / 300, 1.2));
+  if (spawnTimer >= interval && words.length < 6) {
+    spawnTimer = 0;
+    spawnWord();
+  }
+  const maxH = arena.clientHeight - 36;
+  for (let i = words.length - 1; i >= 0; i--) {
+    const w = words[i];
+    w.y += w.speed * dt;
+    w.el.style.top = w.y + 'px';
+    if (w.y >= maxH) {
+      w.el.remove();
+      words.splice(i, 1);
+      lives--;
+      combo = 1;
+      beep(false);
+      updateHud();
+      if (lives <= 0) { endGame(); return; }
+    }
+  }
+  renderHint();
+  raf = requestAnimationFrame(loop);
+}
+
+function startGame() {
+  cancelAnimationFrame(raf);
+  words.forEach(w => w.el.remove());
+  words = [];
+  score = 0; combo = 1; lives = 3; running = true; paused = false; lastTick = 0; spawnTimer = 2;
+  clearInput();
+  updateHud();
+  overlay.classList.add('hidden');
+  document.getElementById('pauseBtn').textContent = '⏸ Pause';
+  gInput.focus();
+  raf = requestAnimationFrame(loop);
+}
+
+function togglePause() {
+  if (!running) return;
+  paused = !paused;
+  document.getElementById('pauseBtn').textContent = paused ? '▶ Resume' : '⏸ Pause';
+  if (!paused) { lastTick = 0; raf = requestAnimationFrame(loop); gInput.focus(); }
+}
+
+function endGame() {
+  running = false;
+  cancelAnimationFrame(raf);
+  document.getElementById('ov-title').textContent = `Game Over! Score: ${score}`;
+  document.getElementById('ov-sub').textContent = `Best Score: ${best} · Try another mode or play again to beat your record!`;
+  overlay.classList.remove('hidden');
+  if (window.trackOdiaEvent) window.trackOdiaEvent('game_complete', { mode: gMode, score, best });
+}
+
+gInput.addEventListener('keydown', function (e) {
+  if (!running || paused) return;
+  if (gMode === 'english') {
+    if (e.key === 'Escape') { clearInput(); return; }
+    setTimeout(() => { lastVal = gInput.value; checkMatch(); }, 0);
+    return;
+  }
+  if (e.ctrlKey || e.metaKey || e.altKey || ['Tab', 'Escape'].includes(e.key)) return;
+  const norm = OdiaEngine.normalizeKeyEvent(e);
+  if (!norm) return;
+  e.preventDefault();
+  engState = OdiaEngine.applyKey(engState, norm.k, norm.sh);
+  gInput.value = engState.out;
+  lastVal = engState.out;
+  checkMatch();
+});
+
+gInput.addEventListener('input', function () {
+  if (!running || paused) return;
+  if (gMode === 'english') { lastVal = gInput.value; checkMatch(); return; }
+  engState = OdiaEngine.applyInputDiff(engState, lastVal, gInput.value, null, false);
+  gInput.value = engState.out;
+  lastVal = engState.out;
+  checkMatch();
+});
+
+updateHud();
+</script>
+</body>
+</html>
