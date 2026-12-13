@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>10-Finger English Typing Practice Online (40 WPM Exam Prep)</title>
-<meta name="description" content="Learn 10-finger English touch typing free online! 15 lessons from Home Row to 40 WPM OSSC/OSSSC exam prep with live keyboard and finger guide."/>
+<meta name="description" content="Learn 10-finger English touch typing free online! 25 lessons + Paragraph Practice from Home Row to 40+ WPM OSSC/OSSSC prep with live keyboard."/>
 <meta name="keywords" content="English 10 finger typing practice, touch typing lessons online, 40 WPM English typing test, OSSC English typing practice, learn touch typing free"/>
 <link rel="canonical" href="https://odiatyping.in/english-typing"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/>
@@ -98,7 +98,13 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
 
 <main>
   <h1>10-Finger English Typing Practice (40 WPM Prep)</h1>
-  <p class="sub">Build true touch-typing muscle memory across all 15 lessons — essential for beginners and OSSC / OSSSC 40 WPM English skill tests.</p>
+  <p class="sub">Build true touch-typing muscle memory across 25 progressive lessons — including full Paragraph Practice for professionals and OSSC / OSSSC 40 WPM tests.</p>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+    <button class="btn btn-amber" onclick="jumpEng(0)" style="padding:6px 12px;font-size:12px;">🌱 Basics (1–7)</button>
+    <button class="btn btn-dark" onclick="jumpEng(7)" style="padding:6px 12px;font-size:12px;">⚡ Words &amp; Speed (8–20)</button>
+    <button class="btn btn-dark" onclick="jumpEng(20)" style="padding:6px 12px;font-size:12px;">📄 Paragraph Practice (21–25)</button>
+  </div>
 
   <div class="strip" id="estrip"></div>
 
@@ -174,7 +180,17 @@ const ENG_LESSONS = [
   { n: '12. Speed Rhythm', t: 'keep your eyes on the screen and fingers on home row' },
   { n: '13. Exam Drill 1', t: 'Regular daily practice with ten fingers builds high accuracy and steady speed.' },
   { n: '14. Exam Drill 2', t: 'Always verify the official notification rules before appearing for any typing skill test.' },
-  { n: '15. 40 WPM Target', t: 'Consistent touch typing helps candidates clear government computer skill tests with confidence and zero errors.' }
+  { n: '15. 40 WPM Target', t: 'Consistent touch typing helps candidates clear government computer skill tests with confidence and zero errors.' },
+  { n: '16. Double Letters', t: 'letter coffee bookkeeper committee success address balloon assessment' },
+  { n: '17. Common Suffixes', t: 'action nation station education typing learning working building' },
+  { n: '18. Quotes & Colons', t: 'Note: "Accuracy first, speed second." Always check: dates, names, and numbers!' },
+  { n: '19. Numbers & Dates', t: 'Exam date: 14/12/2026 at 10:30 AM. Target: 40 WPM (200 keystrokes/min).' },
+  { n: '20. Office Terms', t: 'application certificate verification document department schedule official' },
+  { n: '21. Para: Digital India', t: 'Digital literacy and fast keyboard skills have become essential in modern workplaces across India. Whether preparing government reports, drafting client emails, or entering structured data, ten-finger touch typing saves hours every week and reduces physical fatigue.' },
+  { n: '22. Para: OSSC Exam', t: 'Government computer skill examinations evaluate both typing speed and accuracy under strict time limits. Candidates who practice full paragraphs daily without looking at the keyboard maintain steady rhythm, avoid backspace penalties, and comfortably exceed the forty words per minute benchmark.' },
+  { n: '23. Para: Business Email', t: 'Dear Team, Please find attached the updated project schedule and monthly performance summary. Kindly review the highlighted action items before Friday afternoon and share your feedback so we can finalize the deliverables on time. Best regards, Operations Desk.' },
+  { n: '24. Para: Office Report', t: 'During the third quarter, regional training centers recorded a forty-two percent increase in student completion rates. Structured daily drills, timed mock assessments, and clear finger placement guides helped learners transition smoothly from beginner speed to professional accuracy.' },
+  { n: '25. Para: 40+ WPM Test', t: 'True typing mastery comes from relaxed wrists, upright posture, and returning every finger to the home row keys after each stroke. Focus on smooth, even keystrokes rather than bursts of speed, and your net words per minute will rise naturally with every paragraph you complete.' }
 ];
 
 const E_ROWS = [
@@ -310,6 +326,14 @@ function nextEng() {
   eIdx = (eIdx + 1) % ENG_LESSONS.length;
   buildStrip();
   resetEng();
+}
+
+function jumpEng(i) {
+  eIdx = i;
+  buildStrip();
+  resetEng();
+  const active = document.querySelector('#estrip .lcard.active');
+  if (active) active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
 }
 
 inp.addEventListener('input', () => {
