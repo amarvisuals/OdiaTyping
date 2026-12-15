@@ -185,8 +185,8 @@ box.addEventListener('input', function () {
 function copyText() {
   if (!box.value) { statusEl.textContent = 'Type some Odia text first.'; return; }
   navigator.clipboard.writeText(box.value).then(() => {
-    statusEl.textContent = 'Copied Odia text to clipboard!';
-    setTimeout(() => { statusEl.textContent = ''; }, 3000);
+    statusEl.innerHTML = 'Copied Odia text to clipboard! · <a href="https://rzp.io/rzp/odiatyping" target="_blank" rel="noopener" onclick="if(window.trackOdiaEvent)window.trackOdiaEvent(\'ebook_buy_click\',{page:\'dtp_copy_toast\'});" style="color:#fbbf24;font-weight:700;text-decoration:underline;">Get Akruti Shortcuts eBook PDF (₹47) →</a>';
+    setTimeout(() => { statusEl.textContent = ''; }, 7000);
   });
 }
 
