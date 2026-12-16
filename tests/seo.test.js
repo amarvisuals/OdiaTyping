@@ -51,6 +51,10 @@ for (const file of publicPages) {
   assert.ok(/property="og:url"/i.test(html), `${file} missing og:url`);
   assert.ok(/property="og:title"/i.test(html), `${file} missing og:title`);
   assert.ok(/property="og:description"/i.test(html), `${file} missing og:description`);
+  if (file !== 'privacy.html') {
+    assert.ok(html.includes('privacy.html'), `${file} missing privacy.html link`);
+  }
+  assert.ok(!/Sponsored \/ Ad Placement/i.test(html), `${file} contains unfinished ad placeholder`);
 
   // 2b. All target="_blank" links must include rel="noopener"
   const missingNoopener = [...html.matchAll(/target="_blank"[^>]*>/gi)].filter((m) => !/noopener/i.test(m[0]));
