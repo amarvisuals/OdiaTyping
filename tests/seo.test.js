@@ -24,6 +24,7 @@ const publicPages = [
   '500-common-odia-words-typing-practice.html',
   'odia-typing-game.html',
   'english-typing.html',
+  'english-typing-test.html',
   'privacy.html',
   'terms.html'
 ];
